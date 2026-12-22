@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhotoNano Atlas - AhmedSamirGhazy</title>
+<title>PhotoNano Atlas V3 - AhmedSamirGhazy</title>
 <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
   body { background: #090d16; color: #f3f4f6; padding: 16px; line-height: 1.6; }
   .container { max-width: 1100px; margin: 0 auto; }
 
@@ -15,36 +15,40 @@
     padding: 28px 15px;
     border-radius: 16px;
     margin-bottom: 18px;
+    box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
   }
-  .big-name h1 { font-size: 42px; font-weight: 900; color: #fff; }
+  .big-name h1 { font-size: clamp(28px, 6vw, 42px); font-weight: 900; color: #fff; margin: 4px 0; }
   .big-name p { font-size: 15px; color: #fef08a; font-weight: 800; margin-top: 6px; }
-  .big-name small { font-size: 13px; color: #fff; }
+  .big-name small { font-size: 13px; color: #fff; display: block; margin-top: 4px; }
 
   .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 18px; }
   @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
-  .hero h2 { font-size: 30px; }
+  .hero h2 { font-size: 30px; line-height: 1.2; }
   .hero p { color: #9ca3af; font-size: 14px; margin-top: 8px; }
-  .pill { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
-  .pill b { color: #34d399; font-family: monospace; }
+  .pill { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; }
+  .pill b { color: #34d399; font-family: monospace; font-size: 14px; }
   .pill small { color: #9ca3af; }
 
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
   @media (max-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  .mat-card { background: #111827; border: 1.5px solid #1f2937; border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; }
-  .mat-card.active { border-color: #06b6d4; box-shadow: 0 0 18px rgba(6,182,212,.3); }
-  .orb { width: 40px; height: 40px; border-radius: 50%; margin: 0 auto 8px; }
+  .mat-card { background: #111827; border: 1.5px solid #1f2937; border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; transition: 0.2s; }
+  .mat-card:hover { transform: translateY(-2px); border-color: #374151; }
+  .mat-card.active { border-color: #06b6d4; background: #132136; box-shadow: 0 0 18px rgba(6,182,212,.3); }
+  .orb { width: 38px; height: 38px; border-radius: 50%; margin: 0 auto 8px; box-shadow: inset -5px -5px 10px rgba(0,0,0,0.6); }
 
   .panel { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 18px; margin-bottom: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   @media (max-width: 700px) { .panel { grid-template-columns: 1fr; } }
-  input[type=range] { width: 100%; accent-color: #06b6d4; }
+  input[type=range] { width: 100%; accent-color: #06b6d4; margin-top: 8px; cursor: pointer; }
 
   .dash { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
-  .dash-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+  .dash-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: center; }
   @media (max-width: 850px) { .dash-grid { grid-template-columns: 1fr; } }
-  canvas { width: 100%; height: 340px; background: #0b111e; border-radius: 10px; }
+  canvas { width: 100%; height: 340px; background: #0b111e; border: 1px solid #1f2937; border-radius: 10px; display: block; }
   .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
   .metric { background: #0b111e; border: 1px solid #1f2937; border-radius: 10px; padding: 12px; }
-  .status { display: flex; justify-content: space-between; background: #0b111e; border: 1px solid #1f2937; padding: 9px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 8px; }
+  .metric b { font-size: 18px; color: #fff; }
+  .metric small { color: #9ca3af; }
+  .status { display: flex; justify-content: space-between; align-items: center; background: #0b111e; border: 1px solid #1f2937; padding: 9px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 8px; }
   .yes { color: #34d399; font-weight: 800; }
   .no { color: #f87171; font-weight: 800; }
   .eq { background: #0b111e; border: 1px solid #1f2937; border-radius: 10px; padding: 12px; font-family: monospace; font-size: 12px; color: #a5f3fc; margin-top: 12px; }
@@ -52,17 +56,21 @@
   .builder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
   @media (max-width: 768px) { .builder { grid-template-columns: 1fr 1fr; } }
   .inp { background: #0b111e; border: 1px solid #1f2937; border-radius: 10px; padding: 10px; }
+  .inp label { display: block; font-size: 12px; color: #9ca3af; margin-bottom: 4px; }
   .inp input { width: 100%; background: #111827; border: 1px solid #1f2937; color: #fff; padding: 8px; border-radius: 8px; font-weight: 700; }
-  button { background: #06b6d4; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+  button { background: #06b6d4; color: #041014; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
   button.sec { background: #0b111e; color: #fff; border: 1px solid #1f2937; }
 
-  .periodic { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 12px; }
-  .el { padding: 8px 2px; text-align: center; border-radius: 8px; cursor: pointer; font-size: 11px; font-weight: 800; background: #0b111e; border: 1px solid #1f2937; }
-  .el.metal { background: #1e3a8a; }
-  .el.semi { background: #7c3aed; }
-  .el.act { background: #facc15; color: #000; }
-  .info { background: #0b111e; padding: 12px; border-radius: 10px; margin-top: 10px; font-size: 13px; }
-  .footer { text-align: center; color: #9ca3af; margin-top: 18px; }
+  .periodic { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+  @media (max-width: 600px) { .periodic { grid-template-columns: repeat(5, 1fr); } }
+  .el { padding: 10px 4px; text-align: center; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 800; background: #0b111e; border: 1px solid #1f2937; transition: 0.15s; }
+  .el:hover { transform: scale(1.05); }
+  .el.metal { background: #1e3a8a; border-color: #3b82f6; }
+  .el.semi { background: #581c87; border-color: #a855f7; }
+  .el.nonmetal { background: #064e3b; border-color: #10b981; }
+  .el.act { background: #facc15 !important; color: #000 !important; border-color: #fff; }
+  .info { background: #0b111e; border: 1px solid #1f2937; padding: 14px; border-radius: 10px; margin-top: 12px; font-size: 13.5px; }
+  .footer { text-align: center; color: #9ca3af; margin-top: 18px; padding-bottom: 20px; }
   .footer strong { color: #06b6d4; font-size: 16px; }
 </style>
 </head>
@@ -83,8 +91,8 @@
     </div>
     <div>
       <div class="pill"><b>ΔEg(d) ∝ 1/d² - 1/d</b><br><small>Brus quantum confinement</small></div>
-      <div class="pill"><b>ECB = χ - 4.5 - ½Eg(d)</b><br><small>Butler-Ginley</small></div>
-      <div class="pill"><b>E(pH) = E⁰ - 0.05916 × pH</b><br><small>Nernstian bending</small></div>
+      <div class="pill"><b>ECB = χ - 4.5 - ½Eg(d)</b><br><small>Butler-Ginley alignment</small></div>
+      <div class="pill"><b>E(pH) = E⁰ - 0.05916 × pH</b><br><small>Nernstian band bending</small></div>
     </div>
   </div>
 
@@ -92,40 +100,40 @@
 
   <div class="panel">
     <div>
-      <label style="display:flex;justify-content:space-between"><span>Diameter (d)</span><span id="dLab" style="color:#34d399">8.0 nm</span></label>
+      <label style="display:flex;justify-content:space-between;font-weight:700"><span>Diameter (d)</span><span id="dLab" style="color:#34d399">8.0 nm</span></label>
       <input type="range" id="dSlider" min="1" max="100" step="0.5" value="8">
     </div>
     <div>
-      <label style="display:flex;justify-content:space-between"><span>pH</span><span id="pLab" style="color:#34d399">pH 7.0</span></label>
+      <label style="display:flex;justify-content:space-between;font-weight:700"><span>Solution pH</span><span id="pLab" style="color:#34d399">pH 7.0</span></label>
       <input type="range" id="pSlider" min="0" max="14" step="0.5" value="7">
     </div>
   </div>
 
   <div class="dash">
     <h3 id="title">TiO₂ — Band Alignment</h3>
-    <p id="desc" style="color:#9ca3af;font-size:13px;margin:6px 0 14px">Wide-bandgap benchmark.</p>
+    <p id="desc" style="color:#9ca3af;font-size:13px;margin:6px 0 14px">UV photocatalysis benchmark.</p>
     <div class="dash-grid">
       <div><canvas id="cv" width="520" height="340"></canvas></div>
       <div>
         <div class="metrics">
-          <div class="metric"><b id="egV">3.24 eV</b><br><small>Eg(d)</small></div>
-          <div class="metric"><b id="lamV">383 nm</b><br><small>Absorption</small></div>
-          <div class="metric"><b id="ecbV">-0.72 V</b><br><small>ECB</small></div>
-          <div class="metric"><b id="evbV">+2.52 V</b><br><small>EVB</small></div>
+          <div class="metric"><b id="egV">3.24 eV</b><br><small>Effective Eg(d)</small></div>
+          <div class="metric"><b id="lamV">383 nm (UV)</b><br><small>Absorption Edge</small></div>
+          <div class="metric"><b id="ecbV">-0.72 V</b><br><small>Conduction Band (ECB)</small></div>
+          <div class="metric"><b id="evbV">+2.52 V</b><br><small>Valence Band (EVB)</small></div>
         </div>
         <div id="status"></div>
       </div>
     </div>
-    <div class="eq">Eg(d) = Eg,bulk + (h²π² / 2μR²) - (1.786e² / 4πε₀εrR) | 1/μ = 1/me* + 1/mh*</div>
+    <div class="eq">Eg(d) = Eg,bulk + (ℏ²π² / 2μR²) - (1.786e² / 4πε₀εrR) | 1/μ = 1/me* + 1/mh*</div>
   </div>
 
   <div class="dash">
     <h3>Build Your Own Nanophotocatalyst</h3>
     <div class="builder">
-      <div class="inp"><label>Bulk Eg</label><input id="cEg" type="number" step="0.05" value="2.40"></div>
-      <div class="inp"><label>χ</label><input id="cChi" type="number" step="0.05" value="5.18"></div>
-      <div class="inp"><label>me*</label><input id="cMe" type="number" step="0.05" value="0.21"></div>
-      <div class="inp"><label>εr</label><input id="cEps" type="number" step="0.5" value="8.9"></div>
+      <div class="inp"><label>Bulk Eg (eV)</label><input id="cEg" type="number" step="0.05" value="2.40"></div>
+      <div class="inp"><label>Electronegativity χ (eV)</label><input id="cChi" type="number" step="0.05" value="5.18"></div>
+      <div class="inp"><label>me* (m₀)</label><input id="cMe" type="number" step="0.05" value="0.21"></div>
+      <div class="inp"><label>Dielectric εr</label><input id="cEps" type="number" step="0.5" value="8.9"></div>
     </div>
     <div style="display:flex;gap:10px">
       <button onclick="applyCustom()">Simulate Custom</button>
@@ -134,19 +142,19 @@
   </div>
 
   <div class="dash">
-    <h3>🧪 Periodic Table - Click Any Element</h3>
+    <h3>🧪 Key Photocatalytic & Nano Elements — Click Any Element</h3>
     <div class="periodic" id="periodic"></div>
-    <div class="info" id="elInfo"><b>Click any element 👆</b></div>
+    <div class="info" id="elInfo"><b>Click any element above 👆</b> to inspect its atomic number, electronegativity (χ), and role in nanoscience.</div>
   </div>
 
   <div class="dash" style="font-size:12px;color:#9ca3af">
-    <h3>SOURCES</h3>
-    <p>Brus 1984 • Butler & Ginley 1978 • Fujishima & Honda 1972 • Xu & Schoonen 2000 • Wang 2009 • Link & El-Sayed 2003</p>
+    <h3>SCIENTIFIC SOURCES</h3>
+    <p style="margin-top:6px">Brus (1984) • Butler & Ginley (1978) • Fujishima & Honda (1972) • Xu & Schoonen (2000) • Wang et al. (2009) • Link & El-Sayed (2003)</p>
   </div>
 
   <div class="footer">
     Created & Developed by <strong>AhmedSamirGhazy</strong><br>
-    Nanoscience - Kafr El Sheikh University • V3 - 14 Materials
+    Nanoscience & Nanotechnology - Kafr El Sheikh University • V3 - 14 Materials
   </div>
 
 </div>
@@ -158,13 +166,215 @@ const M0 = 9.1093837e-31;
 const EPS0 = 8.8541878e-12;
 
 const PRESETS = [
-  { name: "TiO₂", sub: "UV", eg: 3.20, chi: 5.81, me: 1, mh: .8, eps: 48, color: "#60a5fa", desc: "UV photocatalysis benchmark." },
-  { name: "ZnO", sub: "Wurtzite", eg: 3.37, chi: 5.79, me: .24, mh: .59, eps: 8.5, color: "#34d399", desc: "Sunscreen, UV/blue emission." },
-  { name: "CdS", sub: "Visible", eg: 2.42, chi: 5.18, me: .21, mh: .8, eps: 8.9, color: "#fbbf24", desc: "Visible H2 evolution." },
-  { name: "g-C₃N₄", sub: "2D", eg: 2.70, chi: 4.73, me: .5, mh: .7, eps: 7, color: "#c084fc", desc: "Metal-free CO2 reduction." },
-  { name: "CdSe", sub: "QD", eg: 1.74, chi: 5.05, me: .13, mh: .45, eps: 10.2, color: "#ef4444", desc: "Famous QD, QLED." },
-  { name: "ZnS", sub: "Blue", eg: 3.60, chi: 5.26, me: .28, mh: .5, eps: 8.3, color: "#fde047", desc: "Blue LEDs." },
-  { name: "PbS", sub: "IR", eg: 0.41, chi: 4.9, me: .08, mh: .09, eps: 17, color: "#94a3b8", desc: "Night vision." },
-  { name: "Si", sub: "Electronics", eg: 1.12, chi: 4.9, me: .26, mh: .49, eps: 11.7, color: "#93c5fd", desc: "All electronics." },
-  { name: "Fe₂O₃", sub: "Hematite", eg: 2.10, chi: 5.88, me: .5, mh: .6, eps: 12, color: "#f97316", desc: "Water splitting." },
-  { name: "Cu₂O", sub: "Solar", eg: 2
+  { name: "TiO₂", sub: "UV Benchmark", eg: 3.20, chi: 5.81, me: 1.00, mh: 0.80, eps: 48.0, color: "#60a5fa", desc: "Anatase benchmark for UV photocatalysis and self-cleaning surfaces." },
+  { name: "ZnO", sub: "Wurtzite", eg: 3.37, chi: 5.79, me: 0.24, mh: 0.59, eps: 8.5, color: "#34d399", desc: "High electron mobility oxide for UV/blue optoelectronics and catalysis." },
+  { name: "CdS", sub: "Visible QD", eg: 2.42, chi: 5.18, me: 0.21, mh: 0.80, eps: 8.9, color: "#fbbf24", desc: "Visible-light active chalcogenide for green H₂ evolution." },
+  { name: "g-C₃N₄", sub: "2D Polymer", eg: 2.70, chi: 4.73, me: 0.50, mh: 0.70, eps: 7.0, color: "#c084fc", desc: "Metal-free 2D nanosheet ideal for CO₂ reduction and water splitting." },
+  { name: "CdSe", sub: "Quantum Dot", eg: 1.74, chi: 5.05, me: 0.13, mh: 0.45, eps: 10.2, color: "#ef4444", desc: "Classic tunable quantum dot used in QLED displays and bio-imaging." },
+  { name: "ZnS", sub: "Wide-Gap", eg: 3.60, chi: 5.26, me: 0.28, mh: 0.50, eps: 8.3, color: "#fde047", desc: "Wide-bandgap phosphor and shell material for core-shell QDs." },
+  { name: "PbS", sub: "Near-IR QD", eg: 0.41, chi: 4.90, me: 0.08, mh: 0.09, eps: 17.0, color: "#94a3b8", desc: "Strong quantum confinement IR material for solar cells and sensors." },
+  { name: "Si", sub: "Nano-Silicon", eg: 1.12, chi: 4.90, me: 0.26, mh: 0.49, eps: 11.7, color: "#93c5fd", desc: "Foundation of nanoelectronics and porous luminescent silicon." },
+  { name: "Fe₂O₃", sub: "Hematite", eg: 2.10, chi: 5.88, me: 0.50, mh: 0.60, eps: 12.0, color: "#f97316", desc: "Earth-abundant visible-light photoanode for oxygen evolution." },
+  { name: "Cu₂O", sub: "Solar Oxide", eg: 2.17, chi: 5.32, me: 0.58, mh: 0.66, eps: 7.6, color: "#fb7185", desc: "P-type semiconductor with strong visible absorption for H₂ generation." },
+  { name: "WO₃", sub: "Photoanode", eg: 2.70, chi: 6.59, me: 0.50, mh: 0.70, eps: 20.0, color: "#a3e635", desc: "Deep valence band oxide excellent for water oxidation and •OH generation." },
+  { name: "BiVO₄", sub: "Visible Oxide", eg: 2.40, chi: 6.04, me: 0.30, mh: 0.40, eps: 68.0, color: "#eab308", desc: "Leading visible-light photoanode for solar water splitting." },
+  { name: "MoS₂", sub: "2D TMD", eg: 1.80, chi: 5.32, me: 0.45, mh: 0.55, eps: 6.4, color: "#2dd4bf", desc: "2D monolayer transition metal dichalcogenide with direct band gap." },
+  { name: "GaAs", sub: "III-V Nano", eg: 1.42, chi: 4.75, me: 0.067, mh: 0.45, eps: 12.9, color: "#818cf8", desc: "High-efficiency III-V semiconductor for nanophotonics and solar cells." }
+];
+
+const ELEMENTS = [
+  { sym: "C", z: 6, type: "nonmetal", chi: "6.27 eV", role: "Forms graphene, carbon nanotubes (CNTs), and g-C₃N₄ 2D photocatalysts." },
+  { sym: "N", z: 7, type: "nonmetal", chi: "7.30 eV", role: "Key dopant in TiO₂ to narrow band gap into visible light; core of g-C₃N₄." },
+  { sym: "O", z: 8, type: "nonmetal", chi: "7.54 eV", role: "Forms metal oxide semiconductors (TiO₂, ZnO, Fe₂O₃, WO₃)." },
+  { sym: "Si", z: 14, type: "semi", chi: "4.77 eV", role: "Silicon quantum dots exhibit size-tunable photoluminescence." },
+  { sym: "S", z: 16, type: "nonmetal", chi: "6.22 eV", role: "Chalcogenide anion in CdS, ZnS, MoS₂, and PbS quantum dots." },
+  { sym: "Ti", z: 22, type: "metal", chi: "3.45 eV", role: "Base metal for TiO₂ (Anatase/Rutile) nanoparticles and nanotubes." },
+  { sym: "Fe", z: 26, type: "metal", chi: "4.06 eV", role: "Used in magnetic Fe₃O₄ nanoparticles and α-Fe₂O₃ hematite photoanodes." },
+  { sym: "Cu", z: 29, type: "metal", chi: "4.48 eV", role: "Plasmonic Cu nanoparticles and Cu₂O p-type solar photocatalysts." },
+  { sym: "Zn", z: 30, type: "metal", chi: "4.45 eV", role: "Forms ZnO nanorods and ZnS wide-bandgap quantum dot shells." },
+  { sym: "Ga", z: 31, type: "metal", chi: "3.20 eV", role: "Essential III-V semiconductor component in GaAs and GaN nanowires." },
+  { sym: "Se", z: 34, type: "nonmetal", chi: "5.89 eV", role: "Forms CdSe and ZnSe quantum dots with bright tunable emission." },
+  { sym: "Mo", z: 42, type: "metal", chi: "3.90 eV", role: "Forms 2D MoS₂ nanosheets used as co-catalysts for H₂ evolution." },
+  { sym: "Cd", z: 48, type: "metal", chi: "4.33 eV", role: "Core cation in classic CdS, CdSe, and CdTe colloidal quantum dots." },
+  { sym: "Au", z: 79, type: "metal", chi: "5.77 eV", role: "Exhibits strong Localized Surface Plasmon Resonance (LSPR) at ~520 nm." }
+];
+
+let activeIdx = 0;
+let currentMat = { ...PRESETS[0] };
+
+function calc(mat, d_nm, ph) {
+  const R = (d_nm / 2) * 1e-9;
+  const mu = ((mat.me * mat.mh) / (mat.me + mat.mh)) * M0;
+  const conf = (HBAR * HBAR * Math.PI * Math.PI) / (2 * mu * R * R * EC);
+  const coul = (1.786 * EC) / (4 * Math.PI * EPS0 * mat.eps * R);
+  const eg = Math.max(0.2, mat.eg + conf - coul);
+  const lam = 1240 / eg;
+  const shift = 0.05916 * ph;
+  const ecb = (mat.chi - 4.5 - 0.5 * eg) - shift;
+  const evb = ecb + eg;
+
+  return {
+    eg, lam, ecb, evb,
+    potH2: 0.0 - shift,
+    potO2S: -0.33,
+    potO2: 1.23 - shift,
+    potOH: 2.38 - shift
+  };
+}
+
+function renderCards() {
+  const d = parseFloat(document.getElementById("dSlider").value);
+  const ph = parseFloat(document.getElementById("pSlider").value);
+  document.getElementById("cards").innerHTML = PRESETS.map((m, i) => {
+    const r = calc(m, d, ph);
+    return `
+      <div class="mat-card ${i === activeIdx ? "active" : ""}" onclick="selectPreset(${i})">
+        <div class="orb" style="background: radial-gradient(circle at 30% 30%, #fff, ${m.color} 55%, #090d16)"></div>
+        <div style="font-weight:800;font-size:15px">${m.name}</div>
+        <div style="font-size:11.5px;color:#9ca3af;margin-bottom:6px">${m.sub}</div>
+        <div style="font-size:13px;font-weight:800;color:#06b6d4">${r.eg.toFixed(2)} eV • ${Math.round(r.lam)} nm</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function selectPreset(i) {
+  activeIdx = i;
+  currentMat = { ...PRESETS[i] };
+  document.getElementById("title").textContent = `${currentMat.name} — Band Alignment & Redox Activity`;
+  document.getElementById("desc").textContent = currentMat.desc;
+  update();
+}
+
+function applyCustom() {
+  activeIdx = -1;
+  const eg = parseFloat(document.getElementById("cEg").value) || 2.4;
+  const chi = parseFloat(document.getElementById("cChi").value) || 5.18;
+  const me = parseFloat(document.getElementById("cMe").value) || 0.21;
+  const eps = parseFloat(document.getElementById("cEps").value) || 8.9;
+  currentMat = { name: "Custom Catalyst", eg, chi, me, mh: 0.65, eps, desc: `Custom material (Eg = ${eg} eV, χ = ${chi} eV).` };
+  document.getElementById("title").textContent = "Custom Catalyst — Band Alignment";
+  document.getElementById("desc").textContent = currentMat.desc;
+  update();
+}
+
+function drawCanvas(r) {
+  const cv = document.getElementById("cv");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const minV = -2.0, maxV = 3.5, padT = 26, padB = 26;
+  const plotH = H - padT - padB;
+  const vToY = (v) => padT + ((v - minV) / (maxV - minV)) * plotH;
+
+  ctx.strokeStyle = "#1f2937";
+  ctx.font = "11px monospace";
+  ctx.fillStyle = "#6b7280";
+  for (let v = -2; v <= 3.5; v += 0.5) {
+    const y = vToY(v);
+    ctx.beginPath(); ctx.moveTo(50, y); ctx.lineTo(W - 14, y); ctx.stroke();
+    ctx.fillText(`${v > 0 ? "+" : ""}${v.toFixed(1)}V`, 6, y + 4);
+  }
+
+  const bx = 80, bw = 135;
+  const yCB = Math.max(padT + 8, Math.min(H - padB - 20, vToY(r.ecb)));
+  const yVB = Math.max(yCB + 14, Math.min(H - padB - 8, vToY(r.evb)));
+
+  ctx.fillStyle = "rgba(6, 182, 212, 0.25)";
+  ctx.strokeStyle = "#06b6d4"; ctx.lineWidth = 2;
+  ctx.fillRect(bx, padT, bw, yCB - padT);
+  ctx.strokeRect(bx, padT, bw, yCB - padT);
+
+  ctx.fillStyle = "rgba(16, 185, 129, 0.25)";
+  ctx.strokeStyle = "#10b981";
+  ctx.fillRect(bx, yVB, bw, H - padB - yVB);
+  ctx.strokeRect(bx, yVB, bw, H - padB - yVB);
+
+  ctx.fillStyle = "#e0f2fe"; ctx.font = "bold 12px sans-serif";
+  ctx.fillText(`CB: ${r.ecb.toFixed(2)} V`, bx + 10, Math.max(padT + 15, yCB - 7));
+  ctx.fillStyle = "#d1fae5";
+  ctx.fillText(`VB: +${r.evb.toFixed(2)} V`, bx + 10, Math.min(H - padB - 5, yVB + 17));
+
+  const mx = bx + bw / 2;
+  ctx.strokeStyle = "#fbbf24"; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(mx, yCB); ctx.lineTo(mx, yVB); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#fbbf24";
+  ctx.fillText(`Eg = ${r.eg.toFixed(2)} eV`, mx - 35, (yCB + yVB) / 2 + 4);
+
+  const rx1 = 240, rx2 = W - 16;
+  const refs = [
+    { label: `H⁺/H₂ (${r.potH2.toFixed(2)}V)`, v: r.potH2, c: "#38bdf8", off: -6 },
+    { label: `O₂/•O₂⁻ (${r.potO2S.toFixed(2)}V)`, v: r.potO2S, c: "#a78bfa", off: 14 },
+    { label: `O₂/H₂O (+${r.potO2.toFixed(2)}V)`, v: r.potO2, c: "#34d399", off: -6 },
+    { label: `OH⁻/•OH (+${r.potOH.toFixed(2)}V)`, v: r.potOH, c: "#f472b6", off: -6 }
+  ];
+
+  refs.forEach(item => {
+    const ry = vToY(item.v);
+    ctx.strokeStyle = item.c; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(rx1, ry); ctx.lineTo(rx2, ry); ctx.stroke();
+    ctx.fillStyle = item.c; ctx.font = "bold 11px sans-serif";
+    ctx.fillText(item.label, rx1 + 4, ry + item.off);
+  });
+}
+
+function update() {
+  const d = parseFloat(document.getElementById("dSlider").value);
+  const ph = parseFloat(document.getElementById("pSlider").value);
+  document.getElementById("dLab").textContent = `${d.toFixed(1)} nm`;
+  document.getElementById("pLab").textContent = `pH ${ph.toFixed(1)}`;
+
+  renderCards();
+  const r = calc(currentMat, d, ph);
+
+  const reg = r.lam < 400 ? "UV" : (r.lam <= 700 ? "Visible" : "IR");
+  document.getElementById("egV").textContent = `${r.eg.toFixed(2)} eV`;
+  document.getElementById("lamV").textContent = `${Math.round(r.lam)} nm (${reg})`;
+  document.getElementById("ecbV").textContent = `${r.ecb >= 0 ? "+" : ""}${r.ecb.toFixed(2)} V`;
+  document.getElementById("evbV").textContent = `${r.evb >= 0 ? "+" : ""}${r.evb.toFixed(2)} V`;
+
+  const isVis = r.lam >= 400;
+  const canH2 = r.ecb < r.potH2;
+  const canO2S = r.ecb < r.potO2S;
+  const canOH = r.evb > r.potOH;
+
+  document.getElementById("status").innerHTML = `
+    <div class="status"><span>Visible-Light Harvesting (λ ≥ 400 nm)</span><span class="${isVis ? "yes" : "no"}">${isVis ? "Active (Solar)" : "UV Only"}</span></div>
+    <div class="status"><span>Green H₂ Evolution (ECB &lt; H⁺/H₂)</span><span class="${canH2 ? "yes" : "no"}">${canH2 ? "Favorable" : "Unfavorable"}</span></div>
+    <div class="status"><span>•O₂⁻ Superoxide Generation</span><span class="${canO2S ? "yes" : "no"}">${canO2S ? "Active" : "Inactive"}</span></div>
+    <div class="status"><span>•OH Hydroxyl Radical Oxidation</span><span class="${canOH ? "yes" : "no"}">${canOH ? "Active" : "Inactive"}</span></div>
+  `;
+
+  drawCanvas(r);
+}
+
+function initPeriodic() {
+  const box = document.getElementById("periodic");
+  box.innerHTML = ELEMENTS.map((el, i) => `
+    <div class="el ${el.type}" id="el-${i}" onclick="showEl(${i})">
+      <div style="font-size:9px;opacity:.8">${el.z}</div>
+      <div style="font-size:14px">${el.sym}</div>
+    </div>
+  `).join("");
+}
+
+function showEl(i) {
+  document.querySelectorAll(".el").forEach(e => e.classList.remove("act"));
+  document.getElementById(`el-${i}`).classList.add("act");
+  const el = ELEMENTS[i];
+  document.getElementById("elInfo").innerHTML = `
+    <b style="color:#06b6d4;font-size:15px">${el.sym} (Atomic Number: ${el.z})</b> • Mulliken χ: <b>${el.chi}</b><br>
+    <span style="color:#d1d5db">${el.role}</span>
+  `;
+}
+
+document.getElementById("dSlider").addEventListener("input", update);
+document.getElementById("pSlider").addEventListener("input", update);
+
+initPeriodic();
+update();
+</script>
+</body>
+</html>
