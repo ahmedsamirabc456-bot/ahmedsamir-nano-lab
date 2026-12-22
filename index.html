@@ -1,909 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhotoNano Atlas — AhmedSamirGhazy</title>
-  <style>
-    :root {
-      --bg-main: #090d16;
-      --bg-card: #111827;
-      --bg-card-hover: #182236;
-      --bg-input: #0b111e;
-      --border: #1f2937;
-      --text-primary: #f3f4f6;
-      --text-secondary: #9ca3af;
-      --text-muted: #6b7280;
-      --accent-green: #10b981;
-      --accent-cyan: #06b6d4;
-      --accent-amber: #f59e0b;
-      --accent-purple: #8b5cf6;
-      --accent-red: #ef4444;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhotoNano Atlas - AhmedSamirGhazy</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+  body { background: #090d16; color: #f3f4f6; padding: 16px; line-height: 1.6; }
+  .container { max-width: 1100px; margin: 0 auto; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    }
+  .big-name {
+    text-align: center;
+    background: linear-gradient(135deg, #1e3a8a, #06b6d4, #7c3aed);
+    padding: 28px 15px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+  }
+  .big-name h1 { font-size: 42px; font-weight: 900; color: #fff; }
+  .big-name p { font-size: 15px; color: #fef08a; font-weight: 800; margin-top: 6px; }
+  .big-name small { font-size: 13px; color: #fff; }
 
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-primary);
-      line-height: 1.6;
-      padding: 24px 16px 60px;
-    }
+  .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 18px; }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+  .hero h2 { font-size: 30px; }
+  .hero p { color: #9ca3af; font-size: 14px; margin-top: 8px; }
+  .pill { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+  .pill b { color: #34d399; font-family: monospace; }
+  .pill small { color: #9ca3af; }
 
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  @media (max-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .mat-card { background: #111827; border: 1.5px solid #1f2937; border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; }
+  .mat-card.active { border-color: #06b6d4; box-shadow: 0 0 18px rgba(6,182,212,.3); }
+  .orb { width: 40px; height: 40px; border-radius: 50%; margin: 0 auto 8px; }
 
-    /* Header */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent-cyan);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
+  .panel { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 18px; margin-bottom: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 700px) { .panel { grid-template-columns: 1fr; } }
+  input[type=range] { width: 100%; accent-color: #06b6d4; }
 
-    .badge::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-cyan);
-      box-shadow: 0 0 10px var(--accent-cyan);
-    }
+  .dash { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+  .dash-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+  @media (max-width: 850px) { .dash-grid { grid-template-columns: 1fr; } }
+  canvas { width: 100%; height: 340px; background: #0b111e; border-radius: 10px; }
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .metric { background: #0b111e; border: 1px solid #1f2937; border-radius: 10px; padding: 12px; }
+  .status { display: flex; justify-content: space-between; background: #0b111e; border: 1px solid #1f2937; padding: 9px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 8px; }
+  .yes { color: #34d399; font-weight: 800; }
+  .no { color: #f87171; font-weight: 800; }
+  .eq { background: #0b111e; border: 1px solid #1f2937; border-radius: 10px; padding: 12px; font-family: monospace; font-size: 12px; color: #a5f3fc; margin-top: 12px; }
 
-    .hero {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 24px;
-      margin-bottom: 32px;
-      align-items: start;
-    }
+  .builder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
+  @media (max-width: 768px) { .builder { grid-template-columns: 1fr 1fr; } }
+  .inp { background: #0b111e; border: 1px solid #1f2937; border-radius: 10px; padding: 10px; }
+  .inp input { width: 100%; background: #111827; border: 1px solid #1f2937; color: #fff; padding: 8px; border-radius: 8px; font-weight: 700; }
+  button { background: #06b6d4; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+  button.sec { background: #0b111e; color: #fff; border: 1px solid #1f2937; }
 
-    @media (max-width: 820px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
-      font-weight: 800;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #ffffff 30%, #6ee7b7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--text-secondary);
-      font-size: 15px;
-    }
-
-    .theory-pills {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .pill-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-    }
-
-    .pill-card .formula {
-      font-family: "Courier New", monospace;
-      font-weight: 700;
-      color: var(--accent-green);
-      font-size: 15px;
-    }
-
-    .pill-card .desc {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-
-    /* Material Selector Cards */
-    .materials-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 768px) {
-      .materials-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .mat-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .mat-card:hover {
-      background: var(--bg-card-hover);
-      transform: translateY(-2px);
-    }
-
-    .mat-card.active {
-      border-color: var(--accent-cyan);
-      background: linear-gradient(180deg, rgba(6, 182, 212, 0.12), var(--bg-card));
-      box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
-    }
-
-    .orb {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      margin: 0 auto 10px;
-      box-shadow: inset -6px -6px 12px rgba(0,0,0,0.6), 0 0 16px rgba(255,255,255,0.15);
-    }
-
-    .mat-name {
-      font-weight: 700;
-      font-size: 16px;
-    }
-
-    .mat-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
-    }
-
-    .mat-val {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent-cyan);
-    }
-
-    /* Controls Panel */
-    .controls-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 24px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    @media (max-width: 700px) {
-      .controls-panel {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .control-group label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 600;
-      margin-bottom: 8px;
-      font-size: 14px;
-    }
-
-    .val-badge {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-family: monospace;
-      font-size: 15px;
-      color: var(--accent-green);
-      font-weight: 700;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent-cyan);
-      cursor: pointer;
-      height: 6px;
-    }
-
-    .scale-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    /* Main Analytical Dashboard */
-    .dashboard {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-desc {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-
-    .dash-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    @media (max-width: 850px) {
-      .dash-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Band Alignment Canvas Box */
-    .diagram-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    canvas {
-      width: 100%;
-      height: 340px;
-      display: block;
-    }
-
-    /* Metrics & Feasibility Cards */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .metric-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .metric-box .m-val {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .metric-box .m-lbl {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .status-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .status-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-    }
-
-    .tag {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .tag.yes {
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .tag.no {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
-    /* Equation Box */
-    .equation-banner {
-      margin-top: 20px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-family: "Courier New", monospace;
-      font-size: 13.5px;
-      color: #a5f3fc;
-    }
-
-    /* Custom Material Builder */
-    .builder-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 768px) {
-      .builder-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .input-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .input-card label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
-
-    .input-card input {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      background: var(--accent-cyan);
-      color: #041014;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    button:hover {
-      opacity: 0.9;
-    }
-
-    button.secondary {
-      background: var(--bg-input);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-    }
-
-    /* References */
-    .sources {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-    }
-
-    .sources h3 {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
-
-    .sources ol {
-      padding-left: 20px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .footer {
-      margin-top: 28px;
-      text-align: center;
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .footer strong {
-      color: var(--accent-cyan);
-      letter-spacing: 0.5px;
-    }
-  </style>
+  .periodic { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 12px; }
+  .el { padding: 8px 2px; text-align: center; border-radius: 8px; cursor: pointer; font-size: 11px; font-weight: 800; background: #0b111e; border: 1px solid #1f2937; }
+  .el.metal { background: #1e3a8a; }
+  .el.semi { background: #7c3aed; }
+  .el.act { background: #facc15; color: #000; }
+  .info { background: #0b111e; padding: 12px; border-radius: 10px; margin-top: 10px; font-size: 13px; }
+  .footer { text-align: center; color: #9ca3af; margin-top: 18px; }
+  .footer strong { color: #06b6d4; font-size: 16px; }
+</style>
 </head>
 <body>
-  <div class="container">
-    <!-- Top Badge -->
-    <div class="badge">PhotoNano Atlas • By AhmedSamirGhazy</div>
+<div class="container">
 
-    <!-- Hero Section -->
-    <div class="hero">
-      <div>
-        <h1>One catalyst,<br>tunable band edges</h1>
-        <p>
-          Explore how nanoscale quantum confinement and solution pH shift the conduction band (E<sub>CB</sub>) and valence band (E<sub>VB</sub>) of semiconductor photocatalysts. Adjust particle diameter from 1 to 100 nm to evaluate solar light harvesting, green hydrogen evolution (HER), and water pollutant degradation in real time.
-        </p>
-      </div>
-      <div class="theory-pills">
-        <div class="pill-card">
-          <div class="formula">ΔE<sub>g</sub>(d) ∝ 1 / d² − 1 / d</div>
-          <div class="desc">Brus quantum confinement & Coulomb exciton shift</div>
-        </div>
-        <div class="pill-card">
-          <div class="formula">E<sub>CB</sub> = χ − E<sup>e</sup> − ½E<sub>g</sub>(d)</div>
-          <div class="desc">Butler–Ginley absolute electronegativity band alignment</div>
-        </div>
-        <div class="pill-card">
-          <div class="formula">E(pH) = E⁰ − 0.05916 × pH</div>
-          <div class="desc">Nernstian interfacial band bending in aqueous media</div>
-        </div>
-      </div>
+  <div class="big-name">
+    <div style="font-size:12px;letter-spacing:2px;color:#a5f3fc;font-weight:800">● PHOTONANO ATLAS V3</div>
+    <h1>AhmedSamirGhazy</h1>
+    <p>Nanoscience & Nanotechnology | Kafr El Sheikh University | Egypt 🇪🇬</p>
+    <small>14 Materials • Periodic Table • Quantum Confinement Lab</small>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h2>One catalyst,<br>tunable band edges</h2>
+      <p>Explore how quantum confinement & pH shift ECB & EVB of 14 photocatalysts. Adjust diameter 1-100 nm to evaluate solar harvesting, H2 evolution & pollutant degradation.</p>
     </div>
-
-    <!-- 4 Preset Nanocatalysts -->
-    <div class="materials-grid" id="materialCards"></div>
-
-    <!-- Sliders Panel -->
-    <div class="controls-panel">
-      <div class="control-group">
-        <label>
-          <span>Nanoparticle Diameter (d)</span>
-          <span class="val-badge" id="diamLabel">8.0 nm</span>
-        </label>
-        <input type="range" id="diamSlider" min="1" max="100" step="0.5" value="8.0" />
-        <div class="scale-ticks">
-          <span>1 nm (Strong Confinement)</span>
-          <span>20 nm</span>
-          <span>50 nm</span>
-          <span>100 nm (Bulk)</span>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label>
-          <span>Solution Acidity (pH)</span>
-          <span class="val-badge" id="phLabel">pH 7.0</span>
-        </label>
-        <input type="range" id="phSlider" min="0" max="14" step="0.5" value="7.0" />
-        <div class="scale-ticks">
-          <span>pH 0 (Acidic)</span>
-          <span>pH 7 (Neutral)</span>
-          <span>pH 14 (Alkaline)</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Band Alignment Visualization & Results -->
-    <div class="dashboard">
-      <div class="section-title" id="activeTitle">TiO₂ (Anatase) — Band Alignment & Redox Activity</div>
-      <div class="section-desc" id="activeDesc">
-        Wide-bandgap metal oxide benchmark for UV photocatalysis, self-cleaning surfaces, and advanced oxidation processes.
-      </div>
-
-      <div class="dash-grid">
-        <div class="diagram-box">
-          <canvas id="bandCanvas" width="520" height="340"></canvas>
-        </div>
-
-        <div>
-          <div class="metrics-grid">
-            <div class="metric-box">
-              <div class="m-val" id="egVal">3.24 eV</div>
-              <div class="m-lbl">Effective Band Gap E<sub>g</sub>(d)</div>
-            </div>
-            <div class="metric-box">
-              <div class="m-val" id="lambdaVal">383 nm (UV)</div>
-              <div class="m-lbl">Absorption Edge (λ = 1240/E<sub>g</sub>)</div>
-            </div>
-            <div class="metric-box">
-              <div class="m-val" id="ecbVal">-0.72 V</div>
-              <div class="m-lbl">Conduction Band E<sub>CB</sub> (vs NHE)</div>
-            </div>
-            <div class="metric-box">
-              <div class="m-val" id="evbVal">+2.52 V</div>
-              <div class="m-lbl">Valence Band E<sub>VB</sub> (vs NHE)</div>
-            </div>
-          </div>
-
-          <div class="status-list" id="redoxStatus"></div>
-        </div>
-      </div>
-
-      <div class="equation-banner">
-        <span>E<sub>g</sub>(d) = E<sub>g,bulk</sub> + (ℏ²π² / 2μR²) − (1.786e² / 4πε₀ε<sub>r</sub>R)</span>
-        <span>1/μ = 1/m<sub>e</sub>* + 1/m<sub>h</sub>*</span>
-      </div>
-    </div>
-
-    <!-- Custom Material Builder -->
-    <div class="dashboard">
-      <div class="section-title">Build Your Own Nanophotocatalyst</div>
-      <div class="section-desc">
-        Enter bulk band gap, Mulliken electronegativity (χ), effective carrier masses, and relative dielectric constant to simulate any custom semiconductor nanomaterial.
-      </div>
-
-      <div class="builder-grid">
-        <div class="input-card">
-          <label>Bulk Band Gap E<sub>g</sub> (eV)</label>
-          <input type="number" id="customEg" step="0.05" value="2.40" />
-        </div>
-        <div class="input-card">
-          <label>Electronegativity χ (eV)</label>
-          <input type="number" id="customChi" step="0.05" value="5.18" />
-        </div>
-        <div class="input-card">
-          <label>Effective Mass m<sub>e</sub>* / m<sub>h</sub>* (m₀)</label>
-          <input type="number" id="customMe" step="0.05" value="0.21" />
-        </div>
-        <div class="input-card">
-          <label>Dielectric Constant ε<sub>r</sub></label>
-          <input type="number" id="customEps" step="0.5" value="8.9" />
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <button onclick="applyCustomMaterial()">Simulate Custom Material</button>
-        <button class="secondary" onclick="selectPreset(0)">Reset to TiO₂</button>
-      </div>
-    </div>
-
-    <!-- Scientific Sources -->
-    <div class="sources">
-      <h3>Scientific Equations & Peer-Reviewed Sources</h3>
-      <ol>
-        <li>A. Fujishima & K. Honda, <em>Electrochemical Photolysis of Water at a Semiconductor Electrode</em>, Nature 238, 37–38 (1972).</li>
-        <li>M. A. Butler & D. S. Ginley, <em>Prediction of Flatband Potentials at Semiconductor-Electrolyte Interfaces from Atomic Electronegativities</em>, J. Electrochem. Soc. 125, 228 (1978).</li>
-        <li>L. E. Brus, <em>Electron–electron and electron-hole interactions in small semiconductor crystallites: The size dependence of the lowest excited electronic state</em>, J. Chem. Phys. 80, 4403 (1984).</li>
-        <li>Y. Xu & M. A. A. Schoonen, <em>The absolute energy positions of conduction and valence bands of selected semiconducting minerals</em>, American Mineralogist 85, 543–556 (2000).</li>
-        <li>X. Wang et al., <em>A metal-free polymeric photocatalyst for hydrogen production from water under visible light</em>, Nature Materials 8, 76–80 (2009).</li>
-      </ol>
-    </div>
-
-    <div class="footer">
-      Created & Developed by <strong>AhmedSamirGhazy</strong> • Nanoscience & Nanotechnology
+    <div>
+      <div class="pill"><b>ΔEg(d) ∝ 1/d² - 1/d</b><br><small>Brus quantum confinement</small></div>
+      <div class="pill"><b>ECB = χ - 4.5 - ½Eg(d)</b><br><small>Butler-Ginley</small></div>
+      <div class="pill"><b>E(pH) = E⁰ - 0.05916 × pH</b><br><small>Nernstian bending</small></div>
     </div>
   </div>
 
-  <script>
-    // Physical Constants
-    const HBAR = 1.0545718e-34; // J*s
-    const E_CHARGE = 1.6021766e-19; // C
-    const M0 = 9.1093837e-31; // kg
-    const EPS0 = 8.8541878e-12; // F/m
+  <div class="grid" id="cards"></div>
 
-    const PRESETS = [
-      {
-        name: "TiO₂ (Anatase)",
-        sub: "UV Photocatalyst",
-        egBulk: 3.20,
-        chi: 5.81,
-        me: 1.0,
-        mh: 0.8,
-        eps: 48.0,
-        color: "#60a5fa",
-        desc: "Wide-bandgap metal oxide benchmark for UV photocatalysis, self-cleaning surfaces, and advanced oxidation processes."
-      },
-      {
-        name: "ZnO",
-        sub: "Wurtzite Nanocrystal",
-        egBulk: 3.37,
-        chi: 5.79,
-        me: 0.24,
-        mh: 0.59,
-        eps: 8.5,
-        color: "#34d399",
-        desc: "High electron mobility semiconductor with strong exciton binding energy (60 meV) and tunable UV/blue emission."
-      },
-      {
-        name: "CdS",
-        sub: "Visible Quantum Dot",
-        egBulk: 2.42,
-        chi: 5.18,
-        me: 0.21,
-        mh: 0.80,
-        eps: 8.9,
-        color: "#fbbf24",
-        desc: "Narrow-bandgap chalcogenide active under visible solar irradiation, widely studied for photocatalytic H₂ evolution."
-      },
-      {
-        name: "g-C₃N₄",
-        sub: "2D Polymeric Nanosheet",
-        egBulk: 2.70,
-        chi: 4.73,
-        me: 0.50,
-        mh: 0.70,
-        eps: 7.0,
-        color: "#c084fc",
-        desc: "Metal-free polymeric semiconductor with strongly negative conduction band ideal for CO₂ reduction and water splitting."
-      }
-    ];
+  <div class="panel">
+    <div>
+      <label style="display:flex;justify-content:space-between"><span>Diameter (d)</span><span id="dLab" style="color:#34d399">8.0 nm</span></label>
+      <input type="range" id="dSlider" min="1" max="100" step="0.5" value="8">
+    </div>
+    <div>
+      <label style="display:flex;justify-content:space-between"><span>pH</span><span id="pLab" style="color:#34d399">pH 7.0</span></label>
+      <input type="range" id="pSlider" min="0" max="14" step="0.5" value="7">
+    </div>
+  </div>
 
-    let activeIndex = 0;
-    let currentMat = { ...PRESETS[0] };
-
-    function computePhysics(mat, d_nm, ph) {
-      const R = (d_nm / 2) * 1e-9; // radius in meters
-      const mu = ((mat.me * mat.mh) / (mat.me + mat.mh)) * M0;
-
-      // Brus Equation terms in eV
-      const confinement = (Math.pow(HBAR, 2) * Math.pow(Math.PI, 2)) / (2 * mu * Math.pow(R, 2) * E_CHARGE);
-      const coulomb = (1.786 * E_CHARGE) / (4 * Math.PI * EPS0 * mat.eps * R);
-
-      const eg = Math.max(0.2, mat.egBulk + confinement - coulomb);
-      const lambda = 1240 / eg;
-
-      // Butler-Ginley + Nernstian pH shift
-      const nernstShift = 0.05916 * ph;
-      const ecb = (mat.chi - 4.5 - 0.5 * eg) - nernstShift;
-      const evb = ecb + eg;
-
-      // Redox potentials vs NHE at given pH
-      const potH2 = 0.0 - nernstShift;       // H+ / H2
-      const potO2Super = -0.33;              // O2 / •O2- (pH-independent single electron)
-      const potO2 = 1.23 - nernstShift;      // O2 / H2O
-      const potOH = 2.38 - nernstShift;      // OH- / •OH
-
-      return { eg, lambda, ecb, evb, potH2, potO2Super, potO2, potOH };
-    }
-
-    function renderMaterialCards() {
-      const container = document.getElementById("materialCards");
-      const d = parseFloat(document.getElementById("diamSlider").value);
-      const ph = parseFloat(document.getElementById("phSlider").value);
-
-      container.innerHTML = PRESETS.map((m, idx) => {
-        const res = computePhysics(m, d, ph);
-        const isActive = idx === activeIndex ? "active" : "";
-        return `
-          <div class="mat-card ${isActive}" onclick="selectPreset(${idx})">
-            <div class="orb" style="background: radial-gradient(circle at 30% 30%, #ffffff, ${m.color} 55%, #090d16);"></div>
-            <div class="mat-name">${m.name}</div>
-            <div class="mat-sub">${m.sub}</div>
-            <div class="mat-val">${res.eg.toFixed(2)} eV • ${Math.round(res.lambda)} nm</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function selectPreset(idx) {
-      activeIndex = idx;
-      currentMat = { ...PRESETS[idx] };
-      document.getElementById("activeTitle").textContent = `${currentMat.name} — Band Alignment & Redox Activity`;
-      document.getElementById("activeDesc").textContent = currentMat.desc;
-      updateSimulation();
-    }
-
-    function applyCustomMaterial() {
-      activeIndex = -1;
-      const eg = parseFloat(document.getElementById("customEg").value) || 2.5;
-      const chi = parseFloat(document.getElementById("customChi").value) || 5.2;
-      const me = parseFloat(document.getElementById("customMe").value) || 0.25;
-      const eps = parseFloat(document.getElementById("customEps").value) || 10.0;
-
-      currentMat = {
-        name: "Custom Nanomaterial",
-        sub: "User-Defined",
-        egBulk: eg,
-        chi: chi,
-        me: me,
-        mh: 0.65,
-        eps: eps,
-        color: "#06b6d4",
-        desc: `Custom simulated semiconductor (E_g,bulk = ${eg} eV, χ = ${chi} eV, ε_r = ${eps}).`
-      };
-
-      document.getElementById("activeTitle").textContent = `Custom Nanomaterial — Band Alignment & Redox Activity`;
-      document.getElementById("activeDesc").textContent = currentMat.desc;
-      updateSimulation();
-    }
-
-    function getSpectrumRegion(lambda) {
-      if (lambda < 400) return "UV";
-      if (lambda <= 700) return "Visible";
-      return "Near-IR";
-    }
-
-    function drawBandDiagram(res) {
-      const canvas = document.getElementById("bandCanvas");
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width;
-      const H = canvas.height;
-
-      ctx.clearRect(0, 0, W, H);
-
-      // Energy Scale: -2.0 V (top) to +3.5 V (bottom) vs NHE
-      const minV = -2.0;
-      const maxV = 3.5;
-      const padTop = 28;
-      const padBot = 28;
-      const plotH = H - padTop - padBot;
-
-      const vToY = (v) => padTop + ((v - minV) / (maxV - minV)) * plotH;
-
-      // Grid lines
-      ctx.strokeStyle = "#1f2937";
-      ctx.lineWidth = 1;
-      ctx.font = "11px monospace";
-      ctx.fillStyle = "#6b7280";
-
-      for (let v = -2; v <= 3.5; v += 0.5) {
-        const y = vToY(v);
-        ctx.beginPath();
-        ctx.moveTo(52, y);
-        ctx.lineTo(W - 16, y);
-        ctx.stroke();
-        ctx.fillText(`${v > 0 ? "+" : ""}${v.toFixed(1)}V`, 8, y + 4);
-      }
-
-      // Draw CB & VB blocks
-      const barX = 85;
-      const barW = 140;
-      const yCB = vToY(res.ecb);
-      const yVB = vToY(res.evb);
-
-      // Conduction Band (top block)
-      ctx.fillStyle = "rgba(6, 182, 212, 0.25)";
-      ctx.strokeStyle = "#06b6d4";
-      ctx.lineWidth = 2;
-      ctx.fillRect(barX, padTop, barW, Math.max(8, yCB - padTop));
-      ctx.strokeRect(barX, padTop, barW, Math.max(8, yCB - padTop));
-
-      // Valence Band (bottom block)
-      ctx.fillStyle = "rgba(16, 185, 129, 0.25)";
-      ctx.strokeStyle = "#10b981";
-      ctx.fillRect(barX, yVB, barW, Math.max(8, H - padBot - yVB));
-      ctx.strokeRect(barX, yVB, barW, Math.max(8, H - padBot - yVB));
-
-      // Labels on Bands
-      ctx.fillStyle = "#e0f2fe";
-      ctx.font = "bold 12px sans-serif";
-      ctx.fillText(`CB: ${res.ecb.toFixed(2)} V`, barX + 12, Math.max(padTop + 16, yCB - 8));
-
-      ctx.fillStyle = "#d1fae5";
-      ctx.fillText(`VB: +${res.evb.toFixed(2)} V`, barX + 12, Math.min(H - padBot - 6, yVB + 18));
-
-      // Band Gap Arrow
-      const midX = barX + barW / 2;
-      ctx.strokeStyle = "#fbbf24";
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(midX, yCB);
-      ctx.lineTo(midX, yVB);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = "#fbbf24";
-      ctx.font = "bold 12px sans-serif";
-      ctx.fillText(`Eg = ${res.eg.toFixed(2)} eV`, midX - 36, (yCB + yVB) / 2 + 4);
-
-      // Redox Potential Reference Lines (Right side)
-      const refX1 = 250;
-      const refX2 = W - 20;
-
-      const refs = [
-        { label: `H⁺/H₂ (${res.potH2.toFixed(2)}V)`, v: res.potH2, color: "#38bdf8" },
-        { label: `O₂/•O₂⁻ (${res.potO2Super.toFixed(2)}V)`, v: res.potO2Super, color: "#a78bfa" },
-        { label: `O₂/H₂O (+${res.potO2.toFixed(2)}V)`, v: res.potO2, color: "#34d399" },
-        { label: `OH⁻/•OH (+${res.potOH.toFixed(2)}V)`, v: res.potOH, color: "#f472b6" }
-      ];
-
-      refs.forEach((r) => {
-        const ry = vToY(r.v);
-        ctx.strokeStyle = r.color;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.moveTo(refX1, ry);
-        ctx.lineTo(refX2, ry);
-        ctx.stroke();
-
-        ctx.fillStyle = r.color;
-        ctx.font = "bold 11.5px sans-serif";
-        ctx.fillText(r.label, refX1 + 6, ry - 5);
-      });
-    }
-
-    function updateSimulation() {
-      const d = parseFloat(document.getElementById("diamSlider").value);
-      const ph = parseFloat(document.getElementById("phSlider").value);
-
-      document.getElementById("diamLabel").textContent = `${d.toFixed(1)} nm`;
-      document.getElementById("phLabel").textContent = `pH ${ph.toFixed(1)}`;
-
-      renderMaterialCards();
-
-      const res = computePhysics(currentMat, d, ph);
-
-      document.getElementById("egVal").textContent = `${res.eg.toFixed(2)} eV`;
-      document.getElementById("lambdaVal").textContent = `${Math.round(res.lambda)} nm (${getSpectrumRegion(res.lambda)})`;
-      document.getElementById("ecbVal").textContent = `${res.ecb >= 0 ? "+" : ""}${res.ecb.toFixed(2)} V`;
-      document.getElementById("evbVal").textContent = `${res.evb >= 0 ? "+" : ""}${res.evb.toFixed(2)} V`;
-
-      // Check thermodynamic feasibility
-      const canH2 = res.ecb < res.potH2;
-      const canSuperoxide = res.ecb < res.potO2Super;
-      const canO2 = res.evb > res.potO2;
-      const canOH = res.evb > res.potOH;
-      const isVisible = res.lambda >= 400;
-
-      document.getElementById("redoxStatus").innerHTML = `
-        <div class="status-item">
-          <span>Visible-Light Activation (λ ≥ 400 nm)</span>
-          <span class="tag ${isVisible ? "yes" : "no"}">${isVisible ? "Active (Solar)" : "UV Only"}</span>
+  <div class="dash">
+    <h3 id="title">TiO₂ — Band Alignment</h3>
+    <p id="desc" style="color:#9ca3af;font-size:13px;margin:6px 0 14px">Wide-bandgap benchmark.</p>
+    <div class="dash-grid">
+      <div><canvas id="cv" width="520" height="340"></canvas></div>
+      <div>
+        <div class="metrics">
+          <div class="metric"><b id="egV">3.24 eV</b><br><small>Eg(d)</small></div>
+          <div class="metric"><b id="lamV">383 nm</b><br><small>Absorption</small></div>
+          <div class="metric"><b id="ecbV">-0.72 V</b><br><small>ECB</small></div>
+          <div class="metric"><b id="evbV">+2.52 V</b><br><small>EVB</small></div>
         </div>
-        <div class="status-item">
-          <span>Green H₂ Evolution (E<sub>CB</sub> &lt; E<sub>H⁺/H₂</sub>)</span>
-          <span class="tag ${canH2 ? "yes" : "no"}">${canH2 ? "Thermodynamically Favorable" : "Unfavorable"}</span>
-        </div>
-        <div class="status-item">
-          <span>•O₂⁻ Radical Generation (Pollutant Removal)</span>
-          <span class="tag ${canSuperoxide ? "yes" : "no"}">${canSuperoxide ? "Active" : "Inactive"}</span>
-        </div>
-        <div class="status-item">
-          <span>•OH Radical Generation (AOP Oxidation)</span>
-          <span class="tag ${canOH ? "yes" : "no"}">${canOH ? "Active" : "Inactive"}</span>
-        </div>
-      `;
+        <div id="status"></div>
+      </div>
+    </div>
+    <div class="eq">Eg(d) = Eg,bulk + (h²π² / 2μR²) - (1.786e² / 4πε₀εrR) | 1/μ = 1/me* + 1/mh*</div>
+  </div>
 
-      drawBandDiagram(res);
-    }
+  <div class="dash">
+    <h3>Build Your Own Nanophotocatalyst</h3>
+    <div class="builder">
+      <div class="inp"><label>Bulk Eg</label><input id="cEg" type="number" step="0.05" value="2.40"></div>
+      <div class="inp"><label>χ</label><input id="cChi" type="number" step="0.05" value="5.18"></div>
+      <div class="inp"><label>me*</label><input id="cMe" type="number" step="0.05" value="0.21"></div>
+      <div class="inp"><label>εr</label><input id="cEps" type="number" step="0.5" value="8.9"></div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button onclick="applyCustom()">Simulate Custom</button>
+      <button class="sec" onclick="selectPreset(0)">Reset TiO₂</button>
+    </div>
+  </div>
 
-    document.getElementById("diamSlider").addEventListener("input", updateSimulation);
-    document.getElementById("phSlider").addEventListener("input", updateSimulation);
+  <div class="dash">
+    <h3>🧪 Periodic Table - Click Any Element</h3>
+    <div class="periodic" id="periodic"></div>
+    <div class="info" id="elInfo"><b>Click any element 👆</b></div>
+  </div>
 
-    // Initial render
-    updateSimulation();
-  </script>
-</body>
-</html>
+  <div class="dash" style="font-size:12px;color:#9ca3af">
+    <h3>SOURCES</h3>
+    <p>Brus 1984 • Butler & Ginley 1978 • Fujishima & Honda 1972 • Xu & Schoonen 2000 • Wang 2009 • Link & El-Sayed 2003</p>
+  </div>
+
+  <div class="footer">
+    Created & Developed by <strong>AhmedSamirGhazy</strong><br>
+    Nanoscience - Kafr El Sheikh University • V3 - 14 Materials
+  </div>
+
+</div>
+
+<script>
+const HBAR = 1.0545718e-34;
+const EC = 1.6021766e-19;
+const M0 = 9.1093837e-31;
+const EPS0 = 8.8541878e-12;
+
+const PRESETS = [
+  { name: "TiO₂", sub: "UV", eg: 3.20, chi: 5.81, me: 1, mh: .8, eps: 48, color: "#60a5fa", desc: "UV photocatalysis benchmark." },
+  { name: "ZnO", sub: "Wurtzite", eg: 3.37, chi: 5.79, me: .24, mh: .59, eps: 8.5, color: "#34d399", desc: "Sunscreen, UV/blue emission." },
+  { name: "CdS", sub: "Visible", eg: 2.42, chi: 5.18, me: .21, mh: .8, eps: 8.9, color: "#fbbf24", desc: "Visible H2 evolution." },
+  { name: "g-C₃N₄", sub: "2D", eg: 2.70, chi: 4.73, me: .5, mh: .7, eps: 7, color: "#c084fc", desc: "Metal-free CO2 reduction." },
+  { name: "CdSe", sub: "QD", eg: 1.74, chi: 5.05, me: .13, mh: .45, eps: 10.2, color: "#ef4444", desc: "Famous QD, QLED." },
+  { name: "ZnS", sub: "Blue", eg: 3.60, chi: 5.26, me: .28, mh: .5, eps: 8.3, color: "#fde047", desc: "Blue LEDs." },
+  { name: "PbS", sub: "IR", eg: 0.41, chi: 4.9, me: .08, mh: .09, eps: 17, color: "#94a3b8", desc: "Night vision." },
+  { name: "Si", sub: "Electronics", eg: 1.12, chi: 4.9, me: .26, mh: .49, eps: 11.7, color: "#93c5fd", desc: "All electronics." },
+  { name: "Fe₂O₃", sub: "Hematite", eg: 2.10, chi: 5.88, me: .5, mh: .6, eps: 12, color: "#f97316", desc: "Water splitting." },
+  { name: "Cu₂O", sub: "Solar", eg: 2
