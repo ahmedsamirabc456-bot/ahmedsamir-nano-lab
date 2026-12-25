@@ -1,380 +1,833 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhotoNano Atlas V3 - AhmedSamirGhazy</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-  body { background: #090d16; color: #f3f4f6; padding: 16px; line-height: 1.6; }
-  .container { max-width: 1100px; margin: 0 auto; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AhmedSamirGhazy | مختبر التحديات والاختبارات العلمية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050b14;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --primary: #38bdf8;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
 
-  .big-name {
-    text-align: center;
-    background: linear-gradient(135deg, #1e3a8a, #06b6d4, #7c3aed);
-    padding: 28px 15px;
-    border-radius: 16px;
-    margin-bottom: 18px;
-    box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
-  }
-  .big-name h1 { font-size: clamp(28px, 6vw, 42px); font-weight: 900; color: #fff; margin: 4px 0; }
-  .big-name p { font-size: 15px; color: #fef08a; font-weight: 800; margin-top: 6px; }
-  .big-name small { font-size: 13px; color: #fff; display: block; margin-top: 4px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
 
-  .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 18px; }
-  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
-  .hero h2 { font-size: 30px; line-height: 1.2; }
-  .hero p { color: #9ca3af; font-size: 14px; margin-top: 8px; }
-  .pill { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; }
-  .pill b { color: #34d399; font-family: monospace; font-size: 14px; }
-  .pill small { color: #9ca3af; }
+    body {
+      background: radial-gradient(circle at top right, #0f2544 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
 
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
-  @media (max-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  .mat-card { background: #111827; border: 1.5px solid #1f2937; border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; transition: 0.2s; }
-  .mat-card:hover { transform: translateY(-2px); border-color: #374151; }
-  .mat-card.active { border-color: #06b6d4; background: #132136; box-shadow: 0 0 18px rgba(6,182,212,.3); }
-  .orb { width: 38px; height: 38px; border-radius: 50%; margin: 0 auto 8px; box-shadow: inset -5px -5px 10px rgba(0,0,0,0.6); }
+    /* Header */
+    header {
+      background: rgba(5, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-  .panel { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 18px; margin-bottom: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  @media (max-width: 700px) { .panel { grid-template-columns: 1fr; } }
-  input[type=range] { width: 100%; accent-color: #06b6d4; margin-top: 8px; cursor: pointer; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
 
-  .dash { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
-  .dash-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: center; }
-  @media (max-width: 850px) { .dash-grid { grid-template-columns: 1fr; } }
-  canvas { width: 100%; height: 340px; background: #0b111e; border: 1px solid #1f2937; border-radius: 10px; display: block; }
-  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .metric { background: #0b111e; border: 1px solid #1f2937; border-radius: 10px; padding: 12px; }
-  .metric b { font-size: 18px; color: #fff; }
-  .metric small { color: #9ca3af; }
-  .status { display: flex; justify-content: space-between; align-items: center; background: #0b111e; border: 1px solid #1f2937; padding: 9px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 8px; }
-  .yes { color: #34d399; font-weight: 800; }
-  .no { color: #f87171; font-weight: 800; }
-  .eq { background: #0b111e; border: 1px solid #1f2937; border-radius: 10px; padding: 12px; font-family: monospace; font-size: 12px; color: #a5f3fc; margin-top: 12px; }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #050b14;
+      font-size: 1.2rem;
+    }
 
-  .builder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
-  @media (max-width: 768px) { .builder { grid-template-columns: 1fr 1fr; } }
-  .inp { background: #0b111e; border: 1px solid #1f2937; border-radius: 10px; padding: 10px; }
-  .inp label { display: block; font-size: 12px; color: #9ca3af; margin-bottom: 4px; }
-  .inp input { width: 100%; background: #111827; border: 1px solid #1f2937; color: #fff; padding: 8px; border-radius: 8px; font-weight: 700; }
-  button { background: #06b6d4; color: #041014; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
-  button.sec { background: #0b111e; color: #fff; border: 1px solid #1f2937; }
+    .brand-text h1 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
 
-  .periodic { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
-  @media (max-width: 600px) { .periodic { grid-template-columns: repeat(5, 1fr); } }
-  .el { padding: 10px 4px; text-align: center; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 800; background: #0b111e; border: 1px solid #1f2937; transition: 0.15s; }
-  .el:hover { transform: scale(1.05); }
-  .el.metal { background: #1e3a8a; border-color: #3b82f6; }
-  .el.semi { background: #581c87; border-color: #a855f7; }
-  .el.nonmetal { background: #064e3b; border-color: #10b981; }
-  .el.act { background: #facc15 !important; color: #000 !important; border-color: #fff; }
-  .info { background: #0b111e; border: 1px solid #1f2937; padding: 14px; border-radius: 10px; margin-top: 12px; font-size: 13.5px; }
-  .footer { text-align: center; color: #9ca3af; margin-top: 18px; padding-bottom: 20px; }
-  .footer strong { color: #06b6d4; font-size: 16px; }
-</style>
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #0284c7); color: #050b14; }
+    .btn-accent { background: linear-gradient(135deg, var(--accent), #d97706); color: #050b14; }
+    .btn-success { background: var(--success); color: #050b14; }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid var(--border); }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    /* Views */
+    .view { display: none; animation: fadeIn 0.35s ease; }
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 36px 20px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.6));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 22px;
+      font-size: 1.05rem;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .stat-val { font-size: 1.5rem; font-weight: 900; color: #fff; line-height: 1.2; }
+    .stat-lbl { font-size: 0.85rem; color: var(--muted); }
+
+    /* Cards Grid */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .track-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .track-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    .track-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      width: fit-content;
+      margin-bottom: 10px;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+    }
+
+    .track-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .track-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
+
+    .track-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Auth Card */
+    .auth-box {
+      max-width: 440px;
+      margin: 40px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .auth-tab {
+      text-align: center;
+      padding: 8px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .auth-tab.active { background: var(--surface-2); color: #fff; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.88rem; margin-bottom: 6px; color: #cbd5e1; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    /* Quiz Box */
+    .quiz-container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+    }
+
+    .lesson-summary {
+      background: rgba(56, 189, 248, 0.08);
+      border-right: 4px solid var(--primary);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+    }
+
+    .question-box { margin-bottom: 22px; }
+    .question-box h4 { font-size: 1.08rem; margin-bottom: 10px; }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover { border-color: var(--primary); }
+    .option-btn.selected { background: rgba(56, 189, 248, 0.2); border-color: var(--primary); color: #fff; font-weight: 700; }
+
+    /* Leaderboard Table */
+    .leaderboard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 14px 16px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { background: rgba(255, 255, 255, 0.03); color: var(--muted); font-size: 0.88rem; }
+    tr.highlight { background: rgba(56, 189, 248, 0.12); font-weight: 700; }
+
+    /* Certificate Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .certificate {
+      background: #fff;
+      color: #0f172a;
+      max-width: 700px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+      border: 10px double #0284c7;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .certificate h2 { color: #0284c7; font-size: 2rem; font-weight: 900; margin-bottom: 6px; }
+    .certificate .cert-name { font-size: 1.9rem; font-weight: 900; color: #0f172a; margin: 14px 0; border-bottom: 2px solid #f59e0b; display: inline-block; padding: 0 20px 4px; }
+    .certificate .cert-footer { display: flex; justify-content: space-between; margin-top: 28px; font-size: 0.9rem; color: #475569; padding-top: 14px; border-top: 1px solid #cbd5e1; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certPrintable, #certPrintable * { visibility: visible; }
+      #certPrintable { position: fixed; inset: 0; margin: auto; border: 10px double #0284c7; }
+      .no-print { display: none !important; }
+    }
+  </style>
 </head>
 <body>
-<div class="container">
 
-  <div class="big-name">
-    <div style="font-size:12px;letter-spacing:2px;color:#a5f3fc;font-weight:800">● PHOTONANO ATLAS V3</div>
-    <h1>AhmedSamirGhazy</h1>
-    <p>Nanoscience & Nanotechnology | Kafr El Sheikh University | Egypt 🇪🇬</p>
-    <small>14 Materials • Periodic Table • Quantum Confinement Lab</small>
-  </div>
-
-  <div class="hero">
-    <div>
-      <h2>One catalyst,<br>tunable band edges</h2>
-      <p>Explore how quantum confinement & pH shift ECB & EVB of 14 photocatalysts. Adjust diameter 1-100 nm to evaluate solar harvesting, H2 evolution & pollutant degradation.</p>
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand" onclick="showView('dashboard')">
+      <div class="brand-logo">A</div>
+      <div class="brand-text">
+        <h1>AhmedSamirGhazy</h1>
+        <span>مختبر التحديات والاختبارات العلمية</span>
+      </div>
+    </a>
+    <div class="nav-actions" id="navActions">
+      <button class="btn btn-outline" onclick="showView('leaderboard')">🏆 لوحة الشرف</button>
+      <button class="btn btn-primary" onclick="showView('auth')">تسجيل الدخول</button>
     </div>
-    <div>
-      <div class="pill"><b>ΔEg(d) ∝ 1/d² - 1/d</b><br><small>Brus quantum confinement</small></div>
-      <div class="pill"><b>ECB = χ - 4.5 - ½Eg(d)</b><br><small>Butler-Ginley alignment</small></div>
-      <div class="pill"><b>E(pH) = E⁰ - 0.05916 × pH</b><br><small>Nernstian band bending</small></div>
-    </div>
-  </div>
+  </header>
 
-  <div class="grid" id="cards"></div>
+  <div class="container">
 
-  <div class="panel">
-    <div>
-      <label style="display:flex;justify-content:space-between;font-weight:700"><span>Diameter (d)</span><span id="dLab" style="color:#34d399">8.0 nm</span></label>
-      <input type="range" id="dSlider" min="1" max="100" step="0.5" value="8">
-    </div>
-    <div>
-      <label style="display:flex;justify-content:space-between;font-weight:700"><span>Solution pH</span><span id="pLab" style="color:#34d399">pH 7.0</span></label>
-      <input type="range" id="pSlider" min="0" max="14" step="0.5" value="7">
-    </div>
-  </div>
-
-  <div class="dash">
-    <h3 id="title">TiO₂ — Band Alignment</h3>
-    <p id="desc" style="color:#9ca3af;font-size:13px;margin:6px 0 14px">UV photocatalysis benchmark.</p>
-    <div class="dash-grid">
-      <div><canvas id="cv" width="520" height="340"></canvas></div>
-      <div>
-        <div class="metrics">
-          <div class="metric"><b id="egV">3.24 eV</b><br><small>Effective Eg(d)</small></div>
-          <div class="metric"><b id="lamV">383 nm (UV)</b><br><small>Absorption Edge</small></div>
-          <div class="metric"><b id="ecbV">-0.72 V</b><br><small>Conduction Band (ECB)</small></div>
-          <div class="metric"><b id="evbV">+2.52 V</b><br><small>Valence Band (EVB)</small></div>
+    <!-- Dashboard / Home View -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero">
+        <span class="hero-badge">إشراف وتطوير: AhmedSamirGhazy 🚀</span>
+        <h2>تعلّم، اختبر نفسك، واحصل على شهادتك فوراً</h2>
+        <p>
+          منصة تعليمية تفاعلية متخصصة في <strong>النانو تكنولوجي</strong>، <strong>الطاقة الشمسية</strong>، و<strong>الذكاء الاصطناعي</strong>. سجّل دخولك الآن لجمع نقاط الـ XP وتصدّر لوحة الشرف!
+        </p>
+        <div id="heroCta">
+          <button class="btn btn-accent" onclick="showView('auth')">ابدأ رحلتك الآن (تسجيل مجاني)</button>
         </div>
-        <div id="status"></div>
+      </div>
+
+      <!-- User Stats (visible when logged in) -->
+      <div class="stats-grid" id="userStats" style="display: none;">
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div>
+            <div class="stat-val" id="statXP">0 XP</div>
+            <div class="stat-lbl">مجموع نقاط الخبرة</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div>
+            <div class="stat-val" id="statCompleted">0 / 3</div>
+            <div class="stat-lbl">المسارات المكتملة</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏅</div>
+          <div>
+            <div class="stat-val" id="statLevel">مبتدئ</div>
+            <div class="stat-lbl">المستوى الحالي</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">📚 المسارات التعليمية والتحديات</h3>
+      <div class="tracks-grid" id="tracksGrid"></div>
+    </section>
+
+    <!-- Auth View -->
+    <section id="view-auth" class="view">
+      <div class="auth-box">
+        <div class="auth-tabs">
+          <div class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">تسجيل دخول</div>
+          <div class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">حساب جديد</div>
+        </div>
+
+        <form id="authForm" onsubmit="handleAuth(event)">
+          <div class="form-group" id="nameGroup" style="display: none;">
+            <label>الاسم الكامل (سيظهر على الشهادة)</label>
+            <input type="text" id="authName" placeholder="مثال: أحمد سمير غازي">
+          </div>
+          <div class="form-group" id="roleGroup" style="display: none;">
+            <label>نوع الحساب</label>
+            <select id="authRole">
+              <option value="طالب / باحث">طالب / باحث</option>
+              <option value="محاضر / مرشد علمي">محاضر / مرشد علمي</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="authEmail" required placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="authPassword" required minlength="4" placeholder="••••••">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 8px;" id="authSubmitBtn">دخول إلى المنصة</button>
+          <p id="authError" style="color: var(--danger); font-size: 0.85rem; margin-top: 10px; text-align: center;"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Quiz View -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-container">
+        <button class="btn btn-outline" style="margin-bottom: 16px;" onclick="showView('dashboard')">← العودة للمسارات</button>
+        <h2 id="quizTitle" style="color: var(--primary); margin-bottom: 10px;"></h2>
+        <div class="lesson-summary" id="quizSummary"></div>
+        <div id="questionsList"></div>
+        <button class="btn btn-accent" style="width: 100%; justify-content: center; padding: 12px;" onclick="submitQuiz()">تسليم الإجابات وعرض النتيجة</button>
+        <div id="quizResult" style="margin-top: 18px; text-align: center;"></div>
+      </div>
+    </section>
+
+    <!-- Leaderboard View -->
+    <section id="view-leaderboard" class="view">
+      <button class="btn btn-outline" style="margin-bottom: 16px;" onclick="showView('dashboard')">← العودة للرئيسية</button>
+      <h3 class="section-title">🏆 لوحة شرف مختبر AhmedSamirGhazy</h3>
+      <div class="leaderboard">
+        <table>
+          <thead>
+            <tr>
+              <th>الترتيب</th>
+              <th>الاسم</th>
+              <th>المستوى</th>
+              <th>النقاط (XP)</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Certificate Modal -->
+  <div class="modal-overlay" id="certModal">
+    <div class="certificate" id="certPrintable">
+      <h2>شهادة إتمام مسار علمي</h2>
+      <p style="color: #64748b; font-weight: 600;">مقدمة من منصة AhmedSamirGhazy التعليمية التفاعلية</p>
+      <p style="margin-top: 16px; font-size: 1rem;">تشهد المنصة بأن:</p>
+      <div class="cert-name" id="certUserName">اسم الطالب</div>
+      <p style="font-size: 1.05rem;">قد أتم بنجاح التحدي والاختبار العلمي في مسار:</p>
+      <h3 id="certTrackName" style="color: #d97706; margin-top: 6px; font-size: 1.4rem;"></h3>
+      <div class="cert-footer">
+        <div>التاريخ: <strong id="certDate"></strong></div>
+        <div>المؤسس والمشرف: <strong>AhmedSamirGhazy</strong></div>
+      </div>
+      <div class="no-print" style="margin-top: 22px; display: flex; gap: 10px; justify-content: center;">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+        <button class="btn btn-outline" style="color: #0f172a; border-color: #cbd5e1;" onclick="closeCertModal()">إغلاق</button>
       </div>
     </div>
-    <div class="eq">Eg(d) = Eg,bulk + (ℏ²π² / 2μR²) - (1.786e² / 4πε₀εrR) | 1/μ = 1/me* + 1/mh*</div>
   </div>
 
-  <div class="dash">
-    <h3>Build Your Own Nanophotocatalyst</h3>
-    <div class="builder">
-      <div class="inp"><label>Bulk Eg (eV)</label><input id="cEg" type="number" step="0.05" value="2.40"></div>
-      <div class="inp"><label>Electronegativity χ (eV)</label><input id="cChi" type="number" step="0.05" value="5.18"></div>
-      <div class="inp"><label>me* (m₀)</label><input id="cMe" type="number" step="0.05" value="0.21"></div>
-      <div class="inp"><label>Dielectric εr</label><input id="cEps" type="number" step="0.5" value="8.9"></div>
-    </div>
-    <div style="display:flex;gap:10px">
-      <button onclick="applyCustom()">Simulate Custom</button>
-      <button class="sec" onclick="selectPreset(0)">Reset TiO₂</button>
-    </div>
-  </div>
+  <script>
+    // Tracks Data
+    const TRACKS = [
+      {
+        id: 'nanotech',
+        tag: 'علوم المواد والنانو',
+        title: 'أساسيات النانو تكنولوجي',
+        desc: 'تعرّف على مقياس النانو، خصائص المواد النانوية، وتطبيقاتها في التحفيز الضوئي.',
+        xp: 150,
+        summary: '<strong>ملخص سريع:</strong> النانومتر يساوي جزءاً من مليار جزء من المتر (10⁻⁹ متر). عندما يصل حجم المادة إلى النطاق النانوي، تزداد نسبة مساحة السطح إلى الحجم بشكل هائل، مما يغيّر خصائصها البصرية والكهربائية والكيميائية.',
+        questions: [
+          { q: 'كم يساوي النانومتر الواحد بالنسبة للمتر؟', opts: ['10⁻⁶ متر', '10⁻⁹ متر', '10⁻¹² متر'], ans: 1 },
+          { q: 'ما السبب الرئيسي لتغير خواص المواد عند المقياس النانوي؟', opts: ['زيادة نسبة مساحة السطح إلى الحجم', 'انخفاض كثافة الهواء', 'تغير نوع الذرات'], ans: 0 },
+          { q: 'أي من التطبيقات التالية يعتمد على التحفيز الضوئي النانوي؟', opts: ['تنقية المياه وتكسير الملوثات', 'دهان الجدران التقليدي', 'تسخين الطعام'], ans: 0 }
+        ]
+      },
+      {
+        id: 'solar',
+        tag: 'الطاقة المتجددة',
+        title: 'الطاقة الشمسية والخلايا الكهروضوئية',
+        desc: 'افهم مبدأ التأثير الكهروضوئي وكيف تتحول طاقة الشمس إلى كهرباء نظيفة.',
+        xp: 120,
+        summary: '<strong>ملخص سريع:</strong> تعمل الألواح الشمسية (PV) بفضل التأثير الكهروضوئي؛ حيث تصطدم فوتونات الضوء بطبقة السيليكون شبه الموصلة فتحرر الإلكترونات لتوليد تيار مستمر (DC)، ثم يحوّله العاكس (Inverter) إلى تيار متردد (AC).',
+        questions: [
+          { q: 'ما نوع التيار الكهربائي الذي تنتجه الألواح الشمسية مباشرة؟', opts: ['تيار متردد (AC)', 'تيار مستمر (DC)', 'تيار حراري'], ans: 1 },
+          { q: 'ما وظيفة العاكس (Inverter) في النظام الشمسي؟', opts: ['تحويل DC إلى AC', 'تخزين المياه', 'تبريد الألواح'], ans: 0 },
+          { q: 'أين يقع أحد أكبر مجمعات الطاقة الشمسية في مصر والعالم؟', opts: ['الإسكندرية', 'بنبان بأسوان', 'مطروح'], ans: 1 }
+        ]
+      },
+      {
+        id: 'ai',
+        tag: 'الذكاء الاصطناعي',
+        title: 'مقدمة في الذكاء الاصطناعي وتحليل البيانات',
+        desc: 'اكتشف كيف تتعلم الآلة من البيانات وكيف ندمج الـ AI في البحث العلمي.',
+        xp: 130,
+        summary: '<strong>ملخص سريع:</strong> يعتمد الذكاء الاصطناعي (AI) وتعلم الآلة (ML) على تدريب النماذج باستخدام كميات كبيرة من البيانات لاكتشاف الأنماط والتنبؤ بالنتائج، مما يسرّع الأبحاث في علوم المواد والفضاء.',
+        questions: [
+          { q: 'ما الفرق الأساسي بين البرمجة التقليدية وتعلم الآلة؟', opts: ['تعلم الآلة يتعلم الأنماط من البيانات', 'تعلم الآلة لا يستخدم الحاسوب', 'لا يوجد فرق'], ans: 0 },
+          { q: 'أي مجال يجمع بين صور الأقمار الصناعية والذكاء الاصطناعي؟', opts: ['الاستشعار عن بُعد', 'صناعة الورق', 'السباكة'], ans: 0 },
+          { q: 'ماذا نعني بجودة البيانات في نماذج الـ AI؟', opts: ['أن تكون دقيقة وخالية من الأخطاء', 'أن تكون عشوائية فقط', 'أن تكون مطبوعة على ورق'], ans: 0 }
+        ]
+      }
+    ];
 
-  <div class="dash">
-    <h3>🧪 Key Photocatalytic & Nano Elements — Click Any Element</h3>
-    <div class="periodic" id="periodic"></div>
-    <div class="info" id="elInfo"><b>Click any element above 👆</b> to inspect its atomic number, electronegativity (χ), and role in nanoscience.</div>
-  </div>
+    let authMode = 'login';
+    let currentTrack = null;
+    let userAnswers = [];
 
-  <div class="dash" style="font-size:12px;color:#9ca3af">
-    <h3>SCIENTIFIC SOURCES</h3>
-    <p style="margin-top:6px">Brus (1984) • Butler & Ginley (1978) • Fujishima & Honda (1972) • Xu & Schoonen (2000) • Wang et al. (2009) • Link & El-Sayed (2003)</p>
-  </div>
+    // LocalStorage Helpers
+    const getUsers = () => JSON.parse(localStorage.getItem('asg_users') || '[]');
+    const saveUsers = (users) => localStorage.setItem('asg_users', JSON.stringify(users));
+    const getCurrentUser = () => JSON.parse(localStorage.getItem('asg_current_user') || 'null');
+    const setCurrentUser = (user) => {
+      localStorage.setItem('asg_current_user', JSON.stringify(user));
+      const users = getUsers();
+      const idx = users.findIndex(u => u.email === user.email);
+      if (idx !== -1) {
+        users[idx] = user;
+        saveUsers(users);
+      }
+    };
 
-  <div class="footer">
-    Created & Developed by <strong>AhmedSamirGhazy</strong><br>
-    Nanoscience & Nanotechnology - Kafr El Sheikh University • V3 - 14 Materials
-  </div>
+    function getLevel(xp) {
+      if (xp >= 350) return 'خبير علمي 🏆';
+      if (xp >= 150) return 'باحث متقدم ⭐';
+      return 'مستكشف مبتدئ 🌱';
+    }
 
-</div>
+    function showView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${viewId}`).classList.add('active');
+      if (viewId === 'dashboard') renderDashboard();
+      if (viewId === 'leaderboard') renderLeaderboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-<script>
-const HBAR = 1.0545718e-34;
-const EC = 1.6021766e-19;
-const M0 = 9.1093837e-31;
-const EPS0 = 8.8541878e-12;
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+      document.getElementById('nameGroup').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('roleGroup').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('authSubmitBtn').textContent = mode === 'register' ? 'إنشاء حساب وابدأ الآن' : 'دخول إلى المنصة';
+      document.getElementById('authError').textContent = '';
+    }
 
-const PRESETS = [
-  { name: "TiO₂", sub: "UV Benchmark", eg: 3.20, chi: 5.81, me: 1.00, mh: 0.80, eps: 48.0, color: "#60a5fa", desc: "Anatase benchmark for UV photocatalysis and self-cleaning surfaces." },
-  { name: "ZnO", sub: "Wurtzite", eg: 3.37, chi: 5.79, me: 0.24, mh: 0.59, eps: 8.5, color: "#34d399", desc: "High electron mobility oxide for UV/blue optoelectronics and catalysis." },
-  { name: "CdS", sub: "Visible QD", eg: 2.42, chi: 5.18, me: 0.21, mh: 0.80, eps: 8.9, color: "#fbbf24", desc: "Visible-light active chalcogenide for green H₂ evolution." },
-  { name: "g-C₃N₄", sub: "2D Polymer", eg: 2.70, chi: 4.73, me: 0.50, mh: 0.70, eps: 7.0, color: "#c084fc", desc: "Metal-free 2D nanosheet ideal for CO₂ reduction and water splitting." },
-  { name: "CdSe", sub: "Quantum Dot", eg: 1.74, chi: 5.05, me: 0.13, mh: 0.45, eps: 10.2, color: "#ef4444", desc: "Classic tunable quantum dot used in QLED displays and bio-imaging." },
-  { name: "ZnS", sub: "Wide-Gap", eg: 3.60, chi: 5.26, me: 0.28, mh: 0.50, eps: 8.3, color: "#fde047", desc: "Wide-bandgap phosphor and shell material for core-shell QDs." },
-  { name: "PbS", sub: "Near-IR QD", eg: 0.41, chi: 4.90, me: 0.08, mh: 0.09, eps: 17.0, color: "#94a3b8", desc: "Strong quantum confinement IR material for solar cells and sensors." },
-  { name: "Si", sub: "Nano-Silicon", eg: 1.12, chi: 4.90, me: 0.26, mh: 0.49, eps: 11.7, color: "#93c5fd", desc: "Foundation of nanoelectronics and porous luminescent silicon." },
-  { name: "Fe₂O₃", sub: "Hematite", eg: 2.10, chi: 5.88, me: 0.50, mh: 0.60, eps: 12.0, color: "#f97316", desc: "Earth-abundant visible-light photoanode for oxygen evolution." },
-  { name: "Cu₂O", sub: "Solar Oxide", eg: 2.17, chi: 5.32, me: 0.58, mh: 0.66, eps: 7.6, color: "#fb7185", desc: "P-type semiconductor with strong visible absorption for H₂ generation." },
-  { name: "WO₃", sub: "Photoanode", eg: 2.70, chi: 6.59, me: 0.50, mh: 0.70, eps: 20.0, color: "#a3e635", desc: "Deep valence band oxide excellent for water oxidation and •OH generation." },
-  { name: "BiVO₄", sub: "Visible Oxide", eg: 2.40, chi: 6.04, me: 0.30, mh: 0.40, eps: 68.0, color: "#eab308", desc: "Leading visible-light photoanode for solar water splitting." },
-  { name: "MoS₂", sub: "2D TMD", eg: 1.80, chi: 5.32, me: 0.45, mh: 0.55, eps: 6.4, color: "#2dd4bf", desc: "2D monolayer transition metal dichalcogenide with direct band gap." },
-  { name: "GaAs", sub: "III-V Nano", eg: 1.42, chi: 4.75, me: 0.067, mh: 0.45, eps: 12.9, color: "#818cf8", desc: "High-efficiency III-V semiconductor for nanophotonics and solar cells." }
-];
+    function handleAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const password = document.getElementById('authPassword').value;
+      const errEl = document.getElementById('authError');
+      const users = getUsers();
 
-const ELEMENTS = [
-  { sym: "C", z: 6, type: "nonmetal", chi: "6.27 eV", role: "Forms graphene, carbon nanotubes (CNTs), and g-C₃N₄ 2D photocatalysts." },
-  { sym: "N", z: 7, type: "nonmetal", chi: "7.30 eV", role: "Key dopant in TiO₂ to narrow band gap into visible light; core of g-C₃N₄." },
-  { sym: "O", z: 8, type: "nonmetal", chi: "7.54 eV", role: "Forms metal oxide semiconductors (TiO₂, ZnO, Fe₂O₃, WO₃)." },
-  { sym: "Si", z: 14, type: "semi", chi: "4.77 eV", role: "Silicon quantum dots exhibit size-tunable photoluminescence." },
-  { sym: "S", z: 16, type: "nonmetal", chi: "6.22 eV", role: "Chalcogenide anion in CdS, ZnS, MoS₂, and PbS quantum dots." },
-  { sym: "Ti", z: 22, type: "metal", chi: "3.45 eV", role: "Base metal for TiO₂ (Anatase/Rutile) nanoparticles and nanotubes." },
-  { sym: "Fe", z: 26, type: "metal", chi: "4.06 eV", role: "Used in magnetic Fe₃O₄ nanoparticles and α-Fe₂O₃ hematite photoanodes." },
-  { sym: "Cu", z: 29, type: "metal", chi: "4.48 eV", role: "Plasmonic Cu nanoparticles and Cu₂O p-type solar photocatalysts." },
-  { sym: "Zn", z: 30, type: "metal", chi: "4.45 eV", role: "Forms ZnO nanorods and ZnS wide-bandgap quantum dot shells." },
-  { sym: "Ga", z: 31, type: "metal", chi: "3.20 eV", role: "Essential III-V semiconductor component in GaAs and GaN nanowires." },
-  { sym: "Se", z: 34, type: "nonmetal", chi: "5.89 eV", role: "Forms CdSe and ZnSe quantum dots with bright tunable emission." },
-  { sym: "Mo", z: 42, type: "metal", chi: "3.90 eV", role: "Forms 2D MoS₂ nanosheets used as co-catalysts for H₂ evolution." },
-  { sym: "Cd", z: 48, type: "metal", chi: "4.33 eV", role: "Core cation in classic CdS, CdSe, and CdTe colloidal quantum dots." },
-  { sym: "Au", z: 79, type: "metal", chi: "5.77 eV", role: "Exhibits strong Localized Surface Plasmon Resonance (LSPR) at ~520 nm." }
-];
+      if (authMode === 'register') {
+        const name = document.getElementById('authName').value.trim();
+        const role = document.getElementById('authRole').value;
+        if (!name) { errEl.textContent = 'من فضلك اكتب اسمك الكامل.'; return; }
+        if (users.some(u => u.email === email)) { errEl.textContent = 'هذا البريد مسجل بالفعل، قم بتسجيل الدخول.'; return; }
+        const newUser = { name, email, password, role, xp: 0, completed: [] };
+        users.push(newUser);
+        saveUsers(users);
+        localStorage.setItem('asg_current_user', JSON.stringify(newUser));
+      } else {
+        const found = users.find(u => u.email === email && u.password === password);
+        if (!found) { errEl.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'; return; }
+        localStorage.setItem('asg_current_user', JSON.stringify(found));
+      }
 
-let activeIdx = 0;
-let currentMat = { ...PRESETS[0] };
+      updateHeader();
+      showView('dashboard');
+    }
 
-function calc(mat, d_nm, ph) {
-  const R = (d_nm / 2) * 1e-9;
-  const mu = ((mat.me * mat.mh) / (mat.me + mat.mh)) * M0;
-  const conf = (HBAR * HBAR * Math.PI * Math.PI) / (2 * mu * R * R * EC);
-  const coul = (1.786 * EC) / (4 * Math.PI * EPS0 * mat.eps * R);
-  const eg = Math.max(0.2, mat.eg + conf - coul);
-  const lam = 1240 / eg;
-  const shift = 0.05916 * ph;
-  const ecb = (mat.chi - 4.5 - 0.5 * eg) - shift;
-  const evb = ecb + eg;
+    function logout() {
+      localStorage.removeItem('asg_current_user');
+      updateHeader();
+      showView('dashboard');
+    }
 
-  return {
-    eg, lam, ecb, evb,
-    potH2: 0.0 - shift,
-    potO2S: -0.33,
-    potO2: 1.23 - shift,
-    potOH: 2.38 - shift
-  };
-}
+    function updateHeader() {
+      const user = getCurrentUser();
+      const nav = document.getElementById('navActions');
+      if (user) {
+        nav.innerHTML = `
+          <span style="font-size:0.9rem; font-weight:700; color:#e2e8f0;">أهلاً، ${user.name.split(' ')[0]} 👋</span>
+          <button class="btn btn-outline" onclick="showView('leaderboard')">🏆 لوحة الشرف</button>
+          <button class="btn btn-danger" onclick="logout()">خروج</button>
+        `;
+      } else {
+        nav.innerHTML = `
+          <button class="btn btn-outline" onclick="showView('leaderboard')">🏆 لوحة الشرف</button>
+          <button class="btn btn-primary" onclick="showView('auth')">تسجيل الدخول</button>
+        `;
+      }
+    }
 
-function renderCards() {
-  const d = parseFloat(document.getElementById("dSlider").value);
-  const ph = parseFloat(document.getElementById("pSlider").value);
-  document.getElementById("cards").innerHTML = PRESETS.map((m, i) => {
-    const r = calc(m, d, ph);
-    return `
-      <div class="mat-card ${i === activeIdx ? "active" : ""}" onclick="selectPreset(${i})">
-        <div class="orb" style="background: radial-gradient(circle at 30% 30%, #fff, ${m.color} 55%, #090d16)"></div>
-        <div style="font-weight:800;font-size:15px">${m.name}</div>
-        <div style="font-size:11.5px;color:#9ca3af;margin-bottom:6px">${m.sub}</div>
-        <div style="font-size:13px;font-weight:800;color:#06b6d4">${r.eg.toFixed(2)} eV • ${Math.round(r.lam)} nm</div>
-      </div>
-    `;
-  }).join("");
-}
+    function renderDashboard() {
+      const user = getCurrentUser();
+      const statsEl = document.getElementById('userStats');
+      const heroCta = document.getElementById('heroCta');
 
-function selectPreset(i) {
-  activeIdx = i;
-  currentMat = { ...PRESETS[i] };
-  document.getElementById("title").textContent = `${currentMat.name} — Band Alignment & Redox Activity`;
-  document.getElementById("desc").textContent = currentMat.desc;
-  update();
-}
+      if (user) {
+        statsEl.style.display = 'grid';
+        document.getElementById('statXP').textContent = `${user.xp} XP`;
+        document.getElementById('statCompleted').textContent = `${user.completed.length} / ${TRACKS.length}`;
+        document.getElementById('statLevel').textContent = getLevel(user.xp);
+        heroCta.innerHTML = `<span style="color:var(--success); font-weight:700;">✅ حسابك نشط (${user.role}) — اختر مساراً بالأسفل لجمع نقاط XP!</span>`;
+      } else {
+        statsEl.style.display = 'none';
+        heroCta.innerHTML = `<button class="btn btn-accent" onclick="showView('auth')">ابدأ رحلتك الآن (تسجيل مجاني)</button>`;
+      }
 
-function applyCustom() {
-  activeIdx = -1;
-  const eg = parseFloat(document.getElementById("cEg").value) || 2.4;
-  const chi = parseFloat(document.getElementById("cChi").value) || 5.18;
-  const me = parseFloat(document.getElementById("cMe").value) || 0.21;
-  const eps = parseFloat(document.getElementById("cEps").value) || 8.9;
-  currentMat = { name: "Custom Catalyst", eg, chi, me, mh: 0.65, eps, desc: `Custom material (Eg = ${eg} eV, χ = ${chi} eV).` };
-  document.getElementById("title").textContent = "Custom Catalyst — Band Alignment";
-  document.getElementById("desc").textContent = currentMat.desc;
-  update();
-}
+      const grid = document.getElementById('tracksGrid');
+      grid.innerHTML = TRACKS.map(t => {
+        const done = user && user.completed.includes(t.id);
+        return `
+          <div class="track-card">
+            <div>
+              <div class="track-tag">${t.tag}</div>
+              <h3>${t.title}</h3>
+              <p>${t.desc}</p>
+            </div>
+            <div>
+              <div class="track-meta">
+                <span>🎯 ${t.questions.length} أسئلة</span>
+                <span style="color:var(--accent); font-weight:700;">+${t.xp} XP</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn ${done ? 'btn-outline' : 'btn-primary'}" style="flex:1; justify-content:center;" onclick="startTrack('${t.id}')">
+                  ${done ? 'إعادة التحدي' : 'ابدأ التحدي'}
+                </button>
+                ${done ? `<button class="btn btn-success" onclick="openCert('${t.id}')">🎓 الشهادة</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
 
-function drawCanvas(r) {
-  const cv = document.getElementById("cv");
-  const ctx = cv.getContext("2d");
-  const W = cv.width, H = cv.height;
-  ctx.clearRect(0, 0, W, H);
+    function startTrack(trackId) {
+      const user = getCurrentUser();
+      if (!user) {
+        alert('من فضلك سجّل دخولك أولاً لحفظ نقاطك وإصدار الشهادة باسمك!');
+        showView('auth');
+        return;
+      }
+      currentTrack = TRACKS.find(t => t.id === trackId);
+      userAnswers = new Array(currentTrack.questions.length).fill(null);
 
-  const minV = -2.0, maxV = 3.5, padT = 26, padB = 26;
-  const plotH = H - padT - padB;
-  const vToY = (v) => padT + ((v - minV) / (maxV - minV)) * plotH;
+      document.getElementById('quizTitle').textContent = currentTrack.title;
+      document.getElementById('quizSummary').innerHTML = currentTrack.summary;
+      document.getElementById('quizResult').innerHTML = '';
 
-  ctx.strokeStyle = "#1f2937";
-  ctx.font = "11px monospace";
-  ctx.fillStyle = "#6b7280";
-  for (let v = -2; v <= 3.5; v += 0.5) {
-    const y = vToY(v);
-    ctx.beginPath(); ctx.moveTo(50, y); ctx.lineTo(W - 14, y); ctx.stroke();
-    ctx.fillText(`${v > 0 ? "+" : ""}${v.toFixed(1)}V`, 6, y + 4);
-  }
+      document.getElementById('questionsList').innerHTML = currentTrack.questions.map((item, qIdx) => `
+        <div class="question-box">
+          <h4>${qIdx + 1}. ${item.q}</h4>
+          ${item.opts.map((opt, oIdx) => `
+            <button type="button" class="option-btn" id="q${qIdx}o${oIdx}" onclick="selectOption(${qIdx}, ${oIdx})">${opt}</button>
+          `).join('')}
+        </div>
+      `).join('');
 
-  const bx = 80, bw = 135;
-  const yCB = Math.max(padT + 8, Math.min(H - padB - 20, vToY(r.ecb)));
-  const yVB = Math.max(yCB + 14, Math.min(H - padB - 8, vToY(r.evb)));
+      showView('quiz');
+    }
 
-  ctx.fillStyle = "rgba(6, 182, 212, 0.25)";
-  ctx.strokeStyle = "#06b6d4"; ctx.lineWidth = 2;
-  ctx.fillRect(bx, padT, bw, yCB - padT);
-  ctx.strokeRect(bx, padT, bw, yCB - padT);
+    function selectOption(qIdx, oIdx) {
+      userAnswers[qIdx] = oIdx;
+      const q = currentTrack.questions[qIdx];
+      q.opts.forEach((_, idx) => {
+        document.getElementById(`q${qIdx}o${idx}`).classList.toggle('selected', idx === oIdx);
+      });
+    }
 
-  ctx.fillStyle = "rgba(16, 185, 129, 0.25)";
-  ctx.strokeStyle = "#10b981";
-  ctx.fillRect(bx, yVB, bw, H - padB - yVB);
-  ctx.strokeRect(bx, yVB, bw, H - padB - yVB);
+    function submitQuiz() {
+      if (userAnswers.includes(null)) {
+        document.getElementById('quizResult').innerHTML = `<p style="color:var(--accent); font-weight:700;">⚠️ من فضلك أجب عن جميع الأسئلة أولاً.</p>`;
+        return;
+      }
 
-  ctx.fillStyle = "#e0f2fe"; ctx.font = "bold 12px sans-serif";
-  ctx.fillText(`CB: ${r.ecb.toFixed(2)} V`, bx + 10, Math.max(padT + 15, yCB - 7));
-  ctx.fillStyle = "#d1fae5";
-  ctx.fillText(`VB: +${r.evb.toFixed(2)} V`, bx + 10, Math.min(H - padB - 5, yVB + 17));
+      let score = 0;
+      currentTrack.questions.forEach((item, idx) => {
+        if (userAnswers[idx] === item.ans) score++;
+      });
 
-  const mx = bx + bw / 2;
-  ctx.strokeStyle = "#fbbf24"; ctx.setLineDash([4, 4]);
-  ctx.beginPath(); ctx.moveTo(mx, yCB); ctx.lineTo(mx, yVB); ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = "#fbbf24";
-  ctx.fillText(`Eg = ${r.eg.toFixed(2)} eV`, mx - 35, (yCB + yVB) / 2 + 4);
+      const passed = score >= 2;
+      const resultEl = document.getElementById('quizResult');
 
-  const rx1 = 240, rx2 = W - 16;
-  const refs = [
-    { label: `H⁺/H₂ (${r.potH2.toFixed(2)}V)`, v: r.potH2, c: "#38bdf8", off: -6 },
-    { label: `O₂/•O₂⁻ (${r.potO2S.toFixed(2)}V)`, v: r.potO2S, c: "#a78bfa", off: 14 },
-    { label: `O₂/H₂O (+${r.potO2.toFixed(2)}V)`, v: r.potO2, c: "#34d399", off: -6 },
-    { label: `OH⁻/•OH (+${r.potOH.toFixed(2)}V)`, v: r.potOH, c: "#f472b6", off: -6 }
-  ];
+      if (passed) {
+        const user = getCurrentUser();
+        let xpMsg = '';
+        if (!user.completed.includes(currentTrack.id)) {
+          user.completed.push(currentTrack.id);
+          user.xp += currentTrack.xp;
+          setCurrentUser(user);
+          xpMsg = `<p style="color:var(--accent); margin:6px 0;">+${currentTrack.xp} XP أُضيفت إلى رصيدك!</p>`;
+        }
+        resultEl.innerHTML = `
+          <div style="background:rgba(16,185,129,0.12); border:1px solid var(--success); border-radius:14px; padding:18px;">
+            <h3 style="color:var(--success);">🎉 مبروك! نتيجتك: ${score} / ${currentTrack.questions.length}</h3>
+            ${xpMsg}
+            <button class="btn btn-success" style="margin-top:10px;" onclick="openCert('${currentTrack.id}')">🎓 عرض وتحميل الشهادة باسمك</button>
+          </div>
+        `;
+      } else {
+        resultEl.innerHTML = `
+          <div style="background:rgba(239,68,68,0.12); border:1px solid var(--danger); border-radius:14px; padding:18px;">
+            <h3 style="color:#fca5a5;">نتيجتك: ${score} / ${currentTrack.questions.length} — حاول مرة أخرى!</h3>
+            <p style="font-size:0.9rem; color:#cbd5e1; margin-top:6px;">راجع الملخص السريع بالأعلى وحاول تاني عشان تحصل على الشهادة.</p>
+          </div>
+        `;
+      }
+    }
 
-  refs.forEach(item => {
-    const ry = vToY(item.v);
-    ctx.strokeStyle = item.c; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(rx1, ry); ctx.lineTo(rx2, ry); ctx.stroke();
-    ctx.fillStyle = item.c; ctx.font = "bold 11px sans-serif";
-    ctx.fillText(item.label, rx1 + 4, ry + item.off);
-  });
-}
+    function openCert(trackId) {
+      const user = getCurrentUser();
+      const track = TRACKS.find(t => t.id === trackId);
+      document.getElementById('certUserName').textContent = user.name;
+      document.getElementById('certTrackName').textContent = track.title;
+      document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-EG');
+      document.getElementById('certModal').classList.add('active');
+    }
 
-function update() {
-  const d = parseFloat(document.getElementById("dSlider").value);
-  const ph = parseFloat(document.getElementById("pSlider").value);
-  document.getElementById("dLab").textContent = `${d.toFixed(1)} nm`;
-  document.getElementById("pLab").textContent = `pH ${ph.toFixed(1)}`;
+    function closeCertModal() {
+      document.getElementById('certModal').classList.remove('active');
+    }
 
-  renderCards();
-  const r = calc(currentMat, d, ph);
+    function renderLeaderboard() {
+      const current = getCurrentUser();
+      const seed = [
+        { name: 'AhmedSamirGhazy', xp: 400 },
+        { name: 'علي الرداد', xp: 270 },
+        { name: 'حبيبة', xp: 150 },
+        { name: 'نور', xp: 120 }
+      ];
+      if (current && !seed.some(s => s.name === current.name)) {
+        seed.push({ name: current.name, xp: current.xp });
+      } else if (current) {
+        const item = seed.find(s => s.name === current.name);
+        if (item && current.xp > item.xp) item.xp = current.xp;
+      }
 
-  const reg = r.lam < 400 ? "UV" : (r.lam <= 700 ? "Visible" : "IR");
-  document.getElementById("egV").textContent = `${r.eg.toFixed(2)} eV`;
-  document.getElementById("lamV").textContent = `${Math.round(r.lam)} nm (${reg})`;
-  document.getElementById("ecbV").textContent = `${r.ecb >= 0 ? "+" : ""}${r.ecb.toFixed(2)} V`;
-  document.getElementById("evbV").textContent = `${r.evb >= 0 ? "+" : ""}${r.evb.toFixed(2)} V`;
+      seed.sort((a, b) => b.xp - a.xp);
+      document.getElementById('leaderboardBody').innerHTML = seed.map((row, idx) => `
+        <tr class="${current && row.name === current.name ? 'highlight' : ''}">
+          <td>${idx === 0 ? '🥇 1' : idx === 1 ? '🥈 2' : idx === 2 ? '🥉 3' : idx + 1}</td>
+          <td>${row.name}</td>
+          <td>${getLevel(row.xp)}</td>
+          <td style="color:var(--accent); font-weight:800;">${row.xp} XP</td>
+        </tr>
+      `).join('');
+    }
 
-  const isVis = r.lam >= 400;
-  const canH2 = r.ecb < r.potH2;
-  const canO2S = r.ecb < r.potO2S;
-  const canOH = r.evb > r.potOH;
-
-  document.getElementById("status").innerHTML = `
-    <div class="status"><span>Visible-Light Harvesting (λ ≥ 400 nm)</span><span class="${isVis ? "yes" : "no"}">${isVis ? "Active (Solar)" : "UV Only"}</span></div>
-    <div class="status"><span>Green H₂ Evolution (ECB &lt; H⁺/H₂)</span><span class="${canH2 ? "yes" : "no"}">${canH2 ? "Favorable" : "Unfavorable"}</span></div>
-    <div class="status"><span>•O₂⁻ Superoxide Generation</span><span class="${canO2S ? "yes" : "no"}">${canO2S ? "Active" : "Inactive"}</span></div>
-    <div class="status"><span>•OH Hydroxyl Radical Oxidation</span><span class="${canOH ? "yes" : "no"}">${canOH ? "Active" : "Inactive"}</span></div>
-  `;
-
-  drawCanvas(r);
-}
-
-function initPeriodic() {
-  const box = document.getElementById("periodic");
-  box.innerHTML = ELEMENTS.map((el, i) => `
-    <div class="el ${el.type}" id="el-${i}" onclick="showEl(${i})">
-      <div style="font-size:9px;opacity:.8">${el.z}</div>
-      <div style="font-size:14px">${el.sym}</div>
-    </div>
-  `).join("");
-}
-
-function showEl(i) {
-  document.querySelectorAll(".el").forEach(e => e.classList.remove("act"));
-  document.getElementById(`el-${i}`).classList.add("act");
-  const el = ELEMENTS[i];
-  document.getElementById("elInfo").innerHTML = `
-    <b style="color:#06b6d4;font-size:15px">${el.sym} (Atomic Number: ${el.z})</b> • Mulliken χ: <b>${el.chi}</b><br>
-    <span style="color:#d1d5db">${el.role}</span>
-  `;
-}
-
-document.getElementById("dSlider").addEventListener("input", update);
-document.getElementById("pSlider").addEventListener("input", update);
-
-initPeriodic();
-update();
-</script>
+    // Init
+    updateHeader();
+    renderDashboard();
+  </script>
 </body>
 </html>
