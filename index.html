@@ -19,23 +19,17 @@
       --border: rgba(255, 255, 255, 0.1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
 
     body {
       background: radial-gradient(circle at top right, #0f2544 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.7;
+      line-height: 1.8;
     }
 
-    /* Header */
     header {
-      background: rgba(5, 11, 20, 0.9);
+      background: rgba(5, 11, 20, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -49,386 +43,150 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 40px; height: 40px; border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      color: #050b14;
-      font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #050b14; font-size: 1.2rem;
     }
+    .brand-text h1 { font-size: 1.2rem; font-weight: 900; color: #fff; line-height: 1.1; }
+    .brand-text span { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
 
-    .brand-text h1 {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.1;
-    }
-
-    .brand-text span {
-      font-size: 0.78rem;
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .btn {
-      border: none;
-      padding: 9px 18px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
+      border: none; padding: 9px 18px; border-radius: 10px;
+      font-size: 0.92rem; font-weight: 700; cursor: pointer;
       transition: transform 0.2s, opacity 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-
     .btn:hover { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
     .btn-primary { background: linear-gradient(135deg, var(--primary), #0284c7); color: #050b14; }
     .btn-accent { background: linear-gradient(135deg, var(--accent), #d97706); color: #050b14; }
     .btn-success { background: var(--success); color: #050b14; }
     .btn-outline { background: transparent; color: #fff; border: 1px solid var(--border); }
     .btn-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 28px 18px 60px;
-    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 28px 18px 60px; }
 
     .view { display: none; animation: fadeIn 0.35s ease; }
     .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hero */
     .hero {
-      text-align: center;
-      padding: 36px 20px;
+      text-align: center; padding: 36px 20px;
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.6));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      margin-bottom: 28px;
+      border: 1px solid var(--border); border-radius: 24px; margin-bottom: 28px;
     }
-
     .hero-badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--primary);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 5px 16px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 14px;
+      display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35); padding: 5px 16px;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px;
     }
+    .hero h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 900; margin-bottom: 12px; line-height: 1.3; }
+    .hero p { color: var(--muted); max-width: 700px; margin: 0 auto 22px; font-size: 1.05rem; }
 
-    .hero h2 {
-      font-size: clamp(1.8rem, 4vw, 2.7rem);
-      font-weight: 900;
-      margin-bottom: 12px;
-      line-height: 1.25;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 680px;
-      margin: 0 auto 22px;
-      font-size: 1.05rem;
-    }
-
-    /* Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; display: flex; align-items: center; gap: 14px;
     }
-
     .stat-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
+      width: 48px; height: 48px; border-radius: 12px; background: rgba(56, 189, 248, 0.12);
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
     }
-
     .stat-val { font-size: 1.45rem; font-weight: 900; color: #fff; line-height: 1.2; }
     .stat-lbl { font-size: 0.85rem; color: var(--muted); }
 
-    /* Tracks */
-    .section-title {
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .tracks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-      margin-bottom: 34px;
-    }
-
+    .section-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .tracks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 34px; }
     .track-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
       transition: border-color 0.25s, transform 0.25s;
     }
-
     .track-card:hover { border-color: var(--primary); transform: translateY(-4px); }
-
     .track-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      width: fit-content;
-      margin-bottom: 10px;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--accent);
+      font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 8px;
+      width: fit-content; margin-bottom: 10px; background: rgba(245, 158, 11, 0.15); color: var(--accent);
     }
-
     .track-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
     .track-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
-
     .track-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      margin-bottom: 14px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;
+      color: #cbd5e1; margin-bottom: 14px; padding-top: 10px; border-top: 1px solid var(--border);
     }
 
-    /* Lesson / Study View */
     .study-container, .quiz-container {
-      max-width: 820px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
+      max-width: 880px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 22px; padding: 28px;
     }
-
     .lesson-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-right: 4px solid var(--primary);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      border-right: 4px solid var(--primary); border-radius: 16px;
+      padding: 20px 22px; margin-bottom: 18px;
+    }
+    .lesson-card h4 { color: var(--accent); font-size: 1.18rem; margin-bottom: 10px; }
+    .lesson-card p { color: #e2e8f0; font-size: 0.98rem; margin-bottom: 10px; }
+    .lesson-card ul { padding-right: 22px; margin-top: 6px; margin-bottom: 8px; }
+    .lesson-card li { color: #e2e8f0; font-size: 0.96rem; margin-bottom: 6px; }
+    .highlight-note {
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 10px 14px; border-radius: 10px; margin-top: 10px; font-size: 0.92rem; color: #bae6fd;
     }
 
-    .lesson-card h4 {
-      color: var(--accent);
-      font-size: 1.12rem;
-      margin-bottom: 8px;
-    }
-
-    .lesson-card p, .lesson-card li {
-      color: #e2e8f0;
-      font-size: 0.96rem;
-    }
-
-    .lesson-card ul {
-      padding-right: 20px;
-      margin-top: 6px;
-    }
-
-    /* Auth */
     .auth-box {
-      max-width: 440px;
-      margin: 40px auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
+      max-width: 440px; margin: 40px auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 22px; padding: 28px;
     }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-    }
-
-    .auth-tab {
-      text-align: center;
-      padding: 8px;
-      border-radius: 9px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); padding: 4px; border-radius: 12px; margin-bottom: 20px; }
+    .auth-tab { text-align: center; padding: 8px; border-radius: 9px; font-weight: 700; cursor: pointer; color: var(--muted); }
     .auth-tab.active { background: var(--surface-2); color: #fff; }
-
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.88rem; margin-bottom: 6px; color: #cbd5e1; }
     .form-group input, .form-group select {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: #fff;
-      font-size: 0.95rem;
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: #fff; font-size: 0.95rem;
     }
 
-    /* Quiz */
-    .quiz-progress-bar {
-      width: 100%;
-      height: 8px;
-      background: var(--bg);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 14px 0 22px;
-    }
-
-    .quiz-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      transition: width 0.3s ease;
-    }
-
-    .question-box {
-      margin-bottom: 20px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .quiz-progress-bar { width: 100%; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 14px 0 22px; }
+    .quiz-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.3s ease; }
+    .question-box { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
     .question-box h4 { font-size: 1.04rem; margin-bottom: 10px; color: #fff; }
-
     .option-btn {
-      display: block;
-      width: 100%;
-      text-align: right;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-bottom: 7px;
-      cursor: pointer;
-      font-size: 0.93rem;
-      transition: all 0.2s;
+      display: block; width: 100%; text-align: right; background: var(--surface-2);
+      border: 1px solid var(--border); color: #fff; padding: 10px 14px;
+      border-radius: 10px; margin-bottom: 7px; cursor: pointer; font-size: 0.93rem; transition: all 0.2s;
     }
-
     .option-btn:hover { border-color: var(--primary); }
-    .option-btn.selected {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: var(--primary);
-      color: #fff;
-      font-weight: 700;
-    }
+    .option-btn.selected { background: rgba(56, 189, 248, 0.22); border-color: var(--primary); color: #fff; font-weight: 700; }
 
-    /* Leaderboard */
-    .leaderboard {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
+    .leaderboard { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
     table { width: 100%; border-collapse: collapse; }
     th, td { padding: 14px 16px; text-align: right; border-bottom: 1px solid var(--border); }
     th { background: rgba(255, 255, 255, 0.03); color: var(--muted); font-size: 0.88rem; }
     tr.highlight { background: rgba(56, 189, 248, 0.12); font-weight: 700; }
 
-    /* Certificate */
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px;
     }
-
     .modal-overlay.active { display: flex; }
-
     .certificate {
-      background: #fff;
-      color: #0f172a;
-      max-width: 720px;
-      width: 100%;
-      border-radius: 16px;
-      padding: 36px 28px;
-      text-align: center;
-      border: 10px double #0284c7;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      background: #fff; color: #0f172a; max-width: 720px; width: 100%;
+      border-radius: 16px; padding: 36px 28px; text-align: center;
+      border: 10px double #0284c7; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
     }
-
     .certificate h2 { color: #0284c7; font-size: 2rem; font-weight: 900; margin-bottom: 6px; }
     .certificate .cert-name {
-      font-size: 1.85rem;
-      font-weight: 900;
-      color: #0f172a;
-      margin: 14px 0;
-      border-bottom: 2px solid #f59e0b;
-      display: inline-block;
-      padding: 0 20px 4px;
+      font-size: 1.85rem; font-weight: 900; color: #0f172a; margin: 14px 0;
+      border-bottom: 2px solid #f59e0b; display: inline-block; padding: 0 20px 4px;
     }
-
     .certificate .cert-footer {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 28px;
-      font-size: 0.9rem;
-      color: #475569;
-      padding-top: 14px;
-      border-top: 1px solid #cbd5e1;
+      display: flex; justify-content: space-between; margin-top: 28px;
+      font-size: 0.9rem; color: #475569; padding-top: 14px; border-top: 1px solid #cbd5e1;
     }
 
     @media print {
@@ -442,7 +200,7 @@
 <body>
 
   <header>
-    <a href="#" class="brand" onclick="showView('dashboard')">
+    <a href="#" class="brand" onclick="window.showView('dashboard')">
       <div class="brand-logo">A</div>
       <div class="brand-text">
         <h1>AhmedSamirGhazy</h1>
@@ -457,10 +215,10 @@
     <!-- Dashboard -->
     <section id="view-dashboard" class="view active">
       <div class="hero">
-        <span class="hero-badge">إشراف وتطوير: AhmedSamirGhazy 🚀</span>
-        <h2>تعلّم الشرح أولاً، اختبر نفسك في 30 سؤالاً، واحصل على شهادتك</h2>
+        <span class="hero-badge">إشراف وتطوير: AhmedSamirGhazy 🚀 • متصل بقاعدة بيانات حية</span>
+        <h2>محتوى علمي عميق، امتحان شامل (30 سؤالاً)، وشهادة فورية</h2>
         <p>
-          منصة تعليمية تفاعلية متخصصة في <strong>النانو تكنولوجي</strong>، <strong>الطاقة الشمسية</strong>، و<strong>الذكاء الاصطناعي</strong>. ادرس الوحدة العلمية كاملة، ثم اجتز الاختبار الشامل لتجمع نقاط XP وتصدر لوحة الشرف!
+          كل مسار يضم <strong>8 دروس تفصيلية</strong> تشرح لك كل معلومة بدقة، يليها اختبار تفاعلي من <strong>30 سؤالاً</strong> مطابقاً تماماً للشرح. اجمع نقاط XP وتصدّر لوحة الشرف العالمية!
         </p>
         <div id="heroCta"></div>
       </div>
@@ -468,28 +226,19 @@
       <div class="stats-grid" id="userStats" style="display: none;">
         <div class="stat-card">
           <div class="stat-icon">⚡</div>
-          <div>
-            <div class="stat-val" id="statXP">0 XP</div>
-            <div class="stat-lbl">مجموع نقاط الخبرة</div>
-          </div>
+          <div><div class="stat-val" id="statXP">0 XP</div><div class="stat-lbl">مجموع نقاط الخبرة</div></div>
         </div>
         <div class="stat-card">
           <div class="stat-icon">🎯</div>
-          <div>
-            <div class="stat-val" id="statCompleted">0 / 3</div>
-            <div class="stat-lbl">المسارات المكتملة</div>
-          </div>
+          <div><div class="stat-val" id="statCompleted">0 / 3</div><div class="stat-lbl">المسارات المكتملة</div></div>
         </div>
         <div class="stat-card">
           <div class="stat-icon">🏅</div>
-          <div>
-            <div class="stat-val" id="statLevel">مستكشف مبتدئ</div>
-            <div class="stat-lbl">المستوى الحالي</div>
-          </div>
+          <div><div class="stat-val" id="statLevel">مستكشف مبتدئ</div><div class="stat-lbl">المستوى الحالي</div></div>
         </div>
       </div>
 
-      <h3 class="section-title">📚 المسارات التعليمية (شرح شامل + امتحان 30 سؤال)</h3>
+      <h3 class="section-title">📚 المسارات التعليمية (8 دروس شرح تفصيلي + 30 سؤال)</h3>
       <div class="tracks-grid" id="tracksGrid"></div>
     </section>
 
@@ -497,13 +246,12 @@
     <section id="view-auth" class="view">
       <div class="auth-box">
         <div class="auth-tabs">
-          <div class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">تسجيل دخول</div>
-          <div class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">حساب جديد</div>
+          <div class="auth-tab active" id="tabLogin" onclick="window.switchAuthTab('login')">تسجيل دخول</div>
+          <div class="auth-tab" id="tabRegister" onclick="window.switchAuthTab('register')">حساب جديد</div>
         </div>
-
-        <form id="authForm" onsubmit="handleAuth(event)">
+        <form id="authForm" onsubmit="window.handleAuth(event)">
           <div class="form-group" id="nameGroup" style="display: none;">
-            <label>الاسم الكامل (سيظهر على الشهادة)</label>
+            <label>الاسم الكامل (سيظهر على الشهادة ولوحة الشرف)</label>
             <input type="text" id="authName" placeholder="مثال: أحمد سمير غازي">
           </div>
           <div class="form-group" id="roleGroup" style="display: none;">
@@ -518,8 +266,8 @@
             <input type="email" id="authEmail" required placeholder="name@example.com">
           </div>
           <div class="form-group">
-            <label>كلمة المرور</label>
-            <input type="password" id="authPassword" required minlength="4" placeholder="••••••">
+            <label>كلمة المرور (6 أحرف على الأقل)</label>
+            <input type="password" id="authPassword" required minlength="6" placeholder="••••••">
           </div>
           <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 8px;" id="authSubmitBtn">دخول إلى المنصة</button>
           <p id="authError" style="color: var(--danger); font-size: 0.85rem; margin-top: 10px; text-align: center;"></p>
@@ -527,17 +275,19 @@
       </div>
     </section>
 
-    <!-- Study / Lesson View -->
+    <!-- Study View -->
     <section id="view-study" class="view">
       <div class="study-container">
-        <button class="btn btn-outline" style="margin-bottom: 16px;" onclick="showView('dashboard')">← العودة للمسارات</button>
+        <button class="btn btn-outline" style="margin-bottom: 16px;" onclick="window.showView('dashboard')">← العودة للمسارات</button>
         <div class="track-tag" id="studyTag"></div>
         <h2 id="studyTitle" style="color: var(--primary); margin-bottom: 8px;"></h2>
-        <p style="color: var(--muted); margin-bottom: 22px;">اقرأ الدروس التالية بعناية قبل بدء الامتحان الشامل (30 سؤالاً — درجة النجاح 18/30).</p>
+        <p style="color: var(--muted); margin-bottom: 22px;">
+          هذا الشرح يغطي <strong>كل نقطة</strong> ستُسأل عنها في الامتحان (30 سؤالاً — درجة النجاح 18/30). اقرأ الدروس الثمانية بتركيز:
+        </p>
         <div id="lessonsContent"></div>
         <div style="text-align: center; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);">
-          <button class="btn btn-accent" style="padding: 13px 28px; font-size: 1.05rem;" onclick="openQuizFromStudy()">
-            ✅ أتممت الشرح — ابدأ الامتحان الآن (30 سؤال)
+          <button class="btn btn-accent" style="padding: 14px 30px; font-size: 1.05rem;" onclick="window.openQuizFromStudy()">
+            ✅ أتممت مذاكرة الدروس الـ 8 — ابدأ الامتحان (30 سؤال)
           </button>
         </div>
       </div>
@@ -547,36 +297,29 @@
     <section id="view-quiz" class="view">
       <div class="quiz-container">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <button class="btn btn-outline" onclick="showView('study')">📖 مراجعة الشرح</button>
+          <button class="btn btn-outline" onclick="window.showView('study')">📖 العودة ومراجعة الشرح</button>
           <span id="answeredCounter" style="color:var(--accent); font-weight:700; font-size:0.92rem;">تمت الإجابة على: 0 / 30</span>
         </div>
         <h2 id="quizTitle" style="color: var(--primary); margin-bottom: 6px;"></h2>
-        <p style="color:var(--muted); font-size:0.9rem;">درجة النجاح للحصول على الشهادة: <strong>18 من 30 (60%)</strong></p>
-        <div class="quiz-progress-bar">
-          <div class="quiz-progress-fill" id="quizProgressFill"></div>
-        </div>
+        <p style="color:var(--muted); font-size:0.9rem;">جميع الأسئلة مأخوذة مباشرة من دروس الشرح. درجة النجاح: <strong>18 من 30 (60%)</strong></p>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
         <div id="questionsList"></div>
-        <button class="btn btn-accent" style="width: 100%; justify-content: center; padding: 13px; font-size:1rem;" onclick="submitQuiz()">تسليم الامتحان وعرض النتيجة</button>
+        <button class="btn btn-accent" style="width: 100%; justify-content: center; padding: 13px; font-size:1rem;" onclick="window.submitQuiz()">تسليم الامتحان وعرض النتيجة</button>
         <div id="quizResult" style="margin-top: 20px; text-align: center;"></div>
       </div>
     </section>
 
     <!-- Leaderboard -->
     <section id="view-leaderboard" class="view">
-      <button class="btn btn-outline" style="margin-bottom: 16px;" onclick="showView('dashboard')">← العودة للرئيسية</button>
-      <h3 class="section-title">🏆 لوحة شرف مختبر AhmedSamirGhazy</h3>
-      <p style="color:var(--muted); margin-bottom:14px; font-size:0.92rem;">تعرض هذه اللوحة المتعلمين المسجلين على المنصة مرتبين حسب مجموع نقاط الخبرة (XP).</p>
+      <button class="btn btn-outline" style="margin-bottom: 16px;" onclick="window.showView('dashboard')">← العودة للرئيسية</button>
+      <h3 class="section-title">🏆 لوحة الشرف العالمية — AhmedSamirGhazy</h3>
+      <p style="color:var(--muted); margin-bottom:14px; font-size:0.92rem;">تُحدَّث هذه اللوحة لحظياً من قاعدة البيانات السحابية (Firebase) لجميع المتعلمين حول العالم.</p>
       <div class="leaderboard">
         <table>
-          <thead>
-            <tr>
-              <th>الترتيب</th>
-              <th>الاسم</th>
-              <th>المستوى</th>
-              <th>النقاط (XP)</th>
-            </tr>
-          </thead>
-          <tbody id="leaderboardBody"></tbody>
+          <thead><tr><th>الترتيب</th><th>الاسم</th><th>المستوى</th><th>النقاط (XP)</th></tr></thead>
+          <tbody id="leaderboardBody">
+            <tr><td colspan="4" style="text-align:center; padding:24px; color:var(--muted);">جاري تحميل الترتيب العالمي...</td></tr>
+          </tbody>
         </table>
       </div>
     </section>
@@ -590,7 +333,7 @@
       <p style="color: #64748b; font-weight: 600;">مقدمة من منصة AhmedSamirGhazy التعليمية التفاعلية</p>
       <p style="margin-top: 16px; font-size: 1rem;">تشهد المنصة بأن:</p>
       <div class="cert-name" id="certUserName">اسم الطالب</div>
-      <p style="font-size: 1.05rem;">قد أتم دراسة الوحدة العلمية واجتاز بنجاح الامتحان الشامل (30 سؤالاً) في مسار:</p>
+      <p style="font-size: 1.05rem;">قد أتم دراسة الوحدة العلمية الكاملة (8 دروس) واجتاز بنجاح الامتحان الشامل (30 سؤالاً) في مسار:</p>
       <h3 id="certTrackName" style="color: #d97706; margin-top: 6px; font-size: 1.4rem;"></h3>
       <div class="cert-footer">
         <div>التاريخ: <strong id="certDate"></strong></div>
@@ -598,39 +341,104 @@
       </div>
       <div class="no-print" style="margin-top: 22px; display: flex; gap: 10px; justify-content: center;">
         <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
-        <button class="btn btn-outline" style="color: #0f172a; border-color: #cbd5e1;" onclick="closeCertModal()">إغلاق</button>
+        <button class="btn btn-outline" style="color: #0f172a; border-color: #cbd5e1;" onclick="window.closeCertModal()">إغلاق</button>
       </div>
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAaeUDlpcPgJSMUHIYzx440BU8uxpasuqs",
+      authDomain: "ahmedsamirghazy.firebaseapp.com",
+      projectId: "ahmedsamirghazy",
+      storageBucket: "ahmedsamirghazy.firebasestorage.app",
+      messagingSenderId: "692729493914",
+      appId: "1:692729493914:web:ad55ecc3ddb456703be223",
+      measurementId: "G-QLC1NV4M0Q"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
     const TRACKS = [
       {
         id: 'nanotech',
         tag: 'علوم المواد والنانو',
         title: 'أساسيات النانو تكنولوجي',
-        desc: 'رحلة شاملة في مقياس النانو، خصائص المواد، طرق التحضير، وتطبيقاتها في الطب والطاقة والبيئة.',
+        desc: 'منهج أكاديمي شامل (8 دروس مطولة) يغطي المقياس النانوي، الخواص الكمومية، طرق التحضير، أجهزة التوصيف، وتطبيقات التحفيز الضوئي والطاقة والطب.',
         xp: 300,
         lessons: [
           {
-            title: 'الدرس 1: ما هو علم النانو والمقياس النانوي؟',
-            body: `<p>كلمة <strong>نانو (Nano)</strong> مشتقة من الكلمة اليونانية "نانوس" وتعني القزم. النانومتر الواحد يساوي جزءاً من مليار جزء من المتر ($10^{-9}$ متر). يشمل النطاق النانوي عادةً المواد التي تتراوح أبعادها بين <strong>1 و100 نانومتر</strong>.</p>
-            <ul><li>سُمك شعرة الإنسان يبلغ تقريباً 80,000 إلى 100,000 نانومتر.</li><li>قطر جزيء الـ DNA يبلغ حوالي 2.5 نانومتر.</li></ul>`
+            title: 'الدرس 1: نشأة علم النانو، المقياس النانوي، والثورة العلمية الحديثة',
+            body: `<p>يُعد علم النانو وتقنيته (Nanoscience & Nanotechnology) من أكثر المجالات العلمية ثورية وتأثيراً في القرن الحادي والعشرين، حيث يجمع بين الفيزياء والكيمياء والأحياء والهندسة وعلوم المواد في إطار واحد. اشتُقت كلمة <strong>«نانو» (Nano)</strong> من الكلمة اليونانية القديمة «نانوس» (Nanos) التي تعني <strong>«القزم» أو «الشيء الصغير جداً»</strong>. ومن الناحية الرياضية، يُعرَّف <strong>النانومتر الواحد (nm)</strong> بأنه جزء من مليار جزء من المتر، أي ما يعادل <strong>10⁻⁹ متر</strong>. ولتقريب هذا الحجم المتناهي الصغر إلى الأذهان، فإن <strong>المقياس الميكرومتري</strong> أكبر من المقياس النانوي بمقدار <strong>1000 مرة</strong>، كما أن سُمك شعرة الإنسان العادية يتراوح بين 80,000 و100,000 نانومتر، بينما لا يتجاوز قطر جزيء الحمض النووي (DNA) حوالي 2.5 نانومتر فقط.</p>
+            <p>يُتفق علمياً على أن <strong>النطاق النانوي (Nanoscale)</strong> يشمل المواد التي يتراوح بُعد واحد على الأقل من أبعادها بين <strong>1 و100 نانومتر</strong>. في هذا الحيز الدقيق، لا تتصرف المادة وفق قوانين الفيزياء الكلاسيكية المعتادة، بل تبدأ القوانين الكمومية في الظهور والتحكم بخصائصها. وقد انطلقت الشرارة الفكرية الأولى لهذا العلم في ديسمبر عام <strong>1959</strong>، عندما ألقى عالم الفيزياء الشهير الحائز على جائزة نوبل <strong>ريتشارد فاينمان (Richard Feynman)</strong> محاضرته التاريخية في معهد كاليفورنيا للتقنية تحت عنوان <strong>«هناك متسع كبير في القاع» (There's Plenty of Room at the Bottom)</strong>.</p>
+            <div class="highlight-note">خلاصة الدرس: النانومتر = 10⁻⁹ متر | النطاق النانوي: 1–100 nm | الميكرومتر = 1000 nm | مؤسس الفكرة: ريتشارد فاينمان (1959) في محاضرة «هناك متسع كبير في القاع».</div>`
           },
           {
-            title: 'الدرس 2: لماذا تتغير خواص المواد عند المقياس النانوي؟',
-            body: `<p>عندما نُصغّر حجم المادة إلى المقياس النانوي، يحدث سببان رئيسيان لتغيّر خواصها البصرية والكهربائية والكيميائية:</p>
-            <ul><li><strong>زيادة نسبة مساحة السطح إلى الحجم:</strong> تصبح معظم الذرات على السطح، مما يرفع التفاعلية الكيميائية والنشاط الحفزي بشكل هائل.</li><li><strong>التأثيرات الكمومية (Quantum Confinement):</strong> تتغير فجوة الطاقة للمادة، فيتغير لون الذهب مثلاً من الأصفر إلى الأحمر أو البنفسجي في صورة جسيمات نانوية.</li></ul>`
+            title: 'الدرس 2: لماذا تتغير خواص المواد جذرياً عند المقياس النانوي؟',
+            body: `<p>عندما نُقسّم مكعباً كبيراً من أي مادة (المادة الكتلية أو Bulk Material) إلى مليارات الجسيمات الصغيرة حتى نصل إلى أبعاد نانوية، فإننا لا نغيّر نوع الذرات المكونة للمادة، ومع ذلك نُفاجأ بتغير جذري في لونها، درجة انصهارها، توصيليتها الكهربائية، صلابتها، ونشاطها الكيميائي. يحدث هذا التحول المذهل نتيجة سببين علميين رئيسيين يتكاملان معاً:</p>
+            <p>السبب الأول هو <strong>الزيادة الهائلة في نسبة مساحة السطح إلى الحجم (Surface Area to Volume Ratio)</strong>. في الجسيمات النانوية، تصبح نسبة ضخمة جداً من الذرات متواجدة مباشرة على السطح الخارجي، مما يرفع <strong>النشاط الكيميائي والحفزي</strong> للمادة بشكل هائل، ويجعلها مثالية كعوامل حفازة (Catalysts).</p>
+            <p>أما السبب الثاني فهو <strong>التأثيرات الكمومية (Quantum Confinement Effects)</strong>، مما يؤدي إلى تغيّر <strong>فجوة الطاقة (Bandgap)</strong> للمادة. ومن أشهر الأمثلة عنصر <strong>الذهب (Au)</strong>؛ فعند تصغيره إلى جسيمات نانوية يتغير لونه من الأصفر اللامع إلى <strong>الأحمر أو البنفسجي</strong> حسب حجم الجسيم.</p>
+            <div class="highlight-note">خلاصة الدرس: تتغير خواص النانو بسبب (زيادة مساحة السطح إلى الحجم + التأثيرات الكمومية). الذهب النانوي يتغير لونه إلى الأحمر أو البنفسجي.</div>`
           },
           {
-            title: 'الدرس 3: طرق تحضير المواد النانوية وتصنيفها',
-            body: `<p>تنقسم طرق التحضير إلى استراتيجيتين رئيسيتين:</p>
-            <ul><li><strong>من الأعلى إلى الأسفل (Top-Down):</strong> تكسير المادة الكبيرة إلى أبعاد نانوية مثل الطحن الكروي والطباعة الضوئية.</li><li><strong>من الأسفل إلى الأعلى (Bottom-Up):</strong> بناء المادة ذرةً بذرة أو جزيئاً بجزيء مثل طريقة السول-جل (Sol-Gel) والترسيب الكيميائي للبخار (CVD).</li><li><strong>تصنيف الأبعاد:</strong> صفرية البعد (نقاط كمومية Quantum Dots)، أحادية البعد (أنابيب الكربون النانوية CNTs)، ثنائية البعد (الجرافين Graphene).</li></ul>`
+            title: 'الدرس 3: التصنيف الهندسي للمواد النانوية حسب الأبعاد (0D, 1D, 2D)',
+            body: `<p>اعتمد العلماء تصنيفاً هندسياً يعتمد على عدد الأبعاد المكانية التي تقع خارج النطاق النانوي (أكبر من 100 نانومتر):</p>
+            <ul>
+              <li><strong>مواد صفرية البعد (0D):</strong> جميع أبعادها الثلاثة داخل النطاق النانوي، ومن أشهر أمثلتها <strong>النقاط الكمومية (Quantum Dots)</strong>، وتتميز بقدرتها على إصدار ألوان ضوئية نقية جداً.</li>
+              <li><strong>مواد أحادية البعد (1D):</strong> لها بُعد واحد فقط خارج النطاق النانوي، ومن أبرز أمثلتها <strong>أنابيب الكربون النانوية (CNTs)</strong> والأسلاك النانوية.</li>
+              <li><strong>مواد ثنائية البعد (2D):</strong> صفائح رقيقة بسُمك نانوي، وأشهر مثال هو <strong>الجرافين (Graphene)</strong> وهو صفيحة مفردة تتكون من ذرات عنصر <strong>الكربون</strong> مرتبة في شبكة سداسية.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: 0D = النقاط الكمومية | 1D = أنابيب الكربون النانوية (CNTs) | 2D = الجرافين (المكون من الكربون).</div>`
           },
           {
-            title: 'الدرس 4: أجهزة التوصيف والتطبيقات العملية',
-            body: `<p>لفحص المواد النانوية نستخدم مجاهر متطورة مثل المجهر الإلكتروني الماسح (<strong>SEM</strong>)، المجهر الإلكتروني النافذ (<strong>TEM</strong>)، ومجهر القوة الذرية (<strong>AFM</strong>)، بينما يُستخدم <strong>XRD</strong> لمعرفة التركيب البلوري.</p>
-            <p><strong>أبرز التطبيقات:</strong> توصيل الدواء الموجه لمرضى السرطان، التحفيز الضوئي لتنقية المياه (مثل TiO₂ و ZnO)، الأسطح ذاتية التنظيف، ورفع كفاءة الخلايا الشمسية.</p>`
+            title: 'الدرس 4: استراتيجيات وطرق تحضير المواد النانوية',
+            body: `<p>تندرج جميع طرق التحضير المخبرية والصناعية تحت استراتيجيتين رئيسيتين:</p>
+            <ul>
+              <li><strong>من الأعلى إلى الأسفل (Top-Down):</strong> تعتمد على <strong>تكسير المادة الكبيرة إلى أبعاد نانوية</strong> باستخدام قوى ميكانيكية أو فيزيائية، مثل <strong>الطحن الكروي (Ball Milling)</strong>.</li>
+              <li><strong>من الأسفل إلى الأعلى (Bottom-Up):</strong> تعتمد على <strong>التجميع الذري والجزيئي</strong> لبناء المادة ذرة بذرة، مثل طريقة <strong>السول-جل (Sol-Gel)</strong> وطريقة <strong>الترسيب الكيميائي للبخار (CVD)</strong>.</li>
+              <li><strong>الغزل الكهربائي (Electrospinning):</strong> تقنية متخصصة لإنتاج ألياف نانوية متصلة باستخدام <strong>مجال كهربائي عالٍ</strong>.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: Top-Down = الطحن الكروي | Bottom-Up = السول-جل و CVD | الألياف النانوية = الغزل الكهربائي.</div>`
+          },
+          {
+            title: 'الدرس 5: المجاهر الإلكترونية المتطورة (SEM, TEM, AFM)',
+            body: `<p>لا يستطيع <strong>المجهر الضوئي العادي</strong> رؤية الجسيمات النانوية الدقيقة لأن <strong>طوله الموجي أكبر من حجم الجسيمات النانوية</strong>. لذلك نستخدم:</p>
+            <ul>
+              <li><strong>المجهر الإلكتروني الماسح (SEM):</strong> يمسح سطح العينة بحزمة إلكترونات لتصوير التضاريس والشكل الخارجي.</li>
+              <li><strong>المجهر الإلكتروني النافذ (TEM):</strong> يمرر الإلكترونات عبر عينة رقيقة جداً لإظهار التركيب الداخلي بدقة ذرية.</li>
+              <li><strong>مجهر القوة الذرية (AFM):</strong> يستخدم <strong>مسباراً (إبرة فائقة الدقة)</strong> لمسح سطح المادة النانوية ورسم خريطة ثلاثية الأبعاد.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: المجهر الضوئي يعجز بسبب طوله الموجي الكبير | SEM = ماسح | TEM = نافذ | AFM = مسبار/إبرة.</div>`
+          },
+          {
+            title: 'الدرس 6: أجهزة التحليل البلوري والطيفي (XRD و FTIR)',
+            body: `<p>لإثبات هوية المادة النانوية بلورياً وكيميائياً نعتمد على:</p>
+            <ul>
+              <li><strong>حيود الأشعة السينية (XRD):</strong> الأداة الأساسية لدراسة <strong>التركيب البلوري</strong> للمواد النانوية وتحديد أحجام البلورات (معادلة شيرر).</li>
+              <li><strong>التحليل الطيفي للأشعة تحت الحمراء (FTIR):</strong> يُستخدم لتحديد <strong>المجموعات الوظيفية والروابط الكيميائية</strong> الموجودة في العينة النانوية.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: XRD = التركيب البلوري | FTIR = المجموعات الوظيفية والروابط الكيميائية.</div>`
+          },
+          {
+            title: 'الدرس 7: التحفيز الضوئي (Photocatalysis) وحماية البيئة',
+            body: `<p>تُقدم تقنية <strong>التحفيز الضوئي النانوي</strong> حلاً مستداماً لتنقية المياه باستخدام أشباه الموصلات النانوية مثل <strong>ثاني أكسيد التيتانيوم النانوي (TiO₂)</strong>. وتزداد سرعة التفاعل عندما تسقط فوتونات ضوئية بطاقة <strong>أكبر من أو تساوي فجوة الطاقة (Bandgap)</strong> للمادة المحفزة، فتنتج إلكترونات وفجوات تكسر الملوثات العضوية.</p>
+            <p>كما تعتمد <strong>الأسطح النانوية الطاردة للماء</strong> (التنظيف الذاتي) على ظاهرة تُعرف بـ <strong>تأثير اللوتس (Lotus Effect)</strong> المستوحاة من أوراق نبات اللوتس.</p>
+            <div class="highlight-note">خلاصة الدرس: التحفيز الضوئي يحتاج فوتونات ≥ Bandgap | TiO₂ = تنقية المياه | طرد الماء = تأثير اللوتس.</div>`
+          },
+          {
+            title: 'الدرس 8: تطبيقات النانو في الطب الحديث والطاقة الشمسية',
+            body: `<ul>
+              <li><strong>الطب وتوصيل الدواء:</strong> يوفر <strong>التغليف النانوي (Nano-encapsulation)</strong> ميزة <strong>توصيل الدواء للخلايا المصابة بدقة</strong> مما يرفع كفاءة العلاج ويقلل الأعراض الجانبية.</li>
+              <li><strong>مضادات الميكروبات:</strong> تُستخدم جسيمات <strong>الفضة النانوية (AgNPs)</strong> كعامل قوي <strong>مضاد للبكتيريا والميكروبات</strong>.</li>
+              <li><strong>الطاقة الشمسية:</strong> تُساهم المواد النانوية في <strong>زيادة امتصاص الضوء وتقليل الفقد</strong> الكهربائي والحراري داخل الخلايا الشمسية.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: التغليف النانوي = توصيل الدواء بدقة | الفضة النانوية = مضاد للبكتيريا | النانو في الطاقة = زيادة امتصاص الضوء.</div>`
           }
         ],
         questions: [
@@ -670,25 +478,77 @@
         id: 'solar',
         tag: 'الطاقة المتجددة',
         title: 'الطاقة الشمسية والخلايا الكهروضوئية',
-        desc: 'فهم شامل لمبدأ التأثير الكهروضوئي، مكونات المنظومة الشمسية، الكفاءة، ومشاريع مصر الكبرى.',
+        desc: 'دراسة متعمقة (8 دروس مطولة) للفيزياء الكهروضوئية، تطعيم السيليكون، تصميم المنظومة وتوصيل الألواح، وتطبيقات مصر والعالم.',
         xp: 280,
         lessons: [
           {
-            title: 'الدرس 1: أهمية الطاقة الشمسية والتأثير الكهروضوئي',
-            body: `<p>تُعد الطاقة الشمسية أنظف وأكبر مصدر طاقة متجدد على الأرض. تعتمد الألواح الشمسية (PV) على <strong>التأثير الكهروضوئي (Photovoltaic Effect)</strong> الذي اكتشفه ألكسندر إدموند بيكريل عام 1839؛ حيث تسقط فوتونات الضوء على مادة شبه موصلة (مثل السيليكون) فتحرر الإلكترونات لتوليد تيار كهربائي مباشر.</p>`
+            title: 'الدرس 1: التأثير الكهروضوئي وأساسيات الطاقة الشمسية',
+            body: `<p>تُعد الطاقة الشمسية من أهم مصادر الطاقة المتجددة وأكثرها استدامةً في العالم. وتتميز بأنها طاقة نظيفة وصديقة للبيئة تماماً بفضل <strong>عدم إصدار غازات دفيئة أثناء التشغيل</strong>. وتُسمى الظاهرة الفيزيائية المسؤولة عن توليد الكهرباء مباشرة من ضوء الشمس باسم <strong>التأثير الكهروضوئي (Photovoltaic Effect)</strong>. فعندما تسقط فوتونات الضوء على سطح اللوح الشمسي، تقوم بتحرير الإلكترونات وتوليد تيار كهربائي مباشر يكون نوعه دائماً <strong>تياراً مستمراً (DC)</strong>.</p>
+            <div class="highlight-note">خلاصة الدرس: الظاهرة = التأثير الكهروضوئي | التيار الناتج = مستمر (DC) | الميزة البيئية = عدم إصدار غازات دفيئة.</div>`
           },
           {
-            title: 'الدرس 2: مكونات النظام الشمسي المتكامل',
-            body: `<ul><li><strong>الألواح الشمسية (PV Panels):</strong> تحول الضوء إلى تيار مستمر (DC).</li><li><strong>العاكس (Inverter):</strong> يحول التيار المستمر (DC) إلى تيار متردد (AC) مناسب للأجهزة المنزلية.</li><li><strong>منظم الشحن (Charge Controller):</strong> يحمي البطاريات من الشحن الزائد أو التفريغ العميق (مثل MPPT و PWM).</li><li><strong>البطاريات:</strong> تخزن الطاقة للاستخدام ليلاً أو عند انقطاع الشبكة.</li></ul>`
+            title: 'الدرس 2: تركيب الخلية الشمسية وتطعيم السيليكون (N-Type و P-Type)',
+            body: `<p>تعتمد صناعة الخلايا الشمسية التجارية بنسبة تفوق 90% على مادة شبه موصلة هي <strong>السيليكون (Silicon)</strong>، وذلك لتوفرها في الطبيعة (من الرمال) وكفاءتها العالية واستقرارها. وتُشبه الخلية الشمسية في تركيبها الهندسي والكهربائي <strong>الوصلة الثنائية (PN Junction)</strong> التي تتكون من طبقتين:</p>
+            <ul>
+              <li><strong>مادة التطعيم من النوع N (N-Type):</strong> يتم تطعيم السيليكون بعناصر مثل <strong>الفسفور</strong>، مما يجعلها غنية بـ <strong>الإلكترونات الحرة</strong> السالبة.</li>
+              <li><strong>مادة التطعيم من النوع P (P-Type):</strong> يتم تطعيم السيليكون بعناصر مثل <strong>البورون</strong>، مما يجعلها غنية بـ <strong>الفجوات الموجبة</strong>.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: المادة الأساسية = السيليكون | التركيب = PN Junction | N-Type = إلكترونات حرة (فسفور) | P-Type = فجوات موجبة (بورون).</div>`
           },
           {
-            title: 'الدرس 3: أنواع ألواح السيليكون والأنظمة',
-            body: `<p>الأكثر انتشاراً هما: <strong>أحادي البلورة (Monocrystalline)</strong> وهو أعلى كفاءة ولونه داكن، و<strong>متعدد البلورة (Polycrystalline)</strong> وهو أقل تكلفة ولونه مائل للأزرق.</p>
-            <p>تنقسم الأنظمة إلى: <strong>متصل بالشبكة (On-Grid)</strong>، <strong>منفصل عن الشبكة (Off-Grid)</strong>، و<strong>هجين (Hybrid)</strong>.</p>`
+            title: 'الدرس 3: أنواع الألواح الشمسية والجيل الجديد (Perovskite)',
+            body: `<ul>
+              <li><strong>الألواح أحادية البلورة (Monocrystalline):</strong> تُصنع من بلورة سيليكون واحدة نقية، وتتميز بـ <strong>أعلى كفاءة ولون أسود داكن</strong>.</li>
+              <li><strong>الألواح متعددة البلورة (Polycrystalline):</strong> أقل تكلفة وسعرها اقتصادي، ولونها مائل للأزرق.</li>
+              <li><strong>خلايا البيروفسكايت (Perovskite):</strong> تُستخدم حديثاً في <strong>الجيل الجديد من الخلايا الشمسية عالية الكفاءة</strong>.</li>
+              <li>يبلغ <strong>العمر الافتراضي المتوسط</strong> للألواح الشمسية عالية الجودة من <strong>25 إلى 30 سنة</strong>.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: أعلى كفاءة ولون داكن = Monocrystalline | الجيل الجديد = Perovskite | العمر الافتراضي = 25–30 سنة.</div>`
           },
           {
-            title: 'الدرس 4: الطاقة الشمسية في مصر والتحديات',
-            body: `<p>تقع مصر في <strong>حزام الشمس العالمي</strong> وتضم <strong>مجمع بنبان بأسوان</strong> بقدرة تتجاوز 1,465 ميجاوات. من أبرز التحديات التي تواجه الألواح: ارتفاع درجة الحرارة (تقلل الجهد والكفاءة)، تراكم الأتربة والغبار، والتكلفة المبدئية للبطاريات.</p>`
+            title: 'الدرس 4: مكونات المنظومة الشمسية المتكاملة',
+            body: `<ul>
+              <li><strong>العاكس (Inverter):</strong> هو قلب المنظومة، ووظيفته الأساسية <strong>تحويل التيار المستمر (DC) إلى تيار متردد (AC)</strong> مناسب لتشغيل الأجهزة المنزلية.</li>
+              <li><strong>منظم الشحن (Charge Controller):</strong> وظيفته الأساسية <strong>حماية البطاريات من الشحن الزائد</strong> والتفريغ العميق، وتستخدم المنظمات الحديثة تقنية <strong>MPPT</strong> التي تعني <strong>تتبع نقطة القدرة القصوى</strong>.</li>
+              <li><strong>البطاريات الحديثة:</strong> من أشهر وأفضل أنواع البطاريات المستخدمة حديثاً مع الطاقة الشمسية بطاريات <strong>ليثيوم فوسفات الحديد (LiFePO4)</strong> لعمرها الطويل وأمانها العالي.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: العاكس = تحويل DC إلى AC | منظم الشحن = حماية البطاريات | MPPT = تتبع نقطة القدرة القصوى | البطاريات الحديثة = LiFePO4.</div>`
+          },
+          {
+            title: 'الدرس 5: أنواع الأنظمة الشمسية (Off-Grid, On-Grid, Hybrid)',
+            body: `<ul>
+              <li><strong>النظام المنفصل عن الشبكة (Off-Grid):</strong> يعمل بالبطاريات دون أي اتصال بشبكة الكهرباء العامة، وهو مثالي للمناطق النائية والصحراوية.</li>
+              <li><strong>النظام المتصل بالشبكة (On-Grid):</strong> يتصل مباشرة بالشبكة العامة، ويضخ الفائض من الكهرباء إلى شبكة الكهرباء العامة لتقليل الفاتورة.</li>
+              <li><strong>النظام الهجين (Hybrid):</strong> يجمع بين <strong>الاتصال بالشبكة واستخدام البطاريات</strong> في آنٍ واحد لضمان استمرارية الكهرباء عند الانقطاع.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: Off-Grid = بطاريات بدون شبكة | On-Grid = يضخ الفائض للشبكة | Hybrid = شبكة + بطاريات معاً.</div>`
+          },
+          {
+            title: 'الدرس 6: التوصيل الكهربائي ووحدات القياس',
+            body: `<ul>
+              <li>عند توصيل الألواح الشمسية <strong>على التوالي (Series)</strong> فإننا نقوم بـ <strong>رفع الجهد (Voltage)</strong> مع ثبات التيار.</li>
+              <li>عند توصيل الألواح الشمسية <strong>على التوازي (Parallel)</strong> فإننا نقوم بـ <strong>رفع التيار (Current)</strong> مع ثبات الجهد.</li>
+              <li>تُقاس <strong>القدرة الكهربائية</strong> للوح الشمسي بوحدة <strong>الواط (W)</strong>، وتُقاس <strong>الطاقة الكهربائية</strong> بوحدة <strong>كيلووات ساعة (kWh)</strong>، وتُقاس <strong>شدة الإشعاع الشمسي</strong> بوحدة <strong>واط / متر مربع (W/m²)</strong>.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: التوالي = رفع الجهد | التوازي = رفع التيار | القدرة = W | الطاقة = kWh | الإشعاع = W/m².</div>`
+          },
+          {
+            title: 'الدرس 7: التوجيه والعوامل المؤثرة على الكفاءة',
+            body: `<ul>
+              <li>في <strong>نصف الكرة الشمالي (مثل مصر)</strong>، يُفضّل توجيه الألواح الشمسية نحو <strong>الجنوب</strong> لالتقاط أكبر قدر من أشعة الشمس طوال العام.</li>
+              <li><strong>ساعات الذروة الشمسية (Peak Sun Hours):</strong> هي عدد ساعات الإشعاع الشمسي المكافئ لـ <strong>1000 W/m²</strong>.</li>
+              <li>عند <strong>ارتفاع درجة حرارة اللوح</strong> بشكل مفرط <strong>تنخفض الكفاءة</strong>، كما أن <strong>تراكم الأتربة</strong> يؤدي إلى <strong>تقليل نفاذية الضوء وخفض الإنتاج</strong>.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: توجيه الألواح في مصر = الجنوب | ساعات الذروة = مكافئ لـ 1000 W/m² | الحرارة العالية والأتربة = تخفض الكفاءة والإنتاج.</div>`
+          },
+          {
+            title: 'الدرس 8: مشاريع مصر الكبرى والتقنيات المستقبلية',
+            body: `<ul>
+              <li>يقع <strong>مجمع بنبان للطاقة الشمسية</strong> في محافظة <strong>أسوان</strong>، وهو واحد من أكبر مجمعات الطاقة الشمسية في العالم بقدرة تتجاوز 1,465 ميجاوات.</li>
+              <li>تقنية <strong>CSP</strong> تشير إلى <strong>الطاقة الشمسية الحرارية المركزة</strong>، وتُستخدم فيها المرايا لـ <strong>تركيز حرارة الشمس لتسخين سائل وتشغيل توربين</strong> يولد الكهرباء.</li>
+              <li>تعتمد فكرة <strong>«اللوح الذاتي التنظيف»</strong> على دمج الطاقة الشمسية مع <strong>الطلاءات النانوية الطاردة للغبار</strong> لتقليل الحاجة للغسيل اليدوي.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: مجمع بنبان = أسوان | CSP = طاقة حرارية مركزة بالمرايا | اللوح الذاتي التنظيف = طلاءات نانوية طاردة للغبار.</div>`
           }
         ],
         questions: [
@@ -728,25 +588,83 @@
         id: 'ai',
         tag: 'الذكاء الاصطناعي',
         title: 'مقدمة في الذكاء الاصطناعي وتحليل البيانات',
-        desc: 'تعلم مفاهيم AI و ML و Deep Learning، وكيف تُستخدم البيانات والنماذج في البحث العلمي والاستشعار عن بُعد.',
+        desc: 'منهج شامل (8 دروس مطولة) يغطي تعلم الآلة، الشبكات العصبية، خوارزميات التصنيف والتجميع، ومكتبات Python وتطبيقات البحث العلمي.',
         xp: 280,
         lessons: [
           {
-            title: 'الدرس 1: الفرق بين AI و ML و Deep Learning',
-            body: `<ul><li><strong>الذكاء الاصطناعي (AI):</strong> المظلة الكبرى لبناء أنظمة تحاكي الذكاء البشري.</li><li><strong>تعلم الآلة (ML):</strong> فرع من AI يتعلم الأنماط من البيانات بدلاً من برمجته بقواعد ثابتة.</li><li><strong>التعلم العميق (Deep Learning):</strong> فرع من ML يعتمد على الشبكات العصبية الاصطناعية متعددة الطبقات (Neural Networks).</li></ul>`
+            title: 'الدرس 1: العلاقة بين الذكاء الاصطناعي وتعلم الآلة والتعلم العميق',
+            body: `<ul>
+              <li><strong>تعلم الآلة (ML)</strong> هو <strong>فرع من الذكاء الاصطناعي (AI)</strong> يركز على بناء خوارزميات تتحسن بالخبرة.</li>
+              <li>الفرق الأساسي بين البرمجة التقليدية وتعلم الآلة هو أن <strong>تعلم الآلة يستنتج القواعد والأنماط من البيانات</strong> تلقائياً بدلاً من برمجتها بقواعد ثابتة يكتبها الإنسان.</li>
+              <li><strong>التعلم العميق (Deep Learning)</strong> يعتمد بشكل أساسي على <strong>الشبكات العصبية الاصطناعية</strong> متعددة الطبقات لمحاكاة عمل الدماغ البشري.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: ML فرع من AI | تعلم الآلة يستنتج الأنماط من البيانات | التعلم العميق يعتمد على الشبكات العصبية.</div>`
           },
           {
-            title: 'الدرس 2: أنواع تعلم الآلة',
-            body: `<ul><li><strong>التعلم الخاضع للإشراف (Supervised Learning):</strong> البيانات مصنفة (Labeled) مثل التنبؤ بأسعار المنازل أو تصنيف الصور.</li><li><strong>التعلم غير الخاضع للإشراف (Unsupervised Learning):</strong> البيانات غير مصنفة ويقوم النموذج بتجميعها (Clustering).</li><li><strong>التعلم المعزز (Reinforcement Learning):</strong> يتعلم النموذج بالتجربة والخطأ عن طريق نظام مكافآت وعقوبات.</li></ul>`
+            title: 'الدرس 2: أنواع تعلم الآلة الرئيسية',
+            body: `<ul>
+              <li><strong>التعلم الخاضع للإشراف (Supervised Learning):</strong> ندرّب فيه النموذج على <strong>بيانات مصنفة (Labeled)</strong> تتضمن الإجابات الصحيحة مسبقاً.</li>
+              <li><strong>التعلم غير الخاضع للإشراف (Unsupervised Learning):</strong> يعمل على بيانات غير مصنفة، ومن أشهر أمثلته <strong>تجميع العملاء المتشابهين دون تصنيف مسبق (Clustering)</strong>.</li>
+              <li><strong>التعلم المعزز (Reinforcement Learning):</strong> هو التعلم القائم على <strong>نظام المكافأة والعقاب</strong> حيث يتعلم الوكيل من التفاعل مع البيئة.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: Supervised = بيانات مصنفة | Unsupervised = تجميع (Clustering) | Reinforcement = مكافأة وعقاب.</div>`
           },
           {
-            title: 'الدرس 3: تجهيز البيانات ومشاكل النماذج',
-            body: `<p>جودة النموذج تعتمد على جودة البيانات ("Garbage In, Garbage Out"). لذلك نقوم بـ <strong>تنظيف البيانات (Data Cleaning)</strong> وتقسيمها إلى مجموعة تدريب (<strong>Training Set</strong>) ومجموعة اختبار (<strong>Test Set</strong>).</p>
-            <p><strong>Overfitting (فرط التخصيص):</strong> يحدث عندما يحفظ النموذج بيانات التدريب بدلاً من فهم الأنماط العامة، فيفشل مع البيانات الجديدة.</p>`
+            title: 'الدرس 3: الانحدار vs التصنيف vs التجميع',
+            body: `<ul>
+              <li><strong>الانحدار (Regression):</strong> يُستخدم عند توقع <strong>قيمة رقمية مستمرة</strong> (مثل سعر منزل أو درجة حرارة).</li>
+              <li><strong>التصنيف (Classification):</strong> يُستخدم لتحديد فئة محددة، مثل تحديد ما إذا كان الإيميل <strong>"مزعج (Spam)" أو "عادي"</strong>.</li>
+              <li><strong>التجميع (Clustering):</strong> من أشهر خوارزمياته المستخدمة لتقسيم البيانات إلى مجموعات متشابهة خوارزمية <strong>K-Means</strong>.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: توقع رقم = Regression | تحديد فئة (Spam/عادي) = Classification | خوارزمية K-Means = Clustering.</div>`
           },
           {
-            title: 'الدرس 4: تطبيقات الذكاء الاصطناعي في العلوم',
-            body: `<p>يُستخدم AI حالياً في اكتشاف المواد النانوية الجديدة، تحليل صور الأقمار الصناعية والاستشعار عن بُعد (Remote Sensing)، التشخيص الطبي، وتوليد النصوص والصور (Generative AI / LLMs).</p>`
+            title: 'الدرس 4: تجهيز البيانات وتقسيمها وجودتها',
+            body: `<p>في علم البيانات تسود قاعدة ذهبية شهيرة تُعرف باسم <strong>"Garbage In, Garbage Out"</strong> والتي تعني ببساطة أن <strong>البيانات السيئة تنتج نموذجاً ضعيفاً</strong>.</p>
+            <ul>
+              <li><strong>تنظيف البيانات (Data Cleaning):</strong> يعني <strong>معالجة القيم المفقودة والأخطاء والتكرارات</strong> قبل التدريب.</li>
+              <li>قبل تدريب أي نموذج، تُقسم البيانات عادةً إلى <strong>مجموعة تدريب ومجموعة اختبار</strong> لقياس أدائه الحقيقي.</li>
+              <li><strong>التحيز في بيانات التدريب (Data Bias):</strong> يؤدي إلى <strong>قرارات غير عادلة أو غير دقيقة من النموذج</strong>.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: Garbage In Garbage Out = بيانات سيئة تعني نموذجاً ضعيفاً | تنظيف البيانات = معالجة القيم المفقودة والأخطاء | التحيز = قرارات غير عادلة.</div>`
+          },
+          {
+            title: 'الدرس 5: مشاكل النماذج وطرق تقييم الأداء',
+            body: `<ul>
+              <li><strong>Overfitting (فرط التخصيص):</strong> هي مشكلة حفظ النموذج لبيانات التدريب وفشله في البيانات الجديدة.</li>
+              <li><strong>Underfitting:</strong> تحدث عندما يكون النموذج بسيطاً جداً ويعجز عن تعلم النمط في البيانات.</li>
+              <li><strong>دقة النموذج (Accuracy):</strong> هي <strong>نسبة التوقعات الصحيحة إلى إجمالي التوقعات</strong>.</li>
+              <li><strong>مصفوفة الارتباك (Confusion Matrix):</strong> تُستخدم لتقييم أداء نماذج <strong>التصنيف (Classification)</strong> بدقة.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: Overfitting = حفظ بيانات التدريب | Underfitting = نموذج بسيط جداً | مصفوفة الارتباك = لتقييم التصنيف.</div>`
+          },
+          {
+            title: 'الدرس 6: لغة Python ومكتبات البيانات والأجهزة',
+            body: `<ul>
+              <li>أهم لغة برمجة مستخدمة حالياً في الذكاء الاصطناعي وتحليل البيانات هي <strong>Python</strong>.</li>
+              <li>مكتبة <strong>Pandas</strong> تُستخدم أساساً في <strong>معالجة وتحليل البيانات الجدولية</strong>، بينما مكتبة <strong>NumPy</strong> متخصصة في <strong>الحسابات الرياضية والمصفوفات</strong>.</li>
+              <li>معالجة البيانات الضخمة والنماذج العميقة تعتمد بكفاءة عالية على وحدات <strong>GPU (معالجات الرسومات)</strong>.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: اللغة = Python | الجداول = Pandas | المصفوفات = NumPy | التسريع = GPU.</div>`
+          },
+          {
+            title: 'الدرس 7: الخوارزميات والشبكات العصبية المتقدمة',
+            body: `<ul>
+              <li><strong>دالة التنشيط (Activation Function):</strong> تضيف <strong>اللاخطية للنموذج ليتعلم أنماطاً معقدة</strong>.</li>
+              <li><strong>خوارزمية شجرة القرار (Decision Tree):</strong> تتخذ القرارات عبر <strong>سلسلة من الأسئلة والشروط المنطقية</strong>، وعند تجميع عدة أشجار قرار معاً لتحسين الدقة نحصل على <strong>الغابة العشوائية (Random Forest)</strong>.</li>
+              <li><strong>الشبكات العصبية الالتفافية (CNNs):</strong> ممتازة جداً في <strong>تحليل وتصنيف الصور</strong>.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: دالة التنشيط = اللاخطية | عدة أشجار قرار = Random Forest | تحليل الصور = CNNs.</div>`
+          },
+          {
+            title: 'الدرس 8: فروع AI الحديثة وتطبيقاته في البحث العلمي',
+            body: `<ul>
+              <li><strong>NLP:</strong> اختصار <strong>معالجة اللغات الطبيعية</strong>، و<strong>CV:</strong> اختصار <strong>الرؤية الحاسوبية (Computer Vision)</strong>.</li>
+              <li>نماذج اللغة الكبيرة مثل ChatGPT و Gemini تُعرف باسم <strong>LLMs</strong>.</li>
+              <li>في علوم الفضاء: يُسهم الذكاء الاصطناعي على صور الأقمار الصناعية في <strong>الاستشعار عن بُعد ومراقبة التغير المناخي</strong>.</li>
+              <li>في علوم المواد والبحث العلمي: يساعد في <strong>التنبؤ بخصائص المركبات الجديدة وتوفير الوقت والتكلفة</strong>.</li>
+            </ul>
+            <div class="highlight-note">خلاصة الدرس: NLP = اللغات الطبيعية | CV = الرؤية الحاسوبية | ChatGPT/Gemini = LLMs | علوم المواد = التنبؤ بالخصائص.</div>`
           }
         ],
         questions: [
@@ -785,21 +703,9 @@
     ];
 
     let authMode = 'login';
+    let currentUserData = null;
     let currentTrack = null;
     let userAnswers = [];
-
-    const getUsers = () => JSON.parse(localStorage.getItem('asg_users_v2') || '[]');
-    const saveUsers = (users) => localStorage.setItem('asg_users_v2', JSON.stringify(users));
-    const getCurrentUser = () => JSON.parse(localStorage.getItem('asg_current_user_v2') || 'null');
-    const setCurrentUser = (user) => {
-      localStorage.setItem('asg_current_user_v2', JSON.stringify(user));
-      const users = getUsers();
-      const idx = users.findIndex(u => u.email === user.email);
-      if (idx !== -1) {
-        users[idx] = user;
-        saveUsers(users);
-      }
-    };
 
     function getLevel(xp) {
       if (xp >= 600) return 'خبير علمي 🏆';
@@ -807,15 +713,28 @@
       return 'مستكشف مبتدئ 🌱';
     }
 
-    function showView(viewId) {
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists()) {
+          currentUserData = { uid: user.uid, ...snap.data() };
+        }
+      } else {
+        currentUserData = null;
+      }
+      updateHeader();
+      renderDashboard();
+    });
+
+    window.showView = function(viewId) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(`view-${viewId}`).classList.add('active');
       if (viewId === 'dashboard') renderDashboard();
       if (viewId === 'leaderboard') renderLeaderboard();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    };
 
-    function switchAuthTab(mode) {
+    window.switchAuthTab = function(mode) {
       authMode = mode;
       document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
       document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
@@ -823,76 +742,79 @@
       document.getElementById('roleGroup').style.display = mode === 'register' ? 'block' : 'none';
       document.getElementById('authSubmitBtn').textContent = mode === 'register' ? 'إنشاء حساب وابدأ الآن' : 'دخول إلى المنصة';
       document.getElementById('authError').textContent = '';
-    }
+    };
 
-    function handleAuth(e) {
+    window.handleAuth = async function(e) {
       e.preventDefault();
-      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const email = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPassword').value;
       const errEl = document.getElementById('authError');
-      const users = getUsers();
+      const btn = document.getElementById('authSubmitBtn');
+      errEl.textContent = '';
+      btn.disabled = true;
 
-      if (authMode === 'register') {
-        const name = document.getElementById('authName').value.trim();
-        const role = document.getElementById('authRole').value;
-        if (!name) { errEl.textContent = 'من فضلك اكتب اسمك الكامل.'; return; }
-        if (users.some(u => u.email === email)) { errEl.textContent = 'هذا البريد مسجل بالفعل، قم بتسجيل الدخول.'; return; }
-        const newUser = { name, email, password, role, xp: 0, completed: [] };
-        users.push(newUser);
-        saveUsers(users);
-        localStorage.setItem('asg_current_user_v2', JSON.stringify(newUser));
-      } else {
-        const found = users.find(u => u.email === email && u.password === password);
-        if (!found) { errEl.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'; return; }
-        localStorage.setItem('asg_current_user_v2', JSON.stringify(found));
+      try {
+        if (authMode === 'register') {
+          const name = document.getElementById('authName').value.trim();
+          const role = document.getElementById('authRole').value;
+          if (!name) { errEl.textContent = 'من فضلك اكتب اسمك الكامل.'; btn.disabled = false; return; }
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          const profile = { name, email, role, xp: 0, completed: [], createdAt: new Date().toISOString() };
+          await setDoc(doc(db, 'users', cred.user.uid), profile);
+          currentUserData = { uid: cred.user.uid, ...profile };
+        } else {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          const snap = await getDoc(doc(db, 'users', cred.user.uid));
+          currentUserData = { uid: cred.user.uid, ...(snap.exists() ? snap.data() : { name: email, email, role: 'طالب / باحث', xp: 0, completed: [] }) };
+        }
+        window.showView('dashboard');
+      } catch (err) {
+        if (err.code === 'auth/email-already-in-use') errEl.textContent = 'هذا البريد الإلكتروني مسجل بالفعل.';
+        else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password') errEl.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+        else errEl.textContent = 'تأكد من تفعيل Authentication (Email/Password) في Firebase.';
+      } finally {
+        btn.disabled = false;
       }
+    };
 
-      updateHeader();
-      showView('dashboard');
-    }
-
-    function logout() {
-      localStorage.removeItem('asg_current_user_v2');
-      updateHeader();
-      showView('dashboard');
-    }
+    window.logout = async function() {
+      await signOut(auth);
+      currentUserData = null;
+      window.showView('dashboard');
+    };
 
     function updateHeader() {
-      const user = getCurrentUser();
       const nav = document.getElementById('navActions');
-      if (user) {
+      if (currentUserData) {
         nav.innerHTML = `
-          <span style="font-size:0.9rem; font-weight:700; color:#e2e8f0;">أهلاً، ${user.name.split(' ')[0]} 👋</span>
-          <button class="btn btn-outline" onclick="showView('leaderboard')">🏆 لوحة الشرف</button>
-          <button class="btn btn-danger" onclick="logout()">خروج</button>
+          <span style="font-size:0.9rem; font-weight:700; color:#e2e8f0;">أهلاً، ${currentUserData.name.split(' ')[0]} 👋</span>
+          <button class="btn btn-outline" onclick="window.showView('leaderboard')">🏆 لوحة الشرف</button>
+          <button class="btn btn-danger" onclick="window.logout()">خروج</button>
         `;
       } else {
         nav.innerHTML = `
-          <button class="btn btn-outline" onclick="showView('leaderboard')">🏆 لوحة الشرف</button>
-          <button class="btn btn-primary" onclick="showView('auth')">تسجيل الدخول</button>
+          <button class="btn btn-outline" onclick="window.showView('leaderboard')">🏆 لوحة الشرف</button>
+          <button class="btn btn-primary" onclick="window.showView('auth')">تسجيل الدخول</button>
         `;
       }
     }
 
     function renderDashboard() {
-      const user = getCurrentUser();
       const statsEl = document.getElementById('userStats');
       const heroCta = document.getElementById('heroCta');
-
-      if (user) {
+      if (currentUserData) {
         statsEl.style.display = 'grid';
-        document.getElementById('statXP').textContent = `${user.xp} XP`;
-        document.getElementById('statCompleted').textContent = `${user.completed.length} / ${TRACKS.length}`;
-        document.getElementById('statLevel').textContent = getLevel(user.xp);
-        heroCta.innerHTML = `<span style="color:var(--success); font-weight:700;">✅ حسابك نشط (${user.role}) — اختر مساراً لقراءة الشرح وبدء الامتحان!</span>`;
+        document.getElementById('statXP').textContent = `${currentUserData.xp || 0} XP`;
+        document.getElementById('statCompleted').textContent = `${(currentUserData.completed || []).length} / ${TRACKS.length}`;
+        document.getElementById('statLevel').textContent = getLevel(currentUserData.xp || 0);
+        heroCta.innerHTML = `<span style="color:var(--success); font-weight:700;">✅ حسابك نشط ومزامَن سحابياً (${currentUserData.role})</span>`;
       } else {
         statsEl.style.display = 'none';
-        heroCta.innerHTML = `<button class="btn btn-accent" onclick="showView('auth')">ابدأ رحلتك الآن (تسجيل مجاني)</button>`;
+        heroCta.innerHTML = `<button class="btn btn-accent" onclick="window.showView('auth')">ابدأ رحلتك الآن (تسجيل مجاني)</button>`;
       }
 
-      const grid = document.getElementById('tracksGrid');
-      grid.innerHTML = TRACKS.map(t => {
-        const done = user && user.completed.includes(t.id);
+      document.getElementById('tracksGrid').innerHTML = TRACKS.map(t => {
+        const done = currentUserData && (currentUserData.completed || []).includes(t.id);
         return `
           <div class="track-card">
             <div>
@@ -906,10 +828,10 @@
                 <span style="color:var(--accent); font-weight:700;">+${t.xp} XP</span>
               </div>
               <div style="display:flex; gap:8px;">
-                <button class="btn ${done ? 'btn-outline' : 'btn-primary'}" style="flex:1; justify-content:center;" onclick="openStudy('${t.id}')">
+                <button class="btn ${done ? 'btn-outline' : 'btn-primary'}" style="flex:1; justify-content:center;" onclick="window.openStudy('${t.id}')">
                   ${done ? 'مراجعة / إعادة' : 'ابدأ الشرح'}
                 </button>
-                ${done ? `<button class="btn btn-success" onclick="openCert('${t.id}')">🎓 الشهادة</button>` : ''}
+                ${done ? `<button class="btn btn-success" onclick="window.openCert('${t.id}')">🎓 الشهادة</button>` : ''}
               </div>
             </div>
           </div>
@@ -917,11 +839,10 @@
       }).join('');
     }
 
-    function openStudy(trackId) {
-      const user = getCurrentUser();
-      if (!user) {
+    window.openStudy = function(trackId) {
+      if (!currentUserData) {
         alert('من فضلك سجّل دخولك أولاً لحفظ تقدمك وإصدار الشهادة باسمك!');
-        showView('auth');
+        window.showView('auth');
         return;
       }
       currentTrack = TRACKS.find(t => t.id === trackId);
@@ -933,35 +854,32 @@
           <div>${l.body}</div>
         </div>
       `).join('');
-      showView('study');
-    }
+      window.showView('study');
+    };
 
-    function openQuizFromStudy() {
+    window.openQuizFromStudy = function() {
       userAnswers = new Array(currentTrack.questions.length).fill(null);
       document.getElementById('quizTitle').textContent = `امتحان: ${currentTrack.title} (30 سؤالاً)`;
       document.getElementById('quizResult').innerHTML = '';
       updateQuizProgress();
-
       document.getElementById('questionsList').innerHTML = currentTrack.questions.map((item, qIdx) => `
         <div class="question-box">
           <h4>${qIdx + 1}. ${item.q}</h4>
           ${item.opts.map((opt, oIdx) => `
-            <button type="button" class="option-btn" id="q${qIdx}o${oIdx}" onclick="selectOption(${qIdx}, ${oIdx})">${opt}</button>
+            <button type="button" class="option-btn" id="q${qIdx}o${oIdx}" onclick="window.selectOption(${qIdx}, ${oIdx})">${opt}</button>
           `).join('')}
         </div>
       `).join('');
+      window.showView('quiz');
+    };
 
-      showView('quiz');
-    }
-
-    function selectOption(qIdx, oIdx) {
+    window.selectOption = function(qIdx, oIdx) {
       userAnswers[qIdx] = oIdx;
-      const q = currentTrack.questions[qIdx];
-      q.opts.forEach((_, idx) => {
+      currentTrack.questions[qIdx].opts.forEach((_, idx) => {
         document.getElementById(`q${qIdx}o${idx}`).classList.toggle('selected', idx === oIdx);
       });
       updateQuizProgress();
-    }
+    };
 
     function updateQuizProgress() {
       const answered = userAnswers.filter(v => v !== null).length;
@@ -970,84 +888,84 @@
       document.getElementById('quizProgressFill').style.width = `${(answered / total) * 100}%`;
     }
 
-    function submitQuiz() {
+    window.submitQuiz = async function() {
       const unanswered = userAnswers.filter(v => v === null).length;
       if (unanswered > 0) {
-        document.getElementById('quizResult').innerHTML = `<p style="color:var(--accent); font-weight:700;">⚠️ لا تزال هناك ${unanswered} أسئلة لم تُجب عنها. من فضلك أجب عن جميع الأسئلة.</p>`;
+        document.getElementById('quizResult').innerHTML = `<p style="color:var(--accent); font-weight:700;">⚠️ لا تزال هناك ${unanswered} أسئلة لم تُجب عنها.</p>`;
         return;
       }
 
       let score = 0;
-      currentTrack.questions.forEach((item, idx) => {
-        if (userAnswers[idx] === item.ans) score++;
-      });
-
-      const passScore = 18; // 60%
-      const passed = score >= passScore;
+      currentTrack.questions.forEach((item, idx) => { if (userAnswers[idx] === item.ans) score++; });
       const resultEl = document.getElementById('quizResult');
 
-      if (passed) {
-        const user = getCurrentUser();
+      if (score >= 18) {
         let xpMsg = '';
-        if (!user.completed.includes(currentTrack.id)) {
-          user.completed.push(currentTrack.id);
-          user.xp += currentTrack.xp;
-          setCurrentUser(user);
-          xpMsg = `<p style="color:var(--accent); margin:6px 0;">+${currentTrack.xp} XP أُضيفت إلى رصيدك!</p>`;
+        if (!currentUserData.completed.includes(currentTrack.id)) {
+          currentUserData.completed.push(currentTrack.id);
+          currentUserData.xp = (currentUserData.xp || 0) + currentTrack.xp;
+          await updateDoc(doc(db, 'users', currentUserData.uid), {
+            xp: currentUserData.xp,
+            completed: currentUserData.completed
+          });
+          xpMsg = `<p style="color:var(--accent); margin:6px 0;">+${currentTrack.xp} XP أُضيفت إلى رصيدك العالمي!</p>`;
         }
         resultEl.innerHTML = `
           <div style="background:rgba(16,185,129,0.12); border:1px solid var(--success); border-radius:14px; padding:18px;">
             <h3 style="color:var(--success);">🎉 مبروك! نتيجتك: ${score} / ${currentTrack.questions.length}</h3>
             ${xpMsg}
-            <button class="btn btn-success" style="margin-top:10px;" onclick="openCert('${currentTrack.id}')">🎓 عرض وتحميل الشهادة باسمك</button>
+            <button class="btn btn-success" style="margin-top:10px;" onclick="window.openCert('${currentTrack.id}')">🎓 عرض وتحميل الشهادة باسمك</button>
           </div>
         `;
       } else {
         resultEl.innerHTML = `
           <div style="background:rgba(239,68,68,0.12); border:1px solid var(--danger); border-radius:14px; padding:18px;">
             <h3 style="color:#fca5a5;">نتيجتك: ${score} / ${currentTrack.questions.length} — تحتاج إلى 18 على الأقل</h3>
-            <p style="font-size:0.9rem; color:#cbd5e1; margin-top:6px;">راجع الدروس في قسم الشرح وحاول مجدداً للحصول على الشهادة.</p>
           </div>
         `;
       }
-    }
+    };
 
-    function openCert(trackId) {
-      const user = getCurrentUser();
+    window.openCert = function(trackId) {
       const track = TRACKS.find(t => t.id === trackId);
-      document.getElementById('certUserName').textContent = user.name;
+      document.getElementById('certUserName').textContent = currentUserData.name;
       document.getElementById('certTrackName').textContent = track.title;
       document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-EG');
       document.getElementById('certModal').classList.add('active');
-    }
+    };
 
-    function closeCertModal() {
-      document.getElementById('certModal').classList.remove('active');
-    }
+    window.closeCertModal = function() { document.getElementById('certModal').classList.remove('active'); };
 
-    function renderLeaderboard() {
-      const current = getCurrentUser();
-      const users = getUsers().map(u => ({ name: u.name, xp: u.xp }));
+    async function renderLeaderboard() {
       const body = document.getElementById('leaderboardBody');
-
-      if (users.length === 0) {
-        body.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:26px;">لا يوجد مسجلون بعد. كن أول من يسجل اسمه في لوحة الشرف!</td></tr>`;
-        return;
+      body.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:24px; color:var(--muted);">جاري تحديث الترتيب العالمي...</td></tr>`;
+      try {
+        const q = query(collection(db, 'users'), orderBy('xp', 'desc'), limit(50));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          body.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:26px;">لا يوجد مسجلون بعد. كن أول من يسجل اسمه!</td></tr>`;
+          return;
+        }
+        let rows = '';
+        let idx = 0;
+        snap.forEach(d => {
+          const u = d.data();
+          const isMe = currentUserData && d.id === currentUserData.uid;
+          rows += `
+            <tr class="${isMe ? 'highlight' : ''}">
+              <td>${idx === 0 ? '🥇 1' : idx === 1 ? '🥈 2' : idx === 2 ? '🥉 3' : idx + 1}</td>
+              <td>${u.name}</td>
+              <td>${getLevel(u.xp || 0)}</td>
+              <td style="color:var(--accent); font-weight:800;">${u.xp || 0} XP</td>
+            </tr>
+          `;
+          idx++;
+        });
+        body.innerHTML = rows;
+      } catch (e) {
+        body.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--danger); padding:24px;">حدث خطأ أثناء تحميل الترتيب، تأكد من اتصال الإنترنت وقواعد Firestore.</td></tr>`;
       }
-
-      users.sort((a, b) => b.xp - a.xp);
-      body.innerHTML = users.map((row, idx) => `
-        <tr class="${current && row.name === current.name ? 'highlight' : ''}">
-          <td>${idx === 0 ? '🥇 1' : idx === 1 ? '🥈 2' : idx === 2 ? '🥉 3' : idx + 1}</td>
-          <td>${row.name}</td>
-          <td>${getLevel(row.xp)}</td>
-          <td style="color:var(--accent); font-weight:800;">${row.xp} XP</td>
-        </tr>
-      `).join('');
     }
-
-    updateHeader();
-    renderDashboard();
   </script>
 </body>
 </html>
