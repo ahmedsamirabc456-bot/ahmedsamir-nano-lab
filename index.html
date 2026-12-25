@@ -30,12 +30,12 @@
       background: radial-gradient(circle at top right, #0f2544 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     /* Header */
     header {
-      background: rgba(5, 11, 20, 0.85);
+      background: rgba(5, 11, 20, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -73,7 +73,6 @@
       font-size: 1.2rem;
       font-weight: 900;
       color: #fff;
-      letter-spacing: 0.5px;
       line-height: 1.1;
     }
 
@@ -110,14 +109,12 @@
     .btn-outline { background: transparent; color: #fff; border: 1px solid var(--border); }
     .btn-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
 
-    /* Container */
     .container {
       max-width: 1100px;
       margin: 0 auto;
       padding: 28px 18px 60px;
     }
 
-    /* Views */
     .view { display: none; animation: fadeIn 0.35s ease; }
     .view.active { display: block; }
 
@@ -149,7 +146,7 @@
     }
 
     .hero h2 {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
       font-weight: 900;
       margin-bottom: 12px;
       line-height: 1.25;
@@ -162,7 +159,7 @@
       font-size: 1.05rem;
     }
 
-    /* Stats Grid */
+    /* Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -191,10 +188,10 @@
       font-size: 1.5rem;
     }
 
-    .stat-val { font-size: 1.5rem; font-weight: 900; color: #fff; line-height: 1.2; }
+    .stat-val { font-size: 1.45rem; font-weight: 900; color: #fff; line-height: 1.2; }
     .stat-lbl { font-size: 0.85rem; color: var(--muted); }
 
-    /* Cards Grid */
+    /* Tracks */
     .section-title {
       font-size: 1.4rem;
       font-weight: 800;
@@ -222,10 +219,7 @@
       transition: border-color 0.25s, transform 0.25s;
     }
 
-    .track-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-4px);
-    }
+    .track-card:hover { border-color: var(--primary); transform: translateY(-4px); }
 
     .track-tag {
       font-size: 0.78rem;
@@ -252,7 +246,42 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Auth Card */
+    /* Lesson / Study View */
+    .study-container, .quiz-container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+    }
+
+    .lesson-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .lesson-card h4 {
+      color: var(--accent);
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .lesson-card p, .lesson-card li {
+      color: #e2e8f0;
+      font-size: 0.96rem;
+    }
+
+    .lesson-card ul {
+      padding-right: 20px;
+      margin-top: 6px;
+    }
+
+    /* Auth */
     .auth-box {
       max-width: 440px;
       margin: 40px auto;
@@ -294,28 +323,30 @@
       font-size: 0.95rem;
     }
 
-    /* Quiz Box */
-    .quiz-container {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px;
+    /* Quiz */
+    .quiz-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 22px;
     }
 
-    .lesson-summary {
-      background: rgba(56, 189, 248, 0.08);
-      border-right: 4px solid var(--primary);
-      padding: 16px;
-      border-radius: 12px;
-      margin-bottom: 22px;
-      font-size: 0.95rem;
-      color: #e2e8f0;
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
     }
 
-    .question-box { margin-bottom: 22px; }
-    .question-box h4 { font-size: 1.08rem; margin-bottom: 10px; }
+    .question-box {
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .question-box h4 { font-size: 1.04rem; margin-bottom: 10px; color: #fff; }
 
     .option-btn {
       display: block;
@@ -324,18 +355,23 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: #fff;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       transition: all 0.2s;
     }
 
     .option-btn:hover { border-color: var(--primary); }
-    .option-btn.selected { background: rgba(56, 189, 248, 0.2); border-color: var(--primary); color: #fff; font-weight: 700; }
+    .option-btn.selected {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
 
-    /* Leaderboard Table */
+    /* Leaderboard */
     .leaderboard {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -348,11 +384,11 @@
     th { background: rgba(255, 255, 255, 0.03); color: var(--muted); font-size: 0.88rem; }
     tr.highlight { background: rgba(56, 189, 248, 0.12); font-weight: 700; }
 
-    /* Certificate Modal */
+    /* Certificate */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.85);
       display: none;
       align-items: center;
       justify-content: center;
@@ -365,7 +401,7 @@
     .certificate {
       background: #fff;
       color: #0f172a;
-      max-width: 700px;
+      max-width: 720px;
       width: 100%;
       border-radius: 16px;
       padding: 36px 28px;
@@ -375,8 +411,25 @@
     }
 
     .certificate h2 { color: #0284c7; font-size: 2rem; font-weight: 900; margin-bottom: 6px; }
-    .certificate .cert-name { font-size: 1.9rem; font-weight: 900; color: #0f172a; margin: 14px 0; border-bottom: 2px solid #f59e0b; display: inline-block; padding: 0 20px 4px; }
-    .certificate .cert-footer { display: flex; justify-content: space-between; margin-top: 28px; font-size: 0.9rem; color: #475569; padding-top: 14px; border-top: 1px solid #cbd5e1; }
+    .certificate .cert-name {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 14px 0;
+      border-bottom: 2px solid #f59e0b;
+      display: inline-block;
+      padding: 0 20px 4px;
+    }
+
+    .certificate .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: #475569;
+      padding-top: 14px;
+      border-top: 1px solid #cbd5e1;
+    }
 
     @media print {
       body * { visibility: hidden; }
@@ -388,7 +441,6 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <a href="#" class="brand" onclick="showView('dashboard')">
       <div class="brand-logo">A</div>
@@ -397,28 +449,22 @@
         <span>مختبر التحديات والاختبارات العلمية</span>
       </div>
     </a>
-    <div class="nav-actions" id="navActions">
-      <button class="btn btn-outline" onclick="showView('leaderboard')">🏆 لوحة الشرف</button>
-      <button class="btn btn-primary" onclick="showView('auth')">تسجيل الدخول</button>
-    </div>
+    <div class="nav-actions" id="navActions"></div>
   </header>
 
   <div class="container">
 
-    <!-- Dashboard / Home View -->
+    <!-- Dashboard -->
     <section id="view-dashboard" class="view active">
       <div class="hero">
         <span class="hero-badge">إشراف وتطوير: AhmedSamirGhazy 🚀</span>
-        <h2>تعلّم، اختبر نفسك، واحصل على شهادتك فوراً</h2>
+        <h2>تعلّم الشرح أولاً، اختبر نفسك في 30 سؤالاً، واحصل على شهادتك</h2>
         <p>
-          منصة تعليمية تفاعلية متخصصة في <strong>النانو تكنولوجي</strong>، <strong>الطاقة الشمسية</strong>، و<strong>الذكاء الاصطناعي</strong>. سجّل دخولك الآن لجمع نقاط الـ XP وتصدّر لوحة الشرف!
+          منصة تعليمية تفاعلية متخصصة في <strong>النانو تكنولوجي</strong>، <strong>الطاقة الشمسية</strong>، و<strong>الذكاء الاصطناعي</strong>. ادرس الوحدة العلمية كاملة، ثم اجتز الاختبار الشامل لتجمع نقاط XP وتصدر لوحة الشرف!
         </p>
-        <div id="heroCta">
-          <button class="btn btn-accent" onclick="showView('auth')">ابدأ رحلتك الآن (تسجيل مجاني)</button>
-        </div>
+        <div id="heroCta"></div>
       </div>
 
-      <!-- User Stats (visible when logged in) -->
       <div class="stats-grid" id="userStats" style="display: none;">
         <div class="stat-card">
           <div class="stat-icon">⚡</div>
@@ -437,17 +483,17 @@
         <div class="stat-card">
           <div class="stat-icon">🏅</div>
           <div>
-            <div class="stat-val" id="statLevel">مبتدئ</div>
+            <div class="stat-val" id="statLevel">مستكشف مبتدئ</div>
             <div class="stat-lbl">المستوى الحالي</div>
           </div>
         </div>
       </div>
 
-      <h3 class="section-title">📚 المسارات التعليمية والتحديات</h3>
+      <h3 class="section-title">📚 المسارات التعليمية (شرح شامل + امتحان 30 سؤال)</h3>
       <div class="tracks-grid" id="tracksGrid"></div>
     </section>
 
-    <!-- Auth View -->
+    <!-- Auth -->
     <section id="view-auth" class="view">
       <div class="auth-box">
         <div class="auth-tabs">
@@ -481,22 +527,45 @@
       </div>
     </section>
 
-    <!-- Quiz View -->
-    <section id="view-quiz" class="view">
-      <div class="quiz-container">
+    <!-- Study / Lesson View -->
+    <section id="view-study" class="view">
+      <div class="study-container">
         <button class="btn btn-outline" style="margin-bottom: 16px;" onclick="showView('dashboard')">← العودة للمسارات</button>
-        <h2 id="quizTitle" style="color: var(--primary); margin-bottom: 10px;"></h2>
-        <div class="lesson-summary" id="quizSummary"></div>
-        <div id="questionsList"></div>
-        <button class="btn btn-accent" style="width: 100%; justify-content: center; padding: 12px;" onclick="submitQuiz()">تسليم الإجابات وعرض النتيجة</button>
-        <div id="quizResult" style="margin-top: 18px; text-align: center;"></div>
+        <div class="track-tag" id="studyTag"></div>
+        <h2 id="studyTitle" style="color: var(--primary); margin-bottom: 8px;"></h2>
+        <p style="color: var(--muted); margin-bottom: 22px;">اقرأ الدروس التالية بعناية قبل بدء الامتحان الشامل (30 سؤالاً — درجة النجاح 18/30).</p>
+        <div id="lessonsContent"></div>
+        <div style="text-align: center; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);">
+          <button class="btn btn-accent" style="padding: 13px 28px; font-size: 1.05rem;" onclick="openQuizFromStudy()">
+            ✅ أتممت الشرح — ابدأ الامتحان الآن (30 سؤال)
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Leaderboard View -->
+    <!-- Quiz View -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-container">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <button class="btn btn-outline" onclick="showView('study')">📖 مراجعة الشرح</button>
+          <span id="answeredCounter" style="color:var(--accent); font-weight:700; font-size:0.92rem;">تمت الإجابة على: 0 / 30</span>
+        </div>
+        <h2 id="quizTitle" style="color: var(--primary); margin-bottom: 6px;"></h2>
+        <p style="color:var(--muted); font-size:0.9rem;">درجة النجاح للحصول على الشهادة: <strong>18 من 30 (60%)</strong></p>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+        <div id="questionsList"></div>
+        <button class="btn btn-accent" style="width: 100%; justify-content: center; padding: 13px; font-size:1rem;" onclick="submitQuiz()">تسليم الامتحان وعرض النتيجة</button>
+        <div id="quizResult" style="margin-top: 20px; text-align: center;"></div>
+      </div>
+    </section>
+
+    <!-- Leaderboard -->
     <section id="view-leaderboard" class="view">
       <button class="btn btn-outline" style="margin-bottom: 16px;" onclick="showView('dashboard')">← العودة للرئيسية</button>
       <h3 class="section-title">🏆 لوحة شرف مختبر AhmedSamirGhazy</h3>
+      <p style="color:var(--muted); margin-bottom:14px; font-size:0.92rem;">تعرض هذه اللوحة المتعلمين المسجلين على المنصة مرتبين حسب مجموع نقاط الخبرة (XP).</p>
       <div class="leaderboard">
         <table>
           <thead>
@@ -521,7 +590,7 @@
       <p style="color: #64748b; font-weight: 600;">مقدمة من منصة AhmedSamirGhazy التعليمية التفاعلية</p>
       <p style="margin-top: 16px; font-size: 1rem;">تشهد المنصة بأن:</p>
       <div class="cert-name" id="certUserName">اسم الطالب</div>
-      <p style="font-size: 1.05rem;">قد أتم بنجاح التحدي والاختبار العلمي في مسار:</p>
+      <p style="font-size: 1.05rem;">قد أتم دراسة الوحدة العلمية واجتاز بنجاح الامتحان الشامل (30 سؤالاً) في مسار:</p>
       <h3 id="certTrackName" style="color: #d97706; margin-top: 6px; font-size: 1.4rem;"></h3>
       <div class="cert-footer">
         <div>التاريخ: <strong id="certDate"></strong></div>
@@ -535,45 +604,182 @@
   </div>
 
   <script>
-    // Tracks Data
     const TRACKS = [
       {
         id: 'nanotech',
         tag: 'علوم المواد والنانو',
         title: 'أساسيات النانو تكنولوجي',
-        desc: 'تعرّف على مقياس النانو، خصائص المواد النانوية، وتطبيقاتها في التحفيز الضوئي.',
-        xp: 150,
-        summary: '<strong>ملخص سريع:</strong> النانومتر يساوي جزءاً من مليار جزء من المتر (10⁻⁹ متر). عندما يصل حجم المادة إلى النطاق النانوي، تزداد نسبة مساحة السطح إلى الحجم بشكل هائل، مما يغيّر خصائصها البصرية والكهربائية والكيميائية.',
+        desc: 'رحلة شاملة في مقياس النانو، خصائص المواد، طرق التحضير، وتطبيقاتها في الطب والطاقة والبيئة.',
+        xp: 300,
+        lessons: [
+          {
+            title: 'الدرس 1: ما هو علم النانو والمقياس النانوي؟',
+            body: `<p>كلمة <strong>نانو (Nano)</strong> مشتقة من الكلمة اليونانية "نانوس" وتعني القزم. النانومتر الواحد يساوي جزءاً من مليار جزء من المتر ($10^{-9}$ متر). يشمل النطاق النانوي عادةً المواد التي تتراوح أبعادها بين <strong>1 و100 نانومتر</strong>.</p>
+            <ul><li>سُمك شعرة الإنسان يبلغ تقريباً 80,000 إلى 100,000 نانومتر.</li><li>قطر جزيء الـ DNA يبلغ حوالي 2.5 نانومتر.</li></ul>`
+          },
+          {
+            title: 'الدرس 2: لماذا تتغير خواص المواد عند المقياس النانوي؟',
+            body: `<p>عندما نُصغّر حجم المادة إلى المقياس النانوي، يحدث سببان رئيسيان لتغيّر خواصها البصرية والكهربائية والكيميائية:</p>
+            <ul><li><strong>زيادة نسبة مساحة السطح إلى الحجم:</strong> تصبح معظم الذرات على السطح، مما يرفع التفاعلية الكيميائية والنشاط الحفزي بشكل هائل.</li><li><strong>التأثيرات الكمومية (Quantum Confinement):</strong> تتغير فجوة الطاقة للمادة، فيتغير لون الذهب مثلاً من الأصفر إلى الأحمر أو البنفسجي في صورة جسيمات نانوية.</li></ul>`
+          },
+          {
+            title: 'الدرس 3: طرق تحضير المواد النانوية وتصنيفها',
+            body: `<p>تنقسم طرق التحضير إلى استراتيجيتين رئيسيتين:</p>
+            <ul><li><strong>من الأعلى إلى الأسفل (Top-Down):</strong> تكسير المادة الكبيرة إلى أبعاد نانوية مثل الطحن الكروي والطباعة الضوئية.</li><li><strong>من الأسفل إلى الأعلى (Bottom-Up):</strong> بناء المادة ذرةً بذرة أو جزيئاً بجزيء مثل طريقة السول-جل (Sol-Gel) والترسيب الكيميائي للبخار (CVD).</li><li><strong>تصنيف الأبعاد:</strong> صفرية البعد (نقاط كمومية Quantum Dots)، أحادية البعد (أنابيب الكربون النانوية CNTs)، ثنائية البعد (الجرافين Graphene).</li></ul>`
+          },
+          {
+            title: 'الدرس 4: أجهزة التوصيف والتطبيقات العملية',
+            body: `<p>لفحص المواد النانوية نستخدم مجاهر متطورة مثل المجهر الإلكتروني الماسح (<strong>SEM</strong>)، المجهر الإلكتروني النافذ (<strong>TEM</strong>)، ومجهر القوة الذرية (<strong>AFM</strong>)، بينما يُستخدم <strong>XRD</strong> لمعرفة التركيب البلوري.</p>
+            <p><strong>أبرز التطبيقات:</strong> توصيل الدواء الموجه لمرضى السرطان، التحفيز الضوئي لتنقية المياه (مثل TiO₂ و ZnO)، الأسطح ذاتية التنظيف، ورفع كفاءة الخلايا الشمسية.</p>`
+          }
+        ],
         questions: [
           { q: 'كم يساوي النانومتر الواحد بالنسبة للمتر؟', opts: ['10⁻⁶ متر', '10⁻⁹ متر', '10⁻¹² متر'], ans: 1 },
-          { q: 'ما السبب الرئيسي لتغير خواص المواد عند المقياس النانوي؟', opts: ['زيادة نسبة مساحة السطح إلى الحجم', 'انخفاض كثافة الهواء', 'تغير نوع الذرات'], ans: 0 },
-          { q: 'أي من التطبيقات التالية يعتمد على التحفيز الضوئي النانوي؟', opts: ['تنقية المياه وتكسير الملوثات', 'دهان الجدران التقليدي', 'تسخين الطعام'], ans: 0 }
+          { q: 'يتراوح النطاق النانوي غالباً بين:', opts: ['1 إلى 100 نانومتر', '100 إلى 1000 نانومتر', '1 إلى 10 ميكرومتر'], ans: 0 },
+          { q: 'كلمة "نانو" مشتقة من اللغة اليونانية وتعني:', opts: ['الضخم', 'القزم / الصغير جداً', 'السريع'], ans: 1 },
+          { q: 'ما السبب الأساسي لزيادة النشاط الكيميائي للجسيمات النانوية؟', opts: ['زيادة نسبة مساحة السطح إلى الحجم', 'انخفاض عدد الذرات الكلي', 'تغير الجاذبية'], ans: 0 },
+          { q: 'أي من التالي يُعد مثالاً على مادة نانوية ثنائية البعد (2D)؟', opts: ['الجرافين (Graphene)', 'النقاط الكمومية', 'الذهب الكتلي'], ans: 0 },
+          { q: 'تُصنّف النقاط الكمومية (Quantum Dots) ضمن المواد النانوية:', opts: ['صفرية البعد (0D)', 'أحادية البعد (1D)', 'ثلاثية الأبعاد (3D)'], ans: 0 },
+          { q: 'تُصنّف أنابيب الكربون النانوية (CNTs) ضمن المواد:', opts: ['صفرية البعد', 'أحادية البعد (1D)', 'ثنائية البعد'], ans: 1 },
+          { q: 'طريقة "Top-Down" في تحضير النانو تعني:', opts: ['تكسير المادة الكبيرة إلى أبعاد نانوية', 'بناء المادة من الذرات', 'تجميد السوائل'], ans: 0 },
+          { q: 'طريقة "Bottom-Up" تعتمد على:', opts: ['الطحن الميكانيكي فقط', 'التجميع الذري والجزيئي', 'التسخين العادي'], ans: 1 },
+          { q: 'تُعد طريقة السول-جل (Sol-Gel) من طرق التحضير:', opts: ['Top-Down', 'Bottom-Up', 'غير الكيميائية'], ans: 1 },
+          { q: 'الطحن الكروي (Ball Milling) يُصنّف ضمن استراتيجية:', opts: ['Top-Down', 'Bottom-Up', 'الليزر الحيوي'], ans: 0 },
+          { q: 'أي جهاز يُستخدم لدراسة التركيب البلوري للمواد النانوية؟', opts: ['XRD (حيود الأشعة السينية)', 'الميكروسكوب الضوئي', 'الترمومتر'], ans: 0 },
+          { q: 'اختصار SEM يشير إلى:', opts: ['المجهر الإلكتروني الماسح', 'مطياف الكتلة', 'التحليل الحراري'], ans: 0 },
+          { q: 'اختصار TEM يشير إلى:', opts: ['المجهر الإلكتروني النافذ', 'مجهر القوة الذرية', 'الليزر النبضي'], ans: 0 },
+          { q: 'المجهر الذي يستخدم مسباراً (إبرة) لمسح سطح المادة النانوية هو:', opts: ['AFM (مجهر القوة الذرية)', 'المجهر الضوئي', 'التلسكوب'], ans: 0 },
+          { q: 'عند تصغير الذهب إلى جسيمات نانوية يمكن أن يتغير لونه إلى:', opts: ['الأحمر أو البنفسجي', 'الشفاف دائماً', 'الأبيض الثلجي'], ans: 0 },
+          { q: 'تُستخدم مادة ثاني أكسيد التيتانيوم النانوية (TiO₂) بكثرة في:', opts: ['التحفيز الضوئي وتنقية المياه', 'صناعة الأخشاب', 'التبريد المنزلي'], ans: 0 },
+          { q: 'ما فائدة "التغليف النانوي" في مجال الطب؟', opts: ['توصيل الدواء للخلايا المصابة بدقة', 'زيادة حجم الحبوب', 'تقليل ذوبان الدواء'], ans: 0 },
+          { q: 'الأسطح النانوية الطاردة للماء تُعرف بظاهرة:', opts: ['تأثير اللوتس (Lotus Effect)', 'تأثير دوبلر', 'الاحتباس الحراري'], ans: 0 },
+          { q: 'تقنية التحليل الطيفي للأشعة تحت الحمراء (FTIR) تُستخدم لتحديد:', opts: ['المجموعات الوظيفية والروابط الكيميائية', 'وزن العينة', 'اللون فقط'], ans: 0 },
+          { q: 'مادة الجرافين تتكون من ذرات عنصر:', opts: ['الكربون', 'السيليكون', 'الحديد'], ans: 0 },
+          { q: 'ما اسم أول عالم أشار إلى مفهوم النانو في محاضرته الشهيرة عام 1959؟', opts: ['ريتشارد فاينمان', 'ألبرت أينشتاين', 'إسحاق نيوتن'], ans: 0 },
+          { q: 'عنوان محاضرة فاينمان الشهيرة هو:', opts: ['هناك متسع كبير في القاع', 'النظرية النسبية', 'أصل الأنواع'], ans: 0 },
+          { q: 'في التحفيز الضوئي، تزداد سرعة التفاعل عندما تسقط فوتونات بطاقة:', opts: ['أكبر من أو تساوي فجوة الطاقة (Bandgap)', 'أقل من فجوة الطاقة', 'صفر'], ans: 0 },
+          { q: 'تُستخدم الفضة النانوية (AgNPs) بشكل شائع كعامل:', opts: ['مضاد للبكتيريا والميكروبات', 'مُلوّث للتربة', 'عازل للحرارة فقط'], ans: 0 },
+          { q: 'المقياس الميكرومتري أكبر من المقياس النانوي بمقدار:', opts: ['10 مرات', '100 مرة', '1000 مرة'], ans: 2 },
+          { q: 'التقنية التي تُستخدم لإنتاج ألياف نانوية باستخدام مجال كهربائي عالٍ هي:', opts: ['الغزل الكهربائي (Electrospinning)', 'التبخر', 'الترشيح'], ans: 0 },
+          { q: 'لماذا لا يستطيع المجهر الضوئي العادي رؤية الجسيمات النانوية الدقيقة؟', opts: ['لأن طوله الموجي أكبر من حجم الجسيمات النانوية', 'لأنه باهظ الثمن', 'لأنه يعمل في الظلام فقط'], ans: 0 },
+          { q: 'من تطبيقات النانو في الطاقة الشمسية:', opts: ['زيادة امتصاص الضوء وتقليل الفقد', 'إيقاف أشعة الشمس', 'زيادة وزن اللوح'], ans: 0 },
+          { q: 'اختصار CVD في تحضير المواد النانوية يعني:', opts: ['الترسيب الكيميائي للبخار', 'التبريد الفوري', 'التفاعل الحيوي'], ans: 0 }
         ]
       },
       {
         id: 'solar',
         tag: 'الطاقة المتجددة',
         title: 'الطاقة الشمسية والخلايا الكهروضوئية',
-        desc: 'افهم مبدأ التأثير الكهروضوئي وكيف تتحول طاقة الشمس إلى كهرباء نظيفة.',
-        xp: 120,
-        summary: '<strong>ملخص سريع:</strong> تعمل الألواح الشمسية (PV) بفضل التأثير الكهروضوئي؛ حيث تصطدم فوتونات الضوء بطبقة السيليكون شبه الموصلة فتحرر الإلكترونات لتوليد تيار مستمر (DC)، ثم يحوّله العاكس (Inverter) إلى تيار متردد (AC).',
+        desc: 'فهم شامل لمبدأ التأثير الكهروضوئي، مكونات المنظومة الشمسية، الكفاءة، ومشاريع مصر الكبرى.',
+        xp: 280,
+        lessons: [
+          {
+            title: 'الدرس 1: أهمية الطاقة الشمسية والتأثير الكهروضوئي',
+            body: `<p>تُعد الطاقة الشمسية أنظف وأكبر مصدر طاقة متجدد على الأرض. تعتمد الألواح الشمسية (PV) على <strong>التأثير الكهروضوئي (Photovoltaic Effect)</strong> الذي اكتشفه ألكسندر إدموند بيكريل عام 1839؛ حيث تسقط فوتونات الضوء على مادة شبه موصلة (مثل السيليكون) فتحرر الإلكترونات لتوليد تيار كهربائي مباشر.</p>`
+          },
+          {
+            title: 'الدرس 2: مكونات النظام الشمسي المتكامل',
+            body: `<ul><li><strong>الألواح الشمسية (PV Panels):</strong> تحول الضوء إلى تيار مستمر (DC).</li><li><strong>العاكس (Inverter):</strong> يحول التيار المستمر (DC) إلى تيار متردد (AC) مناسب للأجهزة المنزلية.</li><li><strong>منظم الشحن (Charge Controller):</strong> يحمي البطاريات من الشحن الزائد أو التفريغ العميق (مثل MPPT و PWM).</li><li><strong>البطاريات:</strong> تخزن الطاقة للاستخدام ليلاً أو عند انقطاع الشبكة.</li></ul>`
+          },
+          {
+            title: 'الدرس 3: أنواع ألواح السيليكون والأنظمة',
+            body: `<p>الأكثر انتشاراً هما: <strong>أحادي البلورة (Monocrystalline)</strong> وهو أعلى كفاءة ولونه داكن، و<strong>متعدد البلورة (Polycrystalline)</strong> وهو أقل تكلفة ولونه مائل للأزرق.</p>
+            <p>تنقسم الأنظمة إلى: <strong>متصل بالشبكة (On-Grid)</strong>، <strong>منفصل عن الشبكة (Off-Grid)</strong>، و<strong>هجين (Hybrid)</strong>.</p>`
+          },
+          {
+            title: 'الدرس 4: الطاقة الشمسية في مصر والتحديات',
+            body: `<p>تقع مصر في <strong>حزام الشمس العالمي</strong> وتضم <strong>مجمع بنبان بأسوان</strong> بقدرة تتجاوز 1,465 ميجاوات. من أبرز التحديات التي تواجه الألواح: ارتفاع درجة الحرارة (تقلل الجهد والكفاءة)، تراكم الأتربة والغبار، والتكلفة المبدئية للبطاريات.</p>`
+          }
+        ],
         questions: [
-          { q: 'ما نوع التيار الكهربائي الذي تنتجه الألواح الشمسية مباشرة؟', opts: ['تيار متردد (AC)', 'تيار مستمر (DC)', 'تيار حراري'], ans: 1 },
-          { q: 'ما وظيفة العاكس (Inverter) في النظام الشمسي؟', opts: ['تحويل DC إلى AC', 'تخزين المياه', 'تبريد الألواح'], ans: 0 },
-          { q: 'أين يقع أحد أكبر مجمعات الطاقة الشمسية في مصر والعالم؟', opts: ['الإسكندرية', 'بنبان بأسوان', 'مطروح'], ans: 1 }
+          { q: 'ما نوع التيار الذي تنتجه الألواح الشمسية مباشرة؟', opts: ['تيار مستمر (DC)', 'تيار متردد (AC)', 'تيار ثلاثي الطور'], ans: 0 },
+          { q: 'ما وظيفة العاكس (Inverter) في المنظومة الشمسية؟', opts: ['تحويل DC إلى AC', 'تبريد الألواح', 'قياس سرعة الرياح'], ans: 0 },
+          { q: 'المادة شبه الموصلة الأكثر استخداماً في صناعة الخلايا الشمسية هي:', opts: ['السيليكون', 'الألومنيوم', 'النحاس'], ans: 0 },
+          { q: 'أي نوع من الألواح الشمسية يتميز بأعلى كفاءة ولون أسود داكن؟', opts: ['أحادي البلورة (Monocrystalline)', 'متعدد البلورة', 'اللوح الزجاجي العادي'], ans: 0 },
+          { q: 'وحدة قياس القدرة الكهربائية للوح الشمسي هي:', opts: ['الواط (W)', 'الفولت (V)', 'الأوم (Ω)'], ans: 0 },
+          { q: 'ما وظيفة منظم الشحن (Charge Controller)؟', opts: ['حماية البطاريات من الشحن الزائد', 'تنظيف الألواح', 'رفع حرارة الشمس'], ans: 0 },
+          { q: 'تقنية MPPT في منظمات الشحن تعني:', opts: ['تتبع نقطة القدرة القصوى', 'قياس الضغط الجوي', 'تحويل التيار'], ans: 0 },
+          { q: 'النظام الشمسي الذي يعمل بالبطاريات دون اتصال بشبكة الكهرباء العامة يُسمى:', opts: ['Off-Grid', 'On-Grid', 'Central Grid'], ans: 0 },
+          { q: 'النظام الذي يضخ الفائض إلى شبكة الكهرباء العامة يُسمى:', opts: ['On-Grid', 'Off-Grid', 'Portable'], ans: 0 },
+          { q: 'النظام الهجين (Hybrid) يجمع بين:', opts: ['الاتصال بالشبكة واستخدام البطاريات', 'الطاقة النووية والرياح', 'الوقود والفحم'], ans: 0 },
+          { q: 'ماذا يحدث لكفاءة اللوح الشمسي عند ارتفاع درجة حرارته بشكل مفرط؟', opts: ['تنخفض الكفاءة', 'تزيد الكفاءة للضعف', 'تبقى ثابتة تماماً'], ans: 0 },
+          { q: 'أين يقع مجمع بنبان للطاقة الشمسية؟', opts: ['أسوان', 'الإسكندرية', 'دمياط'], ans: 0 },
+          { q: 'تقنية CSP تشير إلى:', opts: ['الطاقة الشمسية الحرارية المركزة', 'الخلايا الكهروضوئية', 'طاقة المد والجزر'], ans: 0 },
+          { q: 'الظاهرة الفيزيائية المسؤولة عن توليد الكهرباء من الضوء هي:', opts: ['التأثير الكهروضوئي', 'التمدد الحراري', 'الانكسار'], ans: 0 },
+          { q: 'في نصف الكرة الشمالي (مثل مصر)، يُفضّل توجيه الألواح نحو:', opts: ['الجنوب', 'الشمال', 'الغرب فقط'], ans: 0 },
+          { q: 'تُقاس الطاقة الكهربائية المستهلكة أو المنتجة بـ:', opts: ['كيلووات ساعة (kWh)', 'أمبير', 'هيرتز'], ans: 0 },
+          { q: 'تراكم الأتربة على الألواح الشمسية يؤدي إلى:', opts: ['تقليل نفاذية الضوء وخفض الإنتاج', 'زيادة الكفاءة', 'حماية الزجاج فقط'], ans: 0 },
+          { q: 'لتوصيل الألواح لرفع الجهد (Voltage) يتم توصيلها على:', opts: ['التوالي (Series)', 'التوازي (Parallel)', 'لا يمكن توصيلها'], ans: 0 },
+          { q: 'لتوصيل الألواح لرفع التيار (Current) يتم توصيلها على:', opts: ['التوازي (Parallel)', 'التوالي (Series)', 'بشكل عشوائي'], ans: 0 },
+          { q: 'المكونات الأساسية للخلية الشمسية تُشبه تركيب:', opts: ['وصلة ثنائية (PN Junction)', 'ملف نحاسي', 'بطارية سائلة'], ans: 0 },
+          { q: 'العمر الافتراضي المتوسط للألواح الشمسية عالية الجودة هو:', opts: ['25 إلى 30 سنة', 'سنتان فقط', '5 سنوات'], ans: 0 },
+          { q: 'من مميزات الطاقة الشمسية البيئية:', opts: ['عدم إصدار غازات دفيئة أثناء التشغيل', 'استهلاك كميات ضخمة من الفحم', 'زيادة التلوث الصوتي'], ans: 0 },
+          { q: 'تُستخدم خلايا البيروفسكايت (Perovskite) حديثاً في:', opts: ['الجيل الجديد من الخلايا الشمسية عالية الكفاءة', 'بناء الجسور', 'تبريد الغرف'], ans: 0 },
+          { q: 'ماذا يقصد بساعات الذروة الشمسية (Peak Sun Hours)؟', opts: ['عدد ساعات الإشعاع الشمسي المكافئ لـ 1000 W/m²', 'إجمالي ساعات النهار', 'ساعات الغروب فقط'], ans: 0 },
+          { q: 'مادة التطعيم من النوع N (N-Type) في السيليكون غنية بـ:', opts: ['الإلكترونات الحرة (مثل الفسفور)', 'الفجوات الموجبة', 'النيوترونات فقط'], ans: 0 },
+          { q: 'مادة التطعيم من النوع P (P-Type) في السيليكون غنية بـ:', opts: ['الفجوات الموجبة (مثل البورون)', 'الإلكترونات الحرة', 'الأكسجين'], ans: 0 },
+          { q: 'وحدة قياس شدة الإشعاع الشمسي الساقط على سطح هي:', opts: ['واط / متر مربع (W/m²)', 'كجم / م³', 'متر / ثانية'], ans: 0 },
+          { q: 'من أشهر أنواع البطاريات الحديثة المستخدمة مع الطاقة الشمسية:', opts: ['ليثيوم فوسفات الحديد (LiFePO4)', 'بطاريات الساعات الصغيرة', 'البطاريات الجافة'], ans: 0 },
+          { q: 'تُستخدم المرايا في محطات CSP من أجل:', opts: ['تركيز حرارة الشمس لتسخين سائل وتشغيل توربين', 'تجميد المياه', 'توليد مغناطيس'], ans: 0 },
+          { q: 'فكرة "اللوح الذاتي التنظيف" تعتمد على دمج الطاقة الشمسية مع:', opts: ['الطلاءات النانوية الطاردة للغبار', 'الدهانات الزيتية', 'الأكياس البلاستيكية'], ans: 0 }
         ]
       },
       {
         id: 'ai',
         tag: 'الذكاء الاصطناعي',
         title: 'مقدمة في الذكاء الاصطناعي وتحليل البيانات',
-        desc: 'اكتشف كيف تتعلم الآلة من البيانات وكيف ندمج الـ AI في البحث العلمي.',
-        xp: 130,
-        summary: '<strong>ملخص سريع:</strong> يعتمد الذكاء الاصطناعي (AI) وتعلم الآلة (ML) على تدريب النماذج باستخدام كميات كبيرة من البيانات لاكتشاف الأنماط والتنبؤ بالنتائج، مما يسرّع الأبحاث في علوم المواد والفضاء.',
+        desc: 'تعلم مفاهيم AI و ML و Deep Learning، وكيف تُستخدم البيانات والنماذج في البحث العلمي والاستشعار عن بُعد.',
+        xp: 280,
+        lessons: [
+          {
+            title: 'الدرس 1: الفرق بين AI و ML و Deep Learning',
+            body: `<ul><li><strong>الذكاء الاصطناعي (AI):</strong> المظلة الكبرى لبناء أنظمة تحاكي الذكاء البشري.</li><li><strong>تعلم الآلة (ML):</strong> فرع من AI يتعلم الأنماط من البيانات بدلاً من برمجته بقواعد ثابتة.</li><li><strong>التعلم العميق (Deep Learning):</strong> فرع من ML يعتمد على الشبكات العصبية الاصطناعية متعددة الطبقات (Neural Networks).</li></ul>`
+          },
+          {
+            title: 'الدرس 2: أنواع تعلم الآلة',
+            body: `<ul><li><strong>التعلم الخاضع للإشراف (Supervised Learning):</strong> البيانات مصنفة (Labeled) مثل التنبؤ بأسعار المنازل أو تصنيف الصور.</li><li><strong>التعلم غير الخاضع للإشراف (Unsupervised Learning):</strong> البيانات غير مصنفة ويقوم النموذج بتجميعها (Clustering).</li><li><strong>التعلم المعزز (Reinforcement Learning):</strong> يتعلم النموذج بالتجربة والخطأ عن طريق نظام مكافآت وعقوبات.</li></ul>`
+          },
+          {
+            title: 'الدرس 3: تجهيز البيانات ومشاكل النماذج',
+            body: `<p>جودة النموذج تعتمد على جودة البيانات ("Garbage In, Garbage Out"). لذلك نقوم بـ <strong>تنظيف البيانات (Data Cleaning)</strong> وتقسيمها إلى مجموعة تدريب (<strong>Training Set</strong>) ومجموعة اختبار (<strong>Test Set</strong>).</p>
+            <p><strong>Overfitting (فرط التخصيص):</strong> يحدث عندما يحفظ النموذج بيانات التدريب بدلاً من فهم الأنماط العامة، فيفشل مع البيانات الجديدة.</p>`
+          },
+          {
+            title: 'الدرس 4: تطبيقات الذكاء الاصطناعي في العلوم',
+            body: `<p>يُستخدم AI حالياً في اكتشاف المواد النانوية الجديدة، تحليل صور الأقمار الصناعية والاستشعار عن بُعد (Remote Sensing)، التشخيص الطبي، وتوليد النصوص والصور (Generative AI / LLMs).</p>`
+          }
+        ],
         questions: [
-          { q: 'ما الفرق الأساسي بين البرمجة التقليدية وتعلم الآلة؟', opts: ['تعلم الآلة يتعلم الأنماط من البيانات', 'تعلم الآلة لا يستخدم الحاسوب', 'لا يوجد فرق'], ans: 0 },
-          { q: 'أي مجال يجمع بين صور الأقمار الصناعية والذكاء الاصطناعي؟', opts: ['الاستشعار عن بُعد', 'صناعة الورق', 'السباكة'], ans: 0 },
-          { q: 'ماذا نعني بجودة البيانات في نماذج الـ AI؟', opts: ['أن تكون دقيقة وخالية من الأخطاء', 'أن تكون عشوائية فقط', 'أن تكون مطبوعة على ورق'], ans: 0 }
+          { q: 'ما العلاقة الصحيحة بين الذكاء الاصطناعي وتعلم الآلة؟', opts: ['تعلم الآلة فرع من الذكاء الاصطناعي', 'هما شيئان لا علاقة بينهما', 'الذكاء الاصطناعي فرع من قواعد البيانات فقط'], ans: 0 },
+          { q: 'الفرق الأساسي بين البرمجة التقليدية وتعلم الآلة هو أن:', opts: ['تعلم الآلة يستنتج القواعد والأنماط من البيانات', 'تعلم الآلة لا يستخدم الحاسوب', 'البرمجة التقليدية لا تحتاج كود'], ans: 0 },
+          { q: 'التعلم العميق (Deep Learning) يعتمد بشكل أساسي على:', opts: ['الشبكات العصبية الاصطناعية', 'الجداول اليدوية', 'الورق والقلم'], ans: 0 },
+          { q: 'عندما ندرّب نموذجاً على بيانات مصنفة (Labeled) نستخدم:', opts: ['التعلم الخاضع للإشراف (Supervised)', 'التعلم غير الخاضع للإشراف', 'التخمين العشوائي'], ans: 0 },
+          { q: 'تجميع العملاء المتشابهين دون تصنيف مسبق (Clustering) هو مثال على:', opts: ['التعلم غير الخاضع للإشراف (Unsupervised)', 'الانحدار الخطي', 'الفرز الأبجدي'], ans: 0 },
+          { q: 'التعلم القائم على نظام المكافأة والعقاب يُسمى:', opts: ['التعلم المعزز (Reinforcement Learning)', 'التصنيف الثنائي', 'التحليل الإحصائي'], ans: 0 },
+          { q: 'مشكلة حفظ النموذج لبيانات التدريب وفشله في البيانات الجديدة تُسمى:', opts: ['Overfitting (فرط التخصيص)', 'Underfitting', 'Compilation'], ans: 0 },
+          { q: 'تُقسم البيانات عادةً قبل تدريب النموذج إلى:', opts: ['مجموعة تدريب ومجموعة اختبار', 'مجموعة طباعة فقط', 'بيانات غير معروفة'], ans: 0 },
+          { q: 'أهم لغة برمجة مستخدمة حالياً في الذكاء الاصطناعي وتحليل البيانات هي:', opts: ['Python', 'HTML', 'CSS'], ans: 0 },
+          { q: 'مكتبة Pandas في بايثون تُستخدم أساساً في:', opts: ['معالجة وتحليل البيانات الجدولية', 'تصميم المواقع', 'صناعة الألعاب'], ans: 0 },
+          { q: 'اختصار NLP في الذكاء الاصطناعي يعني:', opts: ['معالجة اللغات الطبيعية', 'البرمجة الشبكية', 'تحليل الصور'], ans: 0 },
+          { q: 'اختصار CV في الذكاء الاصطناعي يشير إلى:', opts: ['الرؤية الحاسوبية (Computer Vision)', 'سرعة المعالج', 'التحكم الصوتي'], ans: 0 },
+          { q: 'الشبكات العصبية الالتفافية (CNNs) ممتازة جداً في:', opts: ['تحليل وتصنيف الصور', 'كتابة الشعر فقط', 'إدارة قواعد البيانات'], ans: 0 },
+          { q: 'توقع قيمة رقمية مستمرة (مثل سعر منزل أو درجة حرارة) يُسمى:', opts: ['الانحدار (Regression)', 'التجميع (Clustering)', 'الترميز'], ans: 0 },
+          { q: 'تحديد ما إذا كان الإيميل "مزعج (Spam)" أو "عادي" هو مسألة:', opts: ['تصنيف (Classification)', 'تجميع', 'تنقية'], ans: 0 },
+          { q: 'المقصود بـ "تنظيف البيانات (Data Cleaning)" هو:', opts: ['معالجة القيم المفقودة والأخطاء والتكرارات', 'حذف الملف كله', 'تغيير لون الخط'], ans: 0 },
+          { q: 'ما هي دقة النموذج (Accuracy)؟', opts: ['نسبة التوقعات الصحيحة إلى إجمالي التوقعات', 'سرعة الإنترنت', 'حجم الملف'], ans: 0 },
+          { q: 'نماذج اللغة الكبيرة مثل ChatGPT و Gemini تُعرف باسم:', opts: ['LLMs', 'CPUs', 'GPS'], ans: 0 },
+          { q: 'عندما يكون النموذج بسيطاً جداً ويعجز عن تعلم النمط في البيانات تحدث مشكلة:', opts: ['Underfitting', 'Overfitting', 'Encryption'], ans: 0 },
+          { q: 'عبارة "Garbage In, Garbage Out" تعني:', opts: ['البيانات السيئة تنتج نموذجاً ضعيفاً', 'البيانات غير مهمة', 'النموذج يصلح نفسه دائماً'], ans: 0 },
+          { q: 'مكتبة NumPy في بايثون متخصصة في:', opts: ['الحسابات الرياضية والمصفوفات', 'تصميم الشعارات', 'رفع الملفات'], ans: 0 },
+          { q: 'تطبيق الذكاء الاصطناعي على صور الأقمار الصناعية يُسهم في:', opts: ['الاستشعار عن بُعد ومراقبة التغير المناخي', 'توقف الأقمار', 'تشويش الصور'], ans: 0 },
+          { q: 'دالة التنشيط (Activation Function) في الشبكات العصبية تضيف:', opts: ['اللاخطية للنموذج ليتعلم أنماطاً معقدة', 'ألواناً للواجهة', 'بطءاً في الحساب'], ans: 0 },
+          { q: 'خوارزمية K-Means تُستخدم في:', opts: ['التجميع (Clustering)', 'الترجمة الآلية', 'ضغط الفيديو'], ans: 0 },
+          { q: 'خوارزمية شجرة القرار (Decision Tree) تتخذ القرارات عبر:', opts: ['سلسلة من الأسئلة والشروط المنطقية', 'حذف البيانات', 'الرسم ثلاثي الأبعاد'], ans: 0 },
+          { q: 'تجميع عدة أشجار قرار معاً لتحسين الدقة يُعرف بـ:', opts: ['الغابة العشوائية (Random Forest)', 'الشجرة المفردة', 'التسلسل الخطي'], ans: 0 },
+          { q: 'معالجة البيانات الضخمة والنماذج العميقة تعتمد بكفاءة على وحدات:', opts: ['GPU (معالجات الرسومات)', 'الشاشة', 'الطابعة'], ans: 0 },
+          { q: 'التحيز في بيانات التدريب (Data Bias) يؤدي إلى:', opts: ['قرارات غير عادلة أو غير دقيقة من النموذج', 'دقة 100%', 'زيادة سرعة الكمبيوتر'], ans: 0 },
+          { q: 'تُستخدم مصفوفة الارتباك (Confusion Matrix) لتقييم أداء نماذج:', opts: ['التصنيف (Classification)', 'تصميم المواقع', 'الطباعة'], ans: 0 },
+          { q: 'في البحث العلمي، يساعد دمج الذكاء الاصطناعي مع علوم المواد في:', opts: ['التنبؤ بخصائص المركبات الجديدة وتوفير الوقت والتكلفة', 'إلغاء التجارب تماماً', 'زيادة الأخطاء'], ans: 0 }
         ]
       }
     ];
@@ -582,12 +788,11 @@
     let currentTrack = null;
     let userAnswers = [];
 
-    // LocalStorage Helpers
-    const getUsers = () => JSON.parse(localStorage.getItem('asg_users') || '[]');
-    const saveUsers = (users) => localStorage.setItem('asg_users', JSON.stringify(users));
-    const getCurrentUser = () => JSON.parse(localStorage.getItem('asg_current_user') || 'null');
+    const getUsers = () => JSON.parse(localStorage.getItem('asg_users_v2') || '[]');
+    const saveUsers = (users) => localStorage.setItem('asg_users_v2', JSON.stringify(users));
+    const getCurrentUser = () => JSON.parse(localStorage.getItem('asg_current_user_v2') || 'null');
     const setCurrentUser = (user) => {
-      localStorage.setItem('asg_current_user', JSON.stringify(user));
+      localStorage.setItem('asg_current_user_v2', JSON.stringify(user));
       const users = getUsers();
       const idx = users.findIndex(u => u.email === user.email);
       if (idx !== -1) {
@@ -597,8 +802,8 @@
     };
 
     function getLevel(xp) {
-      if (xp >= 350) return 'خبير علمي 🏆';
-      if (xp >= 150) return 'باحث متقدم ⭐';
+      if (xp >= 600) return 'خبير علمي 🏆';
+      if (xp >= 280) return 'باحث متقدم ⭐';
       return 'مستكشف مبتدئ 🌱';
     }
 
@@ -635,11 +840,11 @@
         const newUser = { name, email, password, role, xp: 0, completed: [] };
         users.push(newUser);
         saveUsers(users);
-        localStorage.setItem('asg_current_user', JSON.stringify(newUser));
+        localStorage.setItem('asg_current_user_v2', JSON.stringify(newUser));
       } else {
         const found = users.find(u => u.email === email && u.password === password);
         if (!found) { errEl.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'; return; }
-        localStorage.setItem('asg_current_user', JSON.stringify(found));
+        localStorage.setItem('asg_current_user_v2', JSON.stringify(found));
       }
 
       updateHeader();
@@ -647,7 +852,7 @@
     }
 
     function logout() {
-      localStorage.removeItem('asg_current_user');
+      localStorage.removeItem('asg_current_user_v2');
       updateHeader();
       showView('dashboard');
     }
@@ -679,7 +884,7 @@
         document.getElementById('statXP').textContent = `${user.xp} XP`;
         document.getElementById('statCompleted').textContent = `${user.completed.length} / ${TRACKS.length}`;
         document.getElementById('statLevel').textContent = getLevel(user.xp);
-        heroCta.innerHTML = `<span style="color:var(--success); font-weight:700;">✅ حسابك نشط (${user.role}) — اختر مساراً بالأسفل لجمع نقاط XP!</span>`;
+        heroCta.innerHTML = `<span style="color:var(--success); font-weight:700;">✅ حسابك نشط (${user.role}) — اختر مساراً لقراءة الشرح وبدء الامتحان!</span>`;
       } else {
         statsEl.style.display = 'none';
         heroCta.innerHTML = `<button class="btn btn-accent" onclick="showView('auth')">ابدأ رحلتك الآن (تسجيل مجاني)</button>`;
@@ -697,12 +902,12 @@
             </div>
             <div>
               <div class="track-meta">
-                <span>🎯 ${t.questions.length} أسئلة</span>
+                <span>📖 ${t.lessons.length} دروس • 🎯 ${t.questions.length} سؤال</span>
                 <span style="color:var(--accent); font-weight:700;">+${t.xp} XP</span>
               </div>
               <div style="display:flex; gap:8px;">
-                <button class="btn ${done ? 'btn-outline' : 'btn-primary'}" style="flex:1; justify-content:center;" onclick="startTrack('${t.id}')">
-                  ${done ? 'إعادة التحدي' : 'ابدأ التحدي'}
+                <button class="btn ${done ? 'btn-outline' : 'btn-primary'}" style="flex:1; justify-content:center;" onclick="openStudy('${t.id}')">
+                  ${done ? 'مراجعة / إعادة' : 'ابدأ الشرح'}
                 </button>
                 ${done ? `<button class="btn btn-success" onclick="openCert('${t.id}')">🎓 الشهادة</button>` : ''}
               </div>
@@ -712,19 +917,30 @@
       }).join('');
     }
 
-    function startTrack(trackId) {
+    function openStudy(trackId) {
       const user = getCurrentUser();
       if (!user) {
-        alert('من فضلك سجّل دخولك أولاً لحفظ نقاطك وإصدار الشهادة باسمك!');
+        alert('من فضلك سجّل دخولك أولاً لحفظ تقدمك وإصدار الشهادة باسمك!');
         showView('auth');
         return;
       }
       currentTrack = TRACKS.find(t => t.id === trackId);
-      userAnswers = new Array(currentTrack.questions.length).fill(null);
+      document.getElementById('studyTag').textContent = currentTrack.tag;
+      document.getElementById('studyTitle').textContent = currentTrack.title;
+      document.getElementById('lessonsContent').innerHTML = currentTrack.lessons.map(l => `
+        <div class="lesson-card">
+          <h4>${l.title}</h4>
+          <div>${l.body}</div>
+        </div>
+      `).join('');
+      showView('study');
+    }
 
-      document.getElementById('quizTitle').textContent = currentTrack.title;
-      document.getElementById('quizSummary').innerHTML = currentTrack.summary;
+    function openQuizFromStudy() {
+      userAnswers = new Array(currentTrack.questions.length).fill(null);
+      document.getElementById('quizTitle').textContent = `امتحان: ${currentTrack.title} (30 سؤالاً)`;
       document.getElementById('quizResult').innerHTML = '';
+      updateQuizProgress();
 
       document.getElementById('questionsList').innerHTML = currentTrack.questions.map((item, qIdx) => `
         <div class="question-box">
@@ -744,11 +960,20 @@
       q.opts.forEach((_, idx) => {
         document.getElementById(`q${qIdx}o${idx}`).classList.toggle('selected', idx === oIdx);
       });
+      updateQuizProgress();
+    }
+
+    function updateQuizProgress() {
+      const answered = userAnswers.filter(v => v !== null).length;
+      const total = currentTrack.questions.length;
+      document.getElementById('answeredCounter').textContent = `تمت الإجابة على: ${answered} / ${total}`;
+      document.getElementById('quizProgressFill').style.width = `${(answered / total) * 100}%`;
     }
 
     function submitQuiz() {
-      if (userAnswers.includes(null)) {
-        document.getElementById('quizResult').innerHTML = `<p style="color:var(--accent); font-weight:700;">⚠️ من فضلك أجب عن جميع الأسئلة أولاً.</p>`;
+      const unanswered = userAnswers.filter(v => v === null).length;
+      if (unanswered > 0) {
+        document.getElementById('quizResult').innerHTML = `<p style="color:var(--accent); font-weight:700;">⚠️ لا تزال هناك ${unanswered} أسئلة لم تُجب عنها. من فضلك أجب عن جميع الأسئلة.</p>`;
         return;
       }
 
@@ -757,7 +982,8 @@
         if (userAnswers[idx] === item.ans) score++;
       });
 
-      const passed = score >= 2;
+      const passScore = 18; // 60%
+      const passed = score >= passScore;
       const resultEl = document.getElementById('quizResult');
 
       if (passed) {
@@ -779,8 +1005,8 @@
       } else {
         resultEl.innerHTML = `
           <div style="background:rgba(239,68,68,0.12); border:1px solid var(--danger); border-radius:14px; padding:18px;">
-            <h3 style="color:#fca5a5;">نتيجتك: ${score} / ${currentTrack.questions.length} — حاول مرة أخرى!</h3>
-            <p style="font-size:0.9rem; color:#cbd5e1; margin-top:6px;">راجع الملخص السريع بالأعلى وحاول تاني عشان تحصل على الشهادة.</p>
+            <h3 style="color:#fca5a5;">نتيجتك: ${score} / ${currentTrack.questions.length} — تحتاج إلى 18 على الأقل</h3>
+            <p style="font-size:0.9rem; color:#cbd5e1; margin-top:6px;">راجع الدروس في قسم الشرح وحاول مجدداً للحصول على الشهادة.</p>
           </div>
         `;
       }
@@ -801,21 +1027,16 @@
 
     function renderLeaderboard() {
       const current = getCurrentUser();
-      const seed = [
-        { name: 'AhmedSamirGhazy', xp: 400 },
-        { name: 'علي الرداد', xp: 270 },
-        { name: 'حبيبة', xp: 150 },
-        { name: 'نور', xp: 120 }
-      ];
-      if (current && !seed.some(s => s.name === current.name)) {
-        seed.push({ name: current.name, xp: current.xp });
-      } else if (current) {
-        const item = seed.find(s => s.name === current.name);
-        if (item && current.xp > item.xp) item.xp = current.xp;
+      const users = getUsers().map(u => ({ name: u.name, xp: u.xp }));
+      const body = document.getElementById('leaderboardBody');
+
+      if (users.length === 0) {
+        body.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:26px;">لا يوجد مسجلون بعد. كن أول من يسجل اسمه في لوحة الشرف!</td></tr>`;
+        return;
       }
 
-      seed.sort((a, b) => b.xp - a.xp);
-      document.getElementById('leaderboardBody').innerHTML = seed.map((row, idx) => `
+      users.sort((a, b) => b.xp - a.xp);
+      body.innerHTML = users.map((row, idx) => `
         <tr class="${current && row.name === current.name ? 'highlight' : ''}">
           <td>${idx === 0 ? '🥇 1' : idx === 1 ? '🥈 2' : idx === 2 ? '🥉 3' : idx + 1}</td>
           <td>${row.name}</td>
@@ -825,7 +1046,6 @@
       `).join('');
     }
 
-    // Init
     updateHeader();
     renderDashboard();
   </script>
